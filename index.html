@@ -17722,21 +17722,95 @@ function fetchPairDetailAll_(herbName, drugName) {
           @media print{@page{size:A4 landscape;margin:12mm;}}
         </style>
 
-<style id="dhi-ui-v1059-mavis-simplified-layout">
-/* v10.59 與梅比斯對齊：首頁簡化排版階層＋次要分頁隱藏（零判讀異動） */
-html:not([data-dhi-legacy="true"]) #dhiV1045ShellBar .dhi-v1045-draft-pill,
-html:not([data-dhi-legacy="true"]) #dhiV1045ShellBar button[data-nav="lit"],
-html:not([data-dhi-legacy="true"]) #dhiV1045ShellBar button[data-nav="edu"],
-html:not([data-dhi-legacy="true"]) #dhiV1045ShellBar button[data-nav="admin"],
-html:not([data-dhi-legacy="true"]) #dhiV1047ToolboxBtn,
-html:not([data-dhi-legacy="true"]) #dhiV1047ExtrasBtn,
-html:not([data-dhi-legacy="true"]) header.theme-frosted-header,
-html:not([data-dhi-legacy="true"]) nav.theme-bottom-nav,
-html:not([data-dhi-legacy="true"]) .dhi-v1059-collapsed-extra {
+<style id="dhi-ui-v1059-minimal-mode">
+/* v10.59 簡約操作介面：預設僅留查詢核心（標題+更多、一句免責、二分頁、兩輸入框、開始查詢），其餘收合至「更多」 */
+#dhiV1059MinimalMoreBtn {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #1e293b;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+#dhiV1059MinimalMoreBtn:hover {
+  border-color: #2563eb;
+  color: #1d4ed8;
+  background: #eff6ff;
+}
+#dhiV1059MinimalMoreBtn[aria-expanded="true"] {
+  border-color: #1d4ed8;
+  background: #1d4ed8;
+  color: #ffffff;
+}
+#dhiV1059MinimalQueryAction {
+  display: flex;
+  justify-content: center;
+  margin: 10px 0 4px;
+}
+#dhiV1059StartQueryBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 180px;
+  padding: 10px 26px;
+  border-radius: 9999px;
+  border: none;
+  background: linear-gradient(135deg, #0f766e, #0284c7);
+  color: #ffffff;
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.15s ease;
+}
+#dhiV1059StartQueryBtn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(2, 132, 199, 0.32);
+}
+
+/* 預設收合非核心區塊（點擊「更多」後透過 html[data-dhi-minimal-expanded="true"] 完整展開） */
+html:not([data-dhi-legacy="true"]):not([data-dhi-minimal-expanded="true"]) #dhiV1045ShellBar .dhi-v1045-draft-pill,
+html:not([data-dhi-legacy="true"]):not([data-dhi-minimal-expanded="true"]) #dhiV1045ShellBar .dhi-v1047-nav-group,
+html:not([data-dhi-legacy="true"]):not([data-dhi-minimal-expanded="true"]) #dhiV1045ShellBar .dhi-v1047-util-group,
+html:not([data-dhi-legacy="true"]):not([data-dhi-minimal-expanded="true"]) #dhiV1047ToolboxBtn,
+html:not([data-dhi-legacy="true"]):not([data-dhi-minimal-expanded="true"]) #dhiV1047ExtrasBtn,
+html:not([data-dhi-legacy="true"]):not([data-dhi-minimal-expanded="true"]) header.theme-frosted-header,
+html:not([data-dhi-legacy="true"]):not([data-dhi-minimal-expanded="true"]) #recentQueryHistoryBar,
+html:not([data-dhi-legacy="true"]):not([data-dhi-minimal-expanded="true"]) #recentQueriesBar,
+html:not([data-dhi-legacy="true"]):not([data-dhi-minimal-expanded="true"]) #herbCatFilters,
+html:not([data-dhi-legacy="true"]):not([data-dhi-minimal-expanded="true"]) #drugCatFilters,
+html:not([data-dhi-legacy="true"]):not([data-dhi-minimal-expanded="true"]) #dhiV1057QuickNtiBar,
+html:not([data-dhi-legacy="true"]):not([data-dhi-minimal-expanded="true"]) nav.theme-bottom-nav,
+html:not([data-dhi-legacy="true"]):not([data-dhi-minimal-expanded="true"]) .dhi-v1059-extra-block {
   display: none !important;
 }
-html:not([data-dhi-legacy="true"]) body {
-  padding-bottom: 32px !important;
+html:not([data-dhi-legacy="true"]):not([data-dhi-minimal-expanded="true"]) body {
+  padding-bottom: 28px !important;
+}
+html[data-dhi-legacy="true"] #dhiV1059MinimalMoreBtn,
+html[data-dhi-legacy="true"] #dhiV1059MinimalQueryAction {
+  display: none !important;
+}
+@media print {
+  #dhiV1059MinimalMoreBtn,
+  #dhiV1059MinimalQueryAction {
+    display: none !important;
+  }
+}
+@media (max-width: 640px) {
+  #dhiV1059StartQueryBtn {
+    width: 100%;
+  }
 }
 </style>
 
@@ -22391,39 +22465,118 @@ html:not([data-dhi-legacy="true"]) body {
 </script>
 
 
-<script id="dhi-ui-v1059-mavis-simplified-layout-js">
+<script id="dhi-ui-v1059-minimal-mode-js">
 (function() {
-  if (window.__DHI_UI_V1059_SIMPLIFIED_READY__) return;
-  window.__DHI_UI_V1059_SIMPLIFIED_READY__ = true;
+  if (window.__DHI_UI_V1059_MINIMAL_READY__) return;
+  window.__DHI_UI_V1059_MINIMAL_READY__ = true;
   if (window.DHI_UI_V1045_META) {
     window.DHI_UI_V1045_META.version = 'v10.59';
-    window.DHI_UI_V1045_META.mavisSimplifiedHome = true;
-    window.DHI_UI_V1045_META.hiddenTabsEnforced = true;
+    window.DHI_UI_V1045_META.minimalUiSynced = true;
     window.DHI_UI_V1045_META.singleLineDisclaimer = true;
   }
 
-  function collapseNonCoreHomeBlocks() {
-    // 1. Collapse "大家最常問" quick preset card
+  function tagExtraBlocks() {
+    // 1. 大家最常問
     var presetBtn = document.querySelector('button[data-preset="grapefruit-all"]');
     if (presetBtn) {
       var faqCard = presetBtn.closest('div.rounded-xl');
-      if (faqCard) faqCard.classList.add('dhi-v1059-collapsed-extra');
+      if (faqCard) faqCard.classList.add('dhi-v1059-extra-block');
     }
-    // 2. Collapse "不想打字？拍照或上傳藥袋／藥單圖片" large OCR card
+    // 2. 拍照或上傳藥袋／藥單大卡
     var headings = document.querySelectorAll('h2');
     for (var i = 0; i < headings.length; i++) {
       if ((headings[i].textContent || '').indexOf('不想打字') !== -1) {
         var photoCard = headings[i].closest('div.rounded-2xl');
-        if (photoCard) photoCard.classList.add('dhi-v1059-collapsed-extra');
+        if (photoCard) photoCard.classList.add('dhi-v1059-extra-block');
+        break;
+      }
+    }
+    // 3. 中藥快選晶片列 & 西藥常見晶片列
+    var qHerb = document.querySelector('.quick-herb-btn');
+    if (qHerb && qHerb.parentElement) qHerb.parentElement.classList.add('dhi-v1059-extra-block');
+    var qDrug = document.querySelector('.quick-drug-btn');
+    if (qDrug && qDrug.parentElement) qDrug.parentElement.classList.add('dhi-v1059-extra-block');
+
+    // 4. 重複的黃底藥師貼心提醒條（上方已有單句免責橫幅）
+    var reminders = document.querySelectorAll('div.bg-amber-50\\/80, div[class*="bg-amber-50"]');
+    for (var j = 0; j < reminders.length; j++) {
+      if ((reminders[j].textContent || '').indexOf('藥師貼心提醒') !== -1) {
+        reminders[j].classList.add('dhi-v1059-extra-block');
         break;
       }
     }
   }
 
+  function mountMoreToggle() {
+    var shellInner = document.querySelector('#dhiV1045ShellBar .dhi-v1047-shell-inner');
+    if (!shellInner || document.getElementById('dhiV1059MinimalMoreBtn')) return;
+
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'dhiV1059MinimalMoreBtn';
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-label', '展開或收合進階導覽與工具功能');
+    btn.textContent = '⋯ 更多';
+
+    btn.addEventListener('click', function() {
+      var expanded = document.documentElement.getAttribute('data-dhi-minimal-expanded') === 'true';
+      var next = !expanded;
+      if (next) {
+        document.documentElement.setAttribute('data-dhi-minimal-expanded', 'true');
+        btn.setAttribute('aria-expanded', 'true');
+        btn.textContent = '✕ 收合更多';
+      } else {
+        document.documentElement.removeAttribute('data-dhi-minimal-expanded');
+        btn.setAttribute('aria-expanded', 'false');
+        btn.textContent = '⋯ 更多';
+      }
+    });
+    shellInner.appendChild(btn);
+  }
+
+  function mountStartQueryButton() {
+    if (document.getElementById('dhiV1059MinimalQueryAction')) return;
+    var drugInput = document.getElementById('drugSearchInput');
+    if (!drugInput) return;
+    var twoColGrid = drugInput.closest('div.grid');
+    if (!twoColGrid || !twoColGrid.parentNode) return;
+
+    var wrap = document.createElement('div');
+    wrap.id = 'dhiV1059MinimalQueryAction';
+    var qBtn = document.createElement('button');
+    qBtn.type = 'button';
+    qBtn.id = 'dhiV1059StartQueryBtn';
+    qBtn.textContent = '🔎 開始查詢';
+    qBtn.addEventListener('click', function() {
+      var hIn = document.getElementById('herbSearchInput');
+      var dIn = document.getElementById('drugSearchInput');
+      if (hIn && (hIn.value || '').trim()) hIn.dispatchEvent(new Event('input', { bubbles: true }));
+      if (dIn && (dIn.value || '').trim()) dIn.dispatchEvent(new Event('input', { bubbles: true }));
+      if (typeof window.renderResults === 'function') {
+        try { window.renderResults(); } catch (_) {}
+      }
+      var rc = document.getElementById('resultsContainer');
+      if (rc) rc.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    wrap.appendChild(qBtn);
+    twoColGrid.parentNode.insertBefore(wrap, twoColGrid.nextSibling);
+  }
+
+  function init() {
+    tagExtraBlocks();
+    mountMoreToggle();
+    mountStartQueryButton();
+    setTimeout(function() {
+      tagExtraBlocks();
+      mountMoreToggle();
+      mountStartQueryButton();
+    }, 350);
+  }
+
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', collapseNonCoreHomeBlocks);
+    document.addEventListener('DOMContentLoaded', init);
   } else {
-    collapseNonCoreHomeBlocks();
+    init();
   }
 })();
 </script>
