@@ -186,19 +186,44 @@
   }
   .site-card {
     background: var(--surface);
-    border: 1px solid var(--border);
+    border: 1.5px solid var(--border);
     border-radius: 14px;
     padding: 16px;
     display: flex;
     flex-direction: column;
     gap: 10px;
+    cursor: pointer;
     box-shadow: 0 1px 4px rgba(15, 23, 42, .05);
-    transition: transform .14s, box-shadow .14s, border-color .14s;
+    transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease, background-color .15s ease;
   }
   .site-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 22px rgba(15, 23, 42, .09);
-    border-color: #99f6e4;
+    transform: translateY(-3px);
+    box-shadow: 0 12px 26px rgba(15, 118, 110, .14);
+    border-color: var(--primary);
+    background: #fcfffe;
+  }
+  .site-card:focus-visible {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, .28), 0 10px 22px rgba(15, 23, 42, .1);
+  }
+  .card-open-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--primary);
+    text-decoration: none;
+    padding: 3px 6px;
+    border-radius: 6px;
+    transition: transform .14s ease, background-color .14s ease, color .14s ease;
+  }
+  .site-card:hover .card-open-hint,
+  .site-card:focus-visible .card-open-hint {
+    background: var(--primary-soft);
+    color: var(--primary-dark);
+    transform: translateX(2px);
   }
   .site-card.is-disabled {
     opacity: .62;
@@ -682,7 +707,7 @@
       var isBuiltin = Boolean(BUILTIN_IDS[s.id]);
       var url = safeUrl(s.url);
       return (
-        '<article class="site-card' + (s.enabled ? '' : ' is-disabled') + '" data-site-id="' + esc(s.id) + '">' +
+        '<article class="site-card' + (s.enabled ? '' : ' is-disabled') + '" data-site-id="' + esc(s.id) + '" data-url="' + esc(url) + '" tabindex="0" role="link" aria-label="開啟網站：' + esc(s.name) + '">' +
           '<div class="card-top">' +
             '<div class="card-ico">' + esc(s.icon || '🌐') + '</div>' +
             '<div class="card-badges">' +
@@ -698,7 +723,7 @@
             '<span>更新：' + esc(s.updatedAt || '—') + (s.maintainer ? ' · ' + esc(s.maintainer) : '') + '</span>' +
           '</div>' +
           '<div class="card-foot">' +
-            '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">開啟網站 ↗</a>' +
+            '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer" class="card-open-hint" tabindex="-1">點擊開啟 ↗</a>' +
             '<div class="card-mgmt">' +
               '<button type="button" class="btn btn-outline btn-sm act-edit" data-id="' + esc(s.id) + '">編輯</button>' +
               '<button type="button" class="btn btn-outline btn-sm act-toggle" data-id="' + esc(s.id) + '">' + (s.enabled ? '停用' : '啟用') + '</button>' +
@@ -877,15 +902,24 @@
   });
 
   // Card action delegation
+  function openCardUrl(card) {
+    if (!card) return;
+    var url = card.getAttribute('data-url');
+    if (!url || url === '#') return;
+    window.open(url, '_blank', 'noopener,noreferrer');
+  }
+
   document.getElementById('siteCardsGrid').addEventListener('click', async function(e) {
     var editBtn = e.target.closest('.act-edit');
     if (editBtn) {
+      e.stopPropagation();
       var s = sites.find(function(x) { return x.id === editBtn.getAttribute('data-id'); });
       if (s) openSiteModal(s);
       return;
     }
     var togBtn = e.target.closest('.act-toggle');
     if (togBtn) {
+      e.stopPropagation();
       var sid = togBtn.getAttribute('data-id');
       var target = sites.find(function(x) { return x.id === sid; });
       if (!target) return;
@@ -902,6 +936,7 @@
     }
     var delBtn = e.target.closest('.act-delete');
     if (delBtn) {
+      e.stopPropagation();
       var did = delBtn.getAttribute('data-id');
       if (BUILTIN_IDS[did]) {
         showToast('內建核心站不可刪除，僅可停用');
@@ -917,6 +952,32 @@
         if (dcode) await pushToSheet('delete', { id: did }, dcode);
       }
       showToast('已刪除自訂網站「' + dSite.name + '」');
+      return;
+    }
+    if (e.target.closest('.card-mgmt')) {
+      e.stopPropagation();
+      return;
+    }
+    // Clicking the subtle <a> hint lets native anchor open once without double window.open
+    if (e.target.closest('a.card-open-hint')) {
+      return;
+    }
+    if (window.getSelection && String(window.getSelection()).trim()) {
+      return;
+    }
+    var card = e.target.closest('.site-card');
+    if (card) {
+      openCardUrl(card);
+    }
+  });
+
+  document.getElementById('siteCardsGrid').addEventListener('keydown', function(e) {
+    if (e.key !== 'Enter') return;
+    if (e.target.closest('.card-mgmt') || e.target.tagName === 'BUTTON' || e.target.tagName === 'A') return;
+    var card = e.target.closest('.site-card');
+    if (card) {
+      e.preventDefault();
+      openCardUrl(card);
     }
   });
 
