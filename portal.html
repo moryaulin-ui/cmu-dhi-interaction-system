@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>旗山醫院-藥劑科教學組｜中藥局資料庫平台</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --ink: #0f172a;
+    --muted: #475569;
+    --border: #e2e8f0;
+    --primary: #0f766e;
+    --primary-dark: #115e59;
+    --primary-soft: #ecfdf5;
+    --amber-bg: #fffbeb;
+    --amber-border: #fcd34d;
+    --amber-ink: #92400e;
+    --rose: #be123c;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+  }
+  header {
+    background: linear-gradient(135deg, #134e4a 0%, #0f766e 65%, #0d9488 100%);
+    color: #fff;
+    padding: 18px 20px;
+    box-shadow: 0 3px 14px rgba(15, 23, 42, .14);
+    position: sticky;
+    top: 0;
+    z-index: 40;
+  }
+  .hdr-inner {
+    max-width: 1220px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-seal {
+    width: 44px; height: 44px; border-radius: 11px;
+    background: rgba(255,255,255,.16);
+    border: 1.5px solid rgba(255,255,255,.35);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; flex-shrink: 0;
+  }
+  .brand h1 { margin: 0; font-size: 20px; font-weight: 900; letter-spacing: .02em; }
+  .brand-sub { font-size: 12.5px; color: #ccfbf1; margin-top: 2px; }
+  .hdr-right { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .sync-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 11px; border-radius: 999px;
+    font-size: 12px; font-weight: 700;
+    background: rgba(254, 243, 199, .95); color: #92400e;
+    border: 1px solid #f59e0b;
+  }
+  .sync-badge.connected {
+    background: rgba(209, 250, 229, .95); color: #065f46; border-color: #10b981;
+  }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    padding: 7px 13px; border-radius: 9px; font-size: 13px; font-weight: 700;
+    border: 1px solid transparent; cursor: pointer; text-decoration: none;
+    transition: background-color .15s, border-color .15s, transform .1s;
+    white-space: nowrap;
+  }
+  .btn:active { transform: scale(.98); }
+  .btn-white { background: #fff; color: var(--primary-dark); border-color: #ccfbf1; }
+  .btn-white:hover { background: #f0fdfa; }
+  .btn-ghost { background: rgba(255,255,255,.15); color: #fff; border-color: rgba(255,255,255,.32); }
+  .btn-ghost:hover { background: rgba(255,255,255,.25); }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-dark); }
+  .btn-outline { background: #fff; color: #334155; border-color: #cbd5e1; }
+  .btn-outline:hover { background: #f1f5f9; }
+  .btn-danger { background: #fff1f2; color: var(--rose); border-color: #fecdd3; }
+  .btn-danger:hover { background: #ffe4e6; }
+  .btn-sm { padding: 4px 9px; font-size: 12px; border-radius: 7px; }
+
+  main { max-width: 1220px; margin: 0 auto; padding: 20px 16px 48px; display: flex; flex-direction: column; gap: 18px; }
+
+  /* Fallback notice banner */
+  .fallback-banner {
+    background: var(--amber-bg);
+    border: 1px solid var(--amber-border);
+    border-left: 4px solid #d97706;
+    border-radius: 12px;
+    padding: 11px 15px;
+    font-size: 13px;
+    color: var(--amber-ink);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .fallback-banner.hidden { display: none; }
+
+  /* Cross-site quick search */
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, .05);
+  }
+  .panel-title {
+    margin: 0 0 10px;
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .jump-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .jump-row input[type="search"] {
+    flex: 1 1 240px;
+    padding: 10px 13px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 14.5px;
+    outline: none;
+  }
+  .jump-row input[type="search"]:focus { border-color: var(--primary); }
+  .jump-row select {
+    padding: 10px 12px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 13.5px;
+    background: #fff;
+    min-width: 210px;
+  }
+  .param-hint {
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* Toolbar above cards */
+  .wall-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .cat-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .cat-pill {
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #334155;
+    cursor: pointer;
+  }
+  .cat-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .wall-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+
+  /* Site cards grid */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 14px;
+  }
+  .site-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, .05);
+    transition: transform .14s, box-shadow .14s, border-color .14s;
+  }
+  .site-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(15, 23, 42, .09);
+    border-color: #99f6e4;
+  }
+  .site-card.is-disabled {
+    opacity: .62;
+    background: #f8fafc;
+    border-style: dashed;
+  }
+  .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  .card-ico {
+    width: 44px; height: 44px; border-radius: 11px;
+    background: var(--primary-soft); border: 1px solid #a7f3d0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; flex-shrink: 0;
+  }
+  .card-badges { display: flex; flex-wrap: wrap; gap: 4px; justify-content: flex-end; }
+  .tag {
+    font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+    background: #f1f5f9; color: #334155; border: 1px solid #e2e8f0;
+  }
+  .tag.builtin { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
+  .tag.custom { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+  .tag.off { background: #fff1f2; color: var(--rose); border-color: #fecdd3; }
+  .card-name { margin: 0; font-size: 17px; font-weight: 800; color: var(--ink); }
+  .card-desc { margin: 0; font-size: 13px; color: #334155; flex: 1; }
+  .card-meta { font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px; }
+  .card-foot {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    padding-top: 10px; border-top: 1px solid #f1f5f9; flex-wrap: wrap;
+  }
+  .card-mgmt { display: flex; align-items: center; gap: 5px; }
+
+  /* Updates / Collaboration footer strip */
+  .updates-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+  }
+  .upd-box {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 12.5px;
+  }
+  .upd-box strong { display: block; color: var(--primary-dark); margin-bottom: 2px; }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15, 23, 42, .58);
+    display: none; align-items: center; justify-content: center;
+    padding: 14px; z-index: 100;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    background: #fff; border-radius: 15px; width: 100%; max-width: 540px;
+    max-height: 92vh; overflow-y: auto;
+    box-shadow: 0 20px 50px rgba(15, 23, 42, .28);
+  }
+  .modal-hdr {
+    padding: 14px 18px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .modal-hdr h2 { margin: 0; font-size: 17px; font-weight: 800; }
+  .modal-body { padding: 16px 18px; display: flex; flex-direction: column; gap: 11px; }
+  .field label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+  .field input, .field select, .field textarea {
+    width: 100%; padding: 8px 11px; border: 1px solid #cbd5e1; border-radius: 8px;
+    font-size: 13.5px; font-family: inherit;
+  }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .modal-foot {
+    padding: 12px 18px; border-top: 1px solid var(--border);
+    display: flex; justify-content: flex-end; gap: 8px;
+  }
+  .toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #fff; padding: 9px 16px; border-radius: 10px;
+    font-size: 13px; font-weight: 700; z-index: 200; opacity: 0; pointer-events: none;
+    transition: opacity .2s;
+  }
+  .toast.show { opacity: 1; }
+  footer {
+    max-width: 1220px; margin: 0 auto; padding: 14px 16px 28px;
+    border-top: 1px solid var(--border); font-size: 12px; color: var(--muted);
+  }
+  @media (max-width: 640px) {
+    .field-row { grid-template-columns: 1fr; }
+    .brand h1 { font-size: 17px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="hdr-inner">
+    <div class="brand">
+      <div class="brand-seal" aria-hidden="true">🏥</div>
+      <div>
+        <h1>旗山醫院-藥劑科教學組｜中藥局資料庫平台</h1>
+        <div class="brand-sub">中藥臨床實證、藥典標準、飲片圖鑑與典籍整合入口 · 支援擴充新網站與試算表雙向維護</div>
+      </div>
+    </div>
+    <div class="hdr-right">
+      <span id="syncStatusBadge" class="sync-badge">⚠ 尚未連接試算表寫回</span>
+      <button type="button" id="openAddModalBtn" class="btn btn-white">➕ 新增網站</button>
+      <button type="button" id="openSyncModalBtn" class="btn btn-ghost">⚙️ 試算表連線</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div id="fallbackBanner" class="fallback-banner" role="status">
+    <div>
+      <strong>本機備援模式（尚未連接試算表寫回）：</strong>目前新增／編輯／停用將暫存於本機瀏覽器 <code>localStorage</code>，可隨時匯出 CSV／JSON 備份，或點右上角「⚙️ 試算表連線」填入已部署的 Apps Script <code>/exec</code> 網址啟用雲端雙向維護。
+    </div>
+    <button type="button" id="bannerConfigBtn" class="btn btn-outline btn-sm">設定試算表端點</button>
+  </div>
+
+  <!-- 全站搜尋跳轉 -->
+  <section class="panel" aria-label="全站搜尋跳轉">
+    <h2 class="panel-title">
+      <span>🔎 全站搜尋跳轉</span>
+      <span style="font-size:12px;font-weight:600;color:#475569;">輸入藥名快速開啟指定資料庫</span>
+    </h2>
+    <div class="jump-row">
+      <input id="globalSearchInput" type="search" placeholder="輸入中藥名、方劑或西藥名（例：當歸、丹參、Warfarin）..." autocomplete="off">
+      <select id="globalTargetSelect" aria-label="選擇目標資料庫"></select>
+      <button type="button" id="globalJumpBtn" class="btn btn-primary">前往查詢 ↗</button>
+    </div>
+    <div id="paramSupportHint" class="param-hint"></div>
+  </section>
+
+  <!-- 網站卡片牆工具列 -->
+  <section class="wall-toolbar" aria-label="資料庫分類篩選與備援工具">
+    <div id="catPills" class="cat-pills"></div>
+    <div class="wall-actions">
+      <label style="display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;color:#475569;cursor:pointer;">
+        <input type="checkbox" id="showDisabledChk"> 顯示已停用
+      </label>
+      <button type="button" id="refreshSheetBtn" class="btn btn-outline btn-sm">🔄 重新整理</button>
+      <button type="button" id="exportCsvBtn" class="btn btn-outline btn-sm">📤 匯出 CSV</button>
+      <button type="button" id="exportJsonBtn" class="btn btn-outline btn-sm">📤 匯出 JSON</button>
+      <button type="button" id="importDataBtn" class="btn btn-outline btn-sm">📥 匯入 CSV/JSON</button>
+      <input type="file" id="importFileInput" accept=".csv,.json" style="display:none;">
+    </div>
+  </section>
+
+  <!-- 網站卡片牆 -->
+  <section id="siteCardsGrid" class="cards-grid" aria-live="polite"></section>
+
+  <!-- 最近更新與協作進度 -->
+  <section class="panel" aria-label="最近更新與協作進度">
+    <h2 class="panel-title">
+      <span>📊 最近更新與協作進度</span>
+      <a href="./index.html" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">開啟主系統與協作儀表板 ↗</a>
+    </h2>
+    <div class="updates-grid">
+      <div class="upd-box">
+        <strong>💊 中西藥交互作用查詢（v10.59）</strong>
+        五庫整合 5,163 配對、機轉簡述與標籤、中西藥分類下拉、26 項臨床工具箱分組、一頁式協作進度儀表板。
+      </div>
+      <div class="upd-box">
+        <strong>📖 臺灣中藥典第五版（885 筆）</strong>
+        含各論 412、濃縮製劑 24、基準方 200、名稱基原更新 169、毒劇 24 與 56 項鑑定通則。
+      </div>
+      <div class="upd-box">
+        <strong>🌿 中藥材外觀與圖鑑（408 筆／1,253 圖）</strong>
+        內嵌 PolyU 實拍圖庫並支援七維度篩選與公開唯讀同步，修復原離線 0 筆問題。
+      </div>
+      <div class="upd-box">
+        <strong>📜 醫砭中醫資料庫（12,819 筆）</strong>
+        完整收錄 9 大分類 12,819 筆詞條與 2,350 條禁忌症評估規則，支援收藏與僅看有圖。
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- 新增／編輯網站 Modal -->
+<div id="siteModal" class="modal-backdrop" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <div class="modal-hdr">
+      <h2 id="siteModalTitle">➕ 新增網站</h2>
+      <button type="button" id="closeSiteModalBtn" class="btn btn-outline btn-sm">關閉 ✕</button>
+    </div>
+    <form id="siteForm" class="modal-body">
+      <input type="hidden" id="fId">
+      <div class="field-row">
+        <div class="field">
+          <label for="fName">網站名稱 *</label>
+          <input id="fName" required placeholder="例：衛福部中醫藥司法規庫">
+        </div>
+        <div class="field">
+          <label for="fCategory">分類 *</label>
+          <select id="fCategory">
+            <option value="交互作用">交互作用</option>
+            <option value="典籍法規">典籍法規</option>
+            <option value="圖鑑辨識">圖鑑辨識</option>
+            <option value="中醫文獻">中醫文獻</option>
+            <option value="臨床工具">臨床工具</option>
+            <option value="外部資源">外部資源</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="fUrl">網址 *（支援同站相對路徑 `./xxx.html` 或 `https://...`）</label>
+        <input id="fUrl" required placeholder="https://example.org 或 ./custom.html">
+      </div>
+      <div class="field">
+        <label for="fDesc">簡介（含收錄筆數或用途）</label>
+        <textarea id="fDesc" rows="2" placeholder="簡短說明此資料庫收錄內容與臨床用途..."></textarea>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="fIcon">圖示 Emoji</label>
+          <input id="fIcon" value="🌐" maxlength="6">
+        </div>
+        <div class="field">
+          <label for="fOrder">排序（數字越小越前）</label>
+          <input id="fOrder" type="number" value="50" min="1" max="9999">
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="fMaintainer">維護者</label>
+          <input id="fMaintainer" placeholder="例：藥劑科教學組">
+        </div>
+        <div class="field" style="display:flex;align-items:flex-end;padding-bottom:6px;">
+          <label style="display:inline-flex;align-items:center;gap:6px;margin:0;cursor:pointer;font-size:13.5px;color:#0f172a;">
+            <input type="checkbox" id="fEnabled" checked style="width:auto;"> 啟用顯示於卡片牆
+          </label>
+        </div>
+      </div>
+      <div id="adminCodeRow" class="field">
+        <label for="fAdminCode">試算表寫入管理碼（僅於已連線 Apps Script 寫回時需輸入，前端不儲存）</label>
+        <input id="fAdminCode" type="password" autocomplete="off" placeholder="已連接試算表寫回時請輸入管理碼">
+      </div>
+      <div class="modal-foot" style="padding:10px 0 0;">
+        <button type="button" id="cancelSiteModalBtn" class="btn btn-outline">取消</button>
+        <button type="submit" class="btn btn-primary">儲存網站</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- 試算表連線設定 Modal -->
+<div id="syncModal" class="modal-backdrop" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <div class="modal-hdr">
+      <h2>⚙️ 試算表雙向維護連線設定</h2>
+      <button type="button" id="closeSyncModalBtn" class="btn btn-outline btn-sm">關閉 ✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="field">
+        <label for="execUrlInput">Apps Script Web App 網址（<code>https://script.google.com/macros/s/.../exec</code>）</label>
+        <input id="execUrlInput" placeholder="貼上部署後的公開 /exec 網址（留空則使用本機備援模式）">
+      </div>
+      <div style="font-size:12.5px;color:#475569;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;line-height:1.6;">
+        <strong>安全說明：</strong>前端不存放任何管理碼或金鑰。讀取（<code>doGet</code>）為公開唯讀；新增／編輯／停用／刪除寫回（<code>doPost</code>）時，由維護者於操作當下輸入管理碼並由 Apps Script 端驗證。
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button type="button" id="clearExecUrlBtn" class="btn btn-outline">清除連線（改本機模式）</button>
+      <button type="button" id="saveExecUrlBtn" class="btn btn-primary">儲存並立即同步</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status"></div>
+
+<footer>
+  <strong>旗山醫院-藥劑科教學組｜中藥局資料庫平台</strong> · 同站整合 4 大核心資料庫並支援自訂擴充與試算表雙向維護。本平台僅供醫療人員教學與臨床輔助查詢，不得取代醫師診斷與藥師專業判斷。
+</footer>
+
+<script>
+(function() {
+  var STORAGE_KEY_SITES = 'chishan_tcm_portal_sites_v1';
+  var STORAGE_KEY_EXEC = 'chishan_tcm_portal_exec_url_v1';
+
+  var BUILTIN_IDS = {
+    builtin_dhi: true,
+    builtin_pharmacopoeia: true,
+    builtin_herb_atlas: true,
+    builtin_yibian: true
+  };
+
+  var DEFAULT_SITES = [
+    {
+      id: 'builtin_dhi',
+      name: '中西藥交互作用查詢',
+      url: './index.html',
+      category: '交互作用',
+      desc: 'v10.59 五庫整合 5,163 配對、機轉簡述與標籤、中西藥分類下拉、26 項臨床工具箱與協作進度儀表板。',
+      icon: '💊',
+      order: 1,
+      enabled: true,
+      updatedAt: '2027-01-01',
+      maintainer: '藥劑科教學組',
+      supportsQueryParam: true,
+      countLabel: '5,163 配對'
+    },
+    {
+      id: 'builtin_pharmacopoeia',
+      name: '臺灣中藥典第五版',
+      url: './pharmacopoeia.html',
+      category: '典籍法規',
+      desc: '885 筆完整收錄：各論 412、濃縮製劑 24、基準方 200、名稱基原更新 169、毒劇 24 與 56 項鑑定通則。',
+      icon: '📖',
+      order: 2,
+      enabled: true,
+      updatedAt: '2027-01-01',
+      maintainer: '藥劑科教學組',
+      supportsQueryParam: false,
+      countLabel: '885 筆'
+    },
+    {
+      id: 'builtin_herb_atlas',
+      name: '中藥材外觀與圖鑑資料庫',
+      url: './herb_atlas.html',
+      category: '圖鑑辨識',
+      desc: '408 筆藥材與 1,253 張高解析飲片實拍圖，支援 PolyU／HKBU／HKCMMS 來源與七維度分類篩選。',
+      icon: '🌿',
+      order: 3,
+      enabled: true,
+      updatedAt: '2027-01-01',
+      maintainer: '藥劑科教學組',
+      supportsQueryParam: false,
+      countLabel: '408 筆 · 1,253 圖'
+    },
+    {
+      id: 'builtin_yibian',
+      name: '醫砭中醫資料庫查詢系統',
+      url: './yibian_db.html',
+      category: '中醫文獻',
+      desc: '9 大分類完整收錄 12,819 筆詞條（含方劑大全 9,201 筆）與 2,350 條禁忌症評估規則，支援收藏與僅看有圖。',
+      icon: '📜',
+      order: 4,
+      enabled: true,
+      updatedAt: '2027-01-01',
+      maintainer: '藥劑科教學組',
+      supportsQueryParam: false,
+      countLabel: '12,819 筆'
+    }
+  ];
+
+  var sites = [];
+  var activeCat = 'ALL';
+  var showDisabled = false;
+  var execUrl = '';
+  var sheetConnected = false;
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function safeUrl(u) {
+    var s = String(u || '').trim();
+    if (/^(?:https?:\/\/|\.\/|\/)/i.test(s)) return s;
+    return '#';
+  }
+
+  function nowStamp() {
+    var d = new Date();
+    var p = function(n) { return String(n).padStart(2, '0'); };
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+
+  var toastTimer = null;
+  function showToast(msg) {
+    var el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function() { el.classList.remove('show'); }, 2600);
+  }
+
+  function loadLocal() {
+    try {
+      execUrl = localStorage.getItem(STORAGE_KEY_EXEC) || '';
+      var saved = JSON.parse(localStorage.getItem(STORAGE_KEY_SITES) || 'null');
+      if (Array.isArray(saved) && saved.length) {
+        // Ensure all 4 built-in sites exist
+        var map = Object.create(null);
+        saved.forEach(function(s) { if (s && s.id) map[s.id] = s; });
+        DEFAULT_SITES.forEach(function(d) {
+          if (!map[d.id]) saved.push(Object.assign({}, d));
+          else map[d.id].supportsQueryParam = d.supportsQueryParam;
+        });
+        sites = saved;
+      } else {
+        sites = DEFAULT_SITES.map(function(d) { return Object.assign({}, d); });
+      }
+    } catch (e) {
+      sites = DEFAULT_SITES.map(function(d) { return Object.assign({}, d); });
+    }
+  }
+
+  function saveLocal() {
+    try { localStorage.setItem(STORAGE_KEY_SITES, JSON.stringify(sites)); } catch (e) {}
+  }
+
+  function updateSyncStatusUI() {
+    var badge = document.getElementById('syncStatusBadge');
+    var banner = document.getElementById('fallbackBanner');
+    if (execUrl && sheetConnected) {
+      badge.textContent = '✅ 已連接試算表雙向維護';
+      badge.classList.add('connected');
+      banner.classList.add('hidden');
+    } else if (execUrl && !sheetConnected) {
+      badge.textContent = '⚠ 試算表連線失敗（本機備援）';
+      badge.classList.remove('connected');
+      banner.classList.remove('hidden');
+    } else {
+      badge.textContent = '⚠ 尚未連接試算表寫回';
+      badge.classList.remove('connected');
+      banner.classList.remove('hidden');
+    }
+  }
+
+  function updateJumpSelector() {
+    var sel = document.getElementById('globalTargetSelect');
+    var prev = sel.value;
+    var activeSites = sites.filter(function(s) { return s.enabled; }).sort(function(a, b) { return (a.order || 99) - (b.order || 99); });
+    sel.innerHTML = activeSites.map(function(s) {
+      return '<option value="' + esc(s.id) + '">' + esc((s.icon || '🌐') + ' ' + s.name) + '</option>';
+    }).join('');
+    if (prev && activeSites.some(function(s) { return s.id === prev; })) sel.value = prev;
+    updateParamHint();
+  }
+
+  function updateParamHint() {
+    var id = document.getElementById('globalTargetSelect').value;
+    var site = sites.find(function(s) { return s.id === id; });
+    var hint = document.getElementById('paramSupportHint');
+    if (!site) { hint.textContent = ''; return; }
+    if (site.supportsQueryParam) {
+      hint.innerHTML = '<span style="color:#047857;font-weight:700;">✅ 支援查詢參數自動帶入：</span>點擊「前往查詢」將以 <code>?q=關鍵字</code> 開啟並自動檢索。';
+    } else {
+      hint.innerHTML = '<span style="color:#b45309;font-weight:700;">📋 此子站不支援 URL 查詢參數：</span>跳轉時會自動複製您的關鍵字至剪貼簿，開啟後直接貼上即可查詢。';
+    }
+  }
+
+  function renderCategories() {
+    var cats = ['ALL'];
+    sites.forEach(function(s) {
+      if (s.category && cats.indexOf(s.category) === -1) cats.push(s.category);
+    });
+    document.getElementById('catPills').innerHTML = cats.map(function(c) {
+      var label = c === 'ALL' ? '全部資料庫' : c;
+      return '<button type="button" class="cat-pill' + (activeCat === c ? ' active' : '') + '" data-cat="' + esc(c) + '">' + esc(label) + '</button>';
+    }).join('');
+  }
+
+  function renderCards() {
+    renderCategories();
+    updateJumpSelector();
+    var list = sites.slice().sort(function(a, b) { return (Number(a.order) || 99) - (Number(b.order) || 99); });
+    list = list.filter(function(s) {
+      if (!showDisabled && !s.enabled) return false;
+      if (activeCat !== 'ALL' && s.category !== activeCat) return false;
+      return true;
+    });
+    var grid = document.getElementById('siteCardsGrid');
+    if (!list.length) {
+      grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:34px;color:#64748b;">目前分類無顯示中的網站，請切換分類或勾選「顯示已停用」。</div>';
+      return;
+    }
+    grid.innerHTML = list.map(function(s) {
+      var isBuiltin = Boolean(BUILTIN_IDS[s.id]);
+      var url = safeUrl(s.url);
+      return (
+        '<article class="site-card' + (s.enabled ? '' : ' is-disabled') + '" data-site-id="' + esc(s.id) + '">' +
+          '<div class="card-top">' +
+            '<div class="card-ico">' + esc(s.icon || '🌐') + '</div>' +
+            '<div class="card-badges">' +
+              '<span class="tag">' + esc(s.category || '其他') + '</span>' +
+              (isBuiltin ? '<span class="tag builtin">內建核心</span>' : '<span class="tag custom">自訂網站</span>') +
+              (s.enabled ? '' : '<span class="tag off">已停用</span>') +
+            '</div>' +
+          '</div>' +
+          '<h3 class="card-name">' + esc(s.name) + '</h3>' +
+          '<p class="card-desc">' + esc(s.desc || '尚無簡介') + '</p>' +
+          '<div class="card-meta">' +
+            '<span>路徑：<code>' + esc(s.url) + '</code></span>' +
+            '<span>更新：' + esc(s.updatedAt || '—') + (s.maintainer ? ' · ' + esc(s.maintainer) : '') + '</span>' +
+          '</div>' +
+          '<div class="card-foot">' +
+            '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">開啟網站 ↗</a>' +
+            '<div class="card-mgmt">' +
+              '<button type="button" class="btn btn-outline btn-sm act-edit" data-id="' + esc(s.id) + '">編輯</button>' +
+              '<button type="button" class="btn btn-outline btn-sm act-toggle" data-id="' + esc(s.id) + '">' + (s.enabled ? '停用' : '啟用') + '</button>' +
+              (isBuiltin ? '' : '<button type="button" class="btn btn-danger btn-sm act-delete" data-id="' + esc(s.id) + '">刪除</button>') +
+            '</div>' +
+          '</div>' +
+        '</article>'
+      );
+    }).join('');
+  }
+
+  async function fetchFromSheet() {
+    if (!execUrl) {
+      sheetConnected = false;
+      updateSyncStatusUI();
+      return false;
+    }
+    try {
+      var res = await fetch(execUrl + (execUrl.indexOf('?') === -1 ? '?action=list' : '&action=list'));
+      var data = await res.json();
+      if (data && data.ok && Array.isArray(data.sites)) {
+        var incoming = data.sites.map(function(row) {
+          var def = DEFAULT_SITES.find(function(d) { return d.id === row.id; });
+          return {
+            id: String(row.id || ''),
+            name: String(row.name || ''),
+            url: String(row.url || ''),
+            category: String(row.category || '外部資源'),
+            desc: String(row.desc || ''),
+            icon: String(row.icon || '🌐'),
+            order: Number(row.order || 50),
+            enabled: row.enabled === true || String(row.enabled).toUpperCase() === 'TRUE' || String(row.enabled) === '啟用',
+            updatedAt: String(row.updatedAt || ''),
+            maintainer: String(row.maintainer || ''),
+            supportsQueryParam: def ? def.supportsQueryParam : false
+          };
+        }).filter(function(r) { return r.id && r.name; });
+        if (incoming.length) {
+          sites = incoming;
+          saveLocal();
+        }
+        sheetConnected = true;
+        updateSyncStatusUI();
+        renderCards();
+        showToast('✅ 已從試算表同步 ' + sites.length + ' 筆網站');
+        return true;
+      }
+      sheetConnected = false;
+      updateSyncStatusUI();
+      return false;
+    } catch (e) {
+      sheetConnected = false;
+      updateSyncStatusUI();
+      return false;
+    }
+  }
+
+  async function pushToSheet(action, payload, adminCode) {
+    if (!execUrl) return { ok: false, offline: true };
+    try {
+      var res = await fetch(execUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: action, adminCode: adminCode || '', site: payload })
+      });
+      var data = await res.json();
+      return data;
+    } catch (e) {
+      return { ok: false, error: String(e) };
+    }
+  }
+
+  // Modal helpers
+  function openSiteModal(editSite) {
+    document.getElementById('siteModalTitle').textContent = editSite ? '✏️ 編輯網站' : '➕ 新增網站';
+    document.getElementById('fId').value = editSite ? editSite.id : '';
+    document.getElementById('fName').value = editSite ? editSite.name : '';
+    document.getElementById('fCategory').value = editSite ? (editSite.category || '外部資源') : '外部資源';
+    document.getElementById('fUrl').value = editSite ? editSite.url : '';
+    document.getElementById('fDesc').value = editSite ? (editSite.desc || '') : '';
+    document.getElementById('fIcon').value = editSite ? (editSite.icon || '🌐') : '🌐';
+    document.getElementById('fOrder').value = editSite ? (editSite.order || 50) : (sites.length + 1) * 10;
+    document.getElementById('fMaintainer').value = editSite ? (editSite.maintainer || '') : '藥劑科教學組';
+    document.getElementById('fEnabled').checked = editSite ? Boolean(editSite.enabled) : true;
+    document.getElementById('fAdminCode').value = '';
+    document.getElementById('siteModal').classList.add('open');
+  }
+
+  function closeSiteModal() { document.getElementById('siteModal').classList.remove('open'); }
+
+  document.getElementById('openAddModalBtn').addEventListener('click', function() { openSiteModal(null); });
+  document.getElementById('closeSiteModalBtn').addEventListener('click', closeSiteModal);
+  document.getElementById('cancelSiteModalBtn').addEventListener('click', closeSiteModal);
+
+  document.getElementById('siteForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    var id = document.getElementById('fId').value.trim();
+    var name = document.getElementById('fName').value.trim();
+    var url = document.getElementById('fUrl').value.trim();
+    if (!name || !url) return;
+    if (!/^(?:https?:\/\/|\.\/|\/)/i.test(url)) {
+      showToast('網址需以 https://、http:// 或 ./ 開頭');
+      return;
+    }
+    var isNew = !id;
+    if (isNew && sites.some(function(s) { return s.url.toLowerCase() === url.toLowerCase(); })) {
+      showToast('此網址已存在於平台清單中');
+      return;
+    }
+    var siteObj = {
+      id: id || ('custom_' + Date.now()),
+      name: name,
+      url: url,
+      category: document.getElementById('fCategory').value,
+      desc: document.getElementById('fDesc').value.trim(),
+      icon: document.getElementById('fIcon').value.trim() || '🌐',
+      order: Number(document.getElementById('fOrder').value) || 50,
+      enabled: document.getElementById('fEnabled').checked,
+      updatedAt: nowStamp(),
+      maintainer: document.getElementById('fMaintainer').value.trim() || '藥劑科教學組',
+      supportsQueryParam: id === 'builtin_dhi'
+    };
+    var adminCode = document.getElementById('fAdminCode').value.trim();
+
+    if (execUrl) {
+      var wr = await pushToSheet('upsert', siteObj, adminCode);
+      if (wr && wr.ok) {
+        showToast('✅ 已寫回試算表並更新卡片牆');
+        sheetConnected = true;
+      } else {
+        showToast('⚠ 試算表寫回未成功（' + (wr && wr.error ? wr.error : '離線') + '），已先存本機');
+      }
+    } else {
+      showToast('✅ 已儲存至本機（尚未連接試算表寫回）');
+    }
+
+    if (isNew) {
+      sites.push(siteObj);
+    } else {
+      var idx = sites.findIndex(function(s) { return s.id === id; });
+      if (idx !== -1) sites[idx] = siteObj;
+    }
+    saveLocal();
+    updateSyncStatusUI();
+    renderCards();
+    closeSiteModal();
+  });
+
+  // Card action delegation
+  document.getElementById('siteCardsGrid').addEventListener('click', async function(e) {
+    var editBtn = e.target.closest('.act-edit');
+    if (editBtn) {
+      var s = sites.find(function(x) { return x.id === editBtn.getAttribute('data-id'); });
+      if (s) openSiteModal(s);
+      return;
+    }
+    var togBtn = e.target.closest('.act-toggle');
+    if (togBtn) {
+      var sid = togBtn.getAttribute('data-id');
+      var target = sites.find(function(x) { return x.id === sid; });
+      if (!target) return;
+      target.enabled = !target.enabled;
+      target.updatedAt = nowStamp();
+      saveLocal();
+      renderCards();
+      if (execUrl) {
+        var code = prompt('請輸入試算表寫入管理碼（取消則僅更新本機）：') || '';
+        if (code) await pushToSheet('toggle', target, code);
+      }
+      showToast(target.enabled ? '已啟用「' + target.name + '」' : '已停用「' + target.name + '」');
+      return;
+    }
+    var delBtn = e.target.closest('.act-delete');
+    if (delBtn) {
+      var did = delBtn.getAttribute('data-id');
+      if (BUILTIN_IDS[did]) {
+        showToast('內建核心站不可刪除，僅可停用');
+        return;
+      }
+      var dSite = sites.find(function(x) { return x.id === did; });
+      if (!dSite) return;
+      sites = sites.filter(function(x) { return x.id !== did; });
+      saveLocal();
+      renderCards();
+      if (execUrl) {
+        var dcode = prompt('請輸入試算表寫入管理碼以同步刪除（取消則僅刪本機）：') || '';
+        if (dcode) await pushToSheet('delete', { id: did }, dcode);
+      }
+      showToast('已刪除自訂網站「' + dSite.name + '」');
+    }
+  });
+
+  // Category & show disabled
+  document.getElementById('catPills').addEventListener('click', function(e) {
+    var pill = e.target.closest('.cat-pill');
+    if (!pill) return;
+    activeCat = pill.getAttribute('data-cat');
+    renderCards();
+  });
+  document.getElementById('showDisabledChk').addEventListener('change', function() {
+    showDisabled = this.checked;
+    renderCards();
+  });
+
+  // Cross-site search jump
+  document.getElementById('globalTargetSelect').addEventListener('change', updateParamHint);
+  document.getElementById('globalJumpBtn').addEventListener('click', function() {
+    var q = document.getElementById('globalSearchInput').value.trim();
+    var id = document.getElementById('globalTargetSelect').value;
+    var site = sites.find(function(s) { return s.id === id; });
+    if (!site) return;
+    var targetUrl = safeUrl(site.url);
+    if (q && site.supportsQueryParam) {
+      targetUrl += (targetUrl.indexOf('?') === -1 ? '?q=' : '&q=') + encodeURIComponent(q);
+    } else if (q) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(q).catch(function() {});
+      }
+      showToast('已複製「' + q + '」，請於開啟頁面貼上查詢');
+    }
+    window.open(targetUrl, '_blank', 'noopener,noreferrer');
+  });
+
+  // Sync modal
+  function openSyncModal() {
+    document.getElementById('execUrlInput').value = execUrl;
+    document.getElementById('syncModal').classList.add('open');
+  }
+  function closeSyncModal() { document.getElementById('syncModal').classList.remove('open'); }
+  document.getElementById('openSyncModalBtn').addEventListener('click', openSyncModal);
+  document.getElementById('bannerConfigBtn').addEventListener('click', openSyncModal);
+  document.getElementById('closeSyncModalBtn').addEventListener('click', closeSyncModal);
+  document.getElementById('saveExecUrlBtn').addEventListener('click', async function() {
+    execUrl = document.getElementById('execUrlInput').value.trim();
+    try { localStorage.setItem(STORAGE_KEY_EXEC, execUrl); } catch (e) {}
+    closeSyncModal();
+    if (execUrl) {
+      var ok = await fetchFromSheet();
+      if (!ok) showToast('⚠ 無法連線該網址，已保留本機模式');
+    } else {
+      sheetConnected = false;
+      updateSyncStatusUI();
+    }
+  });
+  document.getElementById('clearExecUrlBtn').addEventListener('click', function() {
+    execUrl = '';
+    sheetConnected = false;
+    try { localStorage.removeItem(STORAGE_KEY_EXEC); } catch (e) {}
+    closeSyncModal();
+    updateSyncStatusUI();
+    showToast('已切換回本機備援模式');
+  });
+  document.getElementById('refreshSheetBtn').addEventListener('click', function() {
+    if (execUrl) fetchFromSheet();
+    else { renderCards(); showToast('目前為本機備援模式，已重新整理卡片牆'); }
+  });
+
+  // CSV / JSON export & import
+  function csvCell(v) {
+    var s = String(v == null ? '' : v).replace(/"/g, '""');
+    return '"' + s + '"';
+  }
+  function buildCsvText() {
+    var headers = ['id', '名稱', '網址', '分類', '簡介', '圖示', '排序', '啟用', '更新時間', '維護者'];
+    var rows = [headers.map(csvCell).join(',')];
+    sites.forEach(function(s) {
+      rows.push([s.id, s.name, s.url, s.category, s.desc, s.icon, s.order, s.enabled ? 'TRUE' : 'FALSE', s.updatedAt, s.maintainer].map(csvCell).join(','));
+    });
+    return '\uFEFF' + rows.join('\n');
+  }
+  function downloadBlob(content, filename, mime) {
+    var blob = new Blob([content], { type: mime });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  }
+  document.getElementById('exportCsvBtn').addEventListener('click', function() {
+    downloadBlob(buildCsvText(), 'chishan_tcm_portal_sites.csv', 'text/csv;charset=utf-8');
+    showToast('已匯出 CSV 登錄表');
+  });
+  document.getElementById('exportJsonBtn').addEventListener('click', function() {
+    downloadBlob(JSON.stringify(sites, null, 2), 'chishan_tcm_portal_sites.json', 'application/json;charset=utf-8');
+    showToast('已匯出 JSON 備份');
+  });
+  document.getElementById('importDataBtn').addEventListener('click', function() {
+    document.getElementById('importFileInput').click();
+  });
+
+  function parseCsvRows(text) {
+    var lines = text.replace(/^\uFEFF/, '').split(/\r?\n/).filter(function(l) { return l.trim(); });
+    if (lines.length < 2) return [];
+    function splitLine(line) {
+      var out = [], cur = '', inQ = false;
+      for (var i = 0; i < line.length; i++) {
+        var ch = line[i];
+        if (inQ) {
+          if (ch === '"' && line[i + 1] === '"') { cur += '"'; i++; }
+          else if (ch === '"') inQ = false;
+          else cur += ch;
+        } else {
+          if (ch === '"') inQ = true;
+          else if (ch === ',') { out.push(cur); cur = ''; }
+          else cur += ch;
+        }
+      }
+      out.push(cur);
+      return out;
+    }
+    var imported = [];
+    for (var r = 1; r < lines.length; r++) {
+      var c = splitLine(lines[r]);
+      if (!c[0] || !c[1] || !c[2]) continue;
+      imported.push({
+        id: c[0].trim(),
+        name: c[1].trim(),
+        url: c[2].trim(),
+        category: (c[3] || '外部資源').trim(),
+        desc: (c[4] || '').trim(),
+        icon: (c[5] || '🌐').trim(),
+        order: Number(c[6]) || 50,
+        enabled: String(c[7] || 'TRUE').toUpperCase() !== 'FALSE',
+        updatedAt: (c[8] || nowStamp()).trim(),
+        maintainer: (c[9] || '藥劑科教學組').trim(),
+        supportsQueryParam: c[0].trim() === 'builtin_dhi'
+      });
+    }
+    return imported;
+  }
+
+  function applyImportedSites(arr) {
+    if (!Array.isArray(arr) || !arr.length) return 0;
+    var map = Object.create(null);
+    sites.forEach(function(s) { map[s.id] = s; });
+    var count = 0;
+    arr.forEach(function(it) {
+      if (!it || !it.id || !it.name || !it.url) return;
+      map[it.id] = it;
+      count++;
+    });
+    sites = Object.keys(map).map(function(k) { return map[k]; });
+    saveLocal();
+    renderCards();
+    return count;
+  }
+
+  document.getElementById('importFileInput').addEventListener('change', function(e) {
+    var file = e.target.files && e.target.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function() {
+      try {
+        var txt = String(reader.result || '');
+        var arr = file.name.toLowerCase().endsWith('.json') ? JSON.parse(txt) : parseCsvRows(txt);
+        var n = applyImportedSites(arr);
+        showToast('✅ 已匯入 ' + n + ' 筆網站設定');
+      } catch (err) {
+        showToast('匯入失敗：檔案格式錯誤');
+      }
+    };
+    reader.readAsText(file, 'utf-8');
+    e.target.value = '';
+  });
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') { closeSiteModal(); closeSyncModal(); }
+  });
+
+  // Public diagnostic & simulation API for automated verification
+  window.__CHISHAN_PORTAL_API__ = {
+    getSites: function() { return sites.slice(); },
+    buildCsvText: buildCsvText,
+    parseCsvRows: parseCsvRows,
+    applyImportedSites: applyImportedSites,
+    simulateSheetLoad: function(mockRows) {
+      var n = applyImportedSites(mockRows);
+      return n;
+    },
+    isSheetConnected: function() { return sheetConnected; }
+  };
+
+  loadLocal();
+  updateSyncStatusUI();
+  renderCards();
+  if (execUrl) fetchFromSheet();
+})();
+</script>
+</body>
+</html>

@@ -26437,5 +26437,92 @@ html:not([data-dhi-legacy="true"]) .dhi-v11-tool-group.dhi-v1048-hidden-tool,
 })();
 </script>
 
+
+<style id="dhi-ui-v1059-v15-platform-css">
+  #dhiV15PlatformLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    border-radius: 999px;
+    border: 1px solid #0f766e;
+    background: #0f766e;
+    color: #ffffff;
+    font-size: 12.5px;
+    font-weight: 800;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color .15s ease;
+  }
+  #dhiV15PlatformLink:hover,
+  #dhiV15PlatformLink:focus {
+    background: #115e59;
+    outline: none;
+  }
+  @media (max-width: 768px) {
+    #dhiV15PlatformLink .dhi-v15-full { display: none; }
+    #dhiV15PlatformLink .dhi-v15-short { display: inline; }
+  }
+  @media (min-width: 769px) {
+    #dhiV15PlatformLink .dhi-v15-short { display: none; }
+  }
+</style>
+<script id="dhi-ui-v1059-v15-platform-js">
+(function() {
+  if (window.__DHI_V15_PLATFORM__) return;
+
+  function mountPlatformBtn() {
+    if (document.getElementById('dhiV15PlatformLink')) return true;
+    var portalWrap = document.getElementById('dhiV14DbPortalWrap');
+    var dashBtn = document.getElementById('dhiV1059DashTriggerShell');
+    var shellBar = document.getElementById('dhiV1045ShellBar');
+    var parent = (portalWrap && portalWrap.parentElement) || (dashBtn && dashBtn.parentElement) || shellBar;
+    if (!parent) return false;
+
+    var a = document.createElement('a');
+    a.id = 'dhiV15PlatformLink';
+    a.href = './portal.html';
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.title = '開啟旗山醫院-藥劑科教學組｜中藥局資料庫平台（新分頁）';
+    a.innerHTML = '<span class="dhi-v15-full">🏥 旗山醫院-藥劑科教學組｜中藥局資料庫平台</span><span class="dhi-v15-short">🏥 中藥局平台</span>';
+
+    if (portalWrap && portalWrap.parentElement === parent) {
+      parent.insertBefore(a, portalWrap);
+    } else if (dashBtn && dashBtn.parentElement === parent) {
+      parent.insertBefore(a, dashBtn);
+    } else {
+      parent.appendChild(a);
+    }
+    window.__DHI_V15_PLATFORM__ = { version: 'v15', portalHref: './portal.html' };
+    return true;
+  }
+
+  // Support ?q= keyword auto-fill from portal.html cross-site search jump
+  function applyQueryParam() {
+    try {
+      var q = new URLSearchParams(window.location.search).get('q');
+      if (!q || !q.trim()) return;
+      q = q.trim();
+      var isAsciiDrug = /^[A-Za-z0-9\s\-+]+$/.test(q);
+      var targetInput = document.getElementById(isAsciiDrug ? 'drugSearchInput' : 'herbSearchInput');
+      if (targetInput) {
+        targetInput.value = q;
+        targetInput.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+    } catch (e) {}
+  }
+
+  if (!mountPlatformBtn()) {
+    var t = 0;
+    var iv = setInterval(function() {
+      t++;
+      if (mountPlatformBtn() || t >= 40) clearInterval(iv);
+    }, 100);
+  }
+  setTimeout(applyQueryParam, 350);
+})();
+</script>
+
 </body>
 </html>
