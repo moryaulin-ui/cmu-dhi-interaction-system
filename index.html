@@ -1736,6 +1736,865 @@ footer a {
   }
 }
 </style>
+
+<style id="dhi-ui-v1059-v13-mech-brief-css">
+  .dhi-v13-mech-banner {
+    background: #ecfdf5;
+    border-left: 4px solid #059669;
+    border-bottom: 1px solid #d1fae5;
+    padding: 10px 14px;
+    color: #064e3b;
+    box-sizing: border-box;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+  .dhi-v13-mech-banner.dhi-v13-mech-single {
+    border-radius: 10px;
+    border: 1px solid #a7f3d0;
+    border-left: 4px solid #059669;
+  }
+  .dhi-v13-mech-banner.dhi-v13-mech-conflict {
+    background: #f0fdf4;
+    border-left-color: #d97706;
+  }
+  .dhi-v13-mech-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 8px;
+  }
+  .dhi-v13-mech-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: 800;
+    color: #065f46;
+    background: #d1fae5;
+    border: 1px solid #a7f3d0;
+    border-radius: 999px;
+    padding: 2px 9px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .dhi-v13-mech-text {
+    font-size: 14.5px;
+    line-height: 1.55;
+    font-weight: 600;
+    color: #064e3b;
+    flex: 1 1 220px;
+    min-width: 0;
+  }
+  .dhi-v13-mech-tags {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+    margin-top: 2px;
+  }
+  .dhi-v13-mech-tag {
+    display: inline-flex;
+    align-items: center;
+    font-size: 11.5px;
+    font-weight: 700;
+    line-height: 1.25;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #047857;
+    border: 1px dashed #34d399;
+    cursor: help;
+    user-select: none;
+    transition: background-color .15s ease, border-color .15s ease;
+    max-width: 100%;
+  }
+  .dhi-v13-mech-tag:hover,
+  .dhi-v13-mech-tag:focus {
+    background: #d1fae5;
+    border-color: #059669;
+    outline: none;
+  }
+  .dhi-v13-mech-tag.is-conflict {
+    color: #92400e;
+    border-color: #f59e0b;
+    background: #fffbeb;
+  }
+  .dhi-v13-mech-tag.is-unknown {
+    color: #475569;
+    border-color: #94a3b8;
+    background: #f8fafc;
+  }
+  .dhi-v13-mech-detail {
+    margin-top: 6px;
+    font-size: 12px;
+    color: #334155;
+  }
+  .dhi-v13-mech-detail > summary {
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #047857;
+    list-style: none;
+    user-select: none;
+  }
+  .dhi-v13-mech-detail > summary::-webkit-details-marker {
+    display: none;
+  }
+  .dhi-v13-mech-detail > summary:hover {
+    text-decoration: underline;
+  }
+  .dhi-v13-mech-detail-box {
+    margin-top: 6px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.88);
+    border: 1px solid #d1fae5;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    line-height: 1.5;
+  }
+  .dhi-v13-mech-detail-row {
+    font-size: 12px;
+    color: #334155;
+  }
+  .dhi-v13-mech-detail-db {
+    font-weight: 700;
+    color: #0f766e;
+    margin-right: 4px;
+  }
+  #dhiV13MechPopover {
+    position: fixed;
+    z-index: 99999;
+    max-width: min(320px, calc(100vw - 20px));
+    background: #0f172a;
+    color: #f8fafc;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: 12.5px;
+    line-height: 1.5;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.28);
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(3px);
+    transition: opacity .14s ease, transform .14s ease;
+    box-sizing: border-box;
+    word-break: break-word;
+  }
+  #dhiV13MechPopover.is-open {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  @media (max-width: 640px) {
+    .dhi-v13-mech-banner {
+      padding: 9px 11px;
+    }
+    .dhi-v13-mech-text {
+      font-size: 14px;
+      flex-basis: 100%;
+    }
+  }
+</style>
+<script id="dhi-ui-v1059-v13-mech-brief-js">
+(function() {
+  if (window.__DHI_V13_MECH__) return;
+
+  var UNKNOWN_MSG = '機轉未明，文獻僅報告併用風險，建議監測';
+
+  var TAG_TIPS = {
+    'CYP3A4抑制': '抑制腸道或肝臟 CYP3A4 代謝酵素，使經由此酵素代謝的西藥血中濃度上升、作用或副作用增強。',
+    'CYP2C9抑制': '抑制肝臟 CYP2C9 代謝酵素（如 Warfarin、Phenytoin、部分降糖藥），可能使西藥血中濃度上升。',
+    'CYP2C19抑制': '抑制 CYP2C19 酵素，可能提高受質血中濃度，或降低需經此酵素活化之前驅藥（如 Clopidogrel）藥效。',
+    'CYP2D6抑制': '抑制 CYP2D6 代謝酵素，可能提高受質血中濃度，或影響前驅藥轉換為活性成分。',
+    'CYP1A2抑制': '抑制 CYP1A2 代謝酵素（如 Theophylline、Clozapine），可能導致西藥蓄積與毒性風險上升。',
+    'CYP抑制': '抑制肝臟或腸道細胞色素 P450 代謝酵素，減緩西藥分解排除，使血中濃度上升。',
+    'CYP誘導': '誘導／加速細胞色素 P450 代謝酵素活性，使西藥被代謝更快、血中濃度與療效下降。',
+    'P-gp': '影響 P-醣蛋白（P-gp / ABCB1）轉運蛋白對藥物的外排運送，進而改變西藥腸道吸收或血中濃度。',
+    'UGT/OATP': '影響 UGT 結合代謝或 OATP／BCRP 轉運蛋白路徑，可能改變西藥清除率或肝臟攝取量。',
+    '代謝抑制': '減緩西藥在體內的代謝或排除速度，可能使西藥血中濃度上升、作用或毒性增強。',
+    '代謝誘導': '加速西藥在體內的代謝或清除，可能導致西藥血中濃度不足、治療效果下降。',
+    '吸收影響': '改變胃腸道吸收速率、胃酸環境或生體可用率，進而影響西藥進入血中的藥量。',
+    '物理吸附／螯合': '成分（如膳食纖維、鞣質、金屬離子）在腸胃道與西藥結合或吸附而減少吸收，通常可透過錯開服藥時間降低影響。',
+    '蛋白結合競爭': '與西藥競爭血漿白蛋白結合位置，使游離態活性西藥暫時增加。',
+    '腎排泄': '影響腎臟過濾、分泌或再吸收過程，改變經腎排除西藥的血中濃度。',
+    '電解質失衡': '影響血鉀等體內電解質平衡（例如利尿或鉀離子流失），進而誘發或加重西藥不良反應。',
+    '抗血小板': '抑制血小板凝集或 thromboxane 路徑，與抗凝血／抗血小板西藥併用時會疊加出血風險。',
+    '抗凝疊加': '中藥成分具抗凝血或香豆素樣活性，與抗凝血西藥併用會放大抗凝效果與 INR 升高風險。',
+    '維生素K拮抗': '含維生素 K 成分，直接拮抗 Warfarin 抑制凝血因子合成的作用，使抗凝效果下降。',
+    '降血糖疊加': '中藥本身具降血糖作用，與降血糖西藥併用時藥效疊加，可能增加低血糖風險。',
+    '降血壓疊加': '具血管擴張或降血壓作用，與降壓西藥併用時可能使血壓降得過低而頭暈跌倒。',
+    '中樞抑制': '具鎮靜或中樞神經抑制作用，與鎮靜安眠、止痛或中樞西藥併用會加重嗜睡與昏沉。',
+    '中樞致痙攣': '含致痙攣或中樞神經刺激成分（如 4\'-O-methylpyridoxine），可能降低癲癇發作閾值或拮抗抗癲癇藥效。',
+    'QT延長': '可能影響心臟復極化並延長 QT 間期，與具相同風險之西藥併用會提高心律不整風險。',
+    '肝腎毒性': '對肝臟或腎臟造成額外代謝負擔或毒性疊加，併用時需密切監測肝腎功能指數。',
+    '結構類似': '中藥成分化學結構與西藥相似，可能產生類似藥理活性疊加或影響血中濃度表現。',
+    '血清素風險': '影響中樞血清素（5-HT）路徑，與抗憂鬱或血清素作用西藥併用需留意血清素症候群風險。',
+    'PD疊加': '藥效學（PD）協同或加成作用：兩者作用於相同生理方向，使藥效或不良反應疊加放大。',
+    'PD拮抗': '藥效學（PD）拮抗作用：兩者生理方向相反，可能互相抵銷而使西藥療效下降。',
+    '檢驗干擾': '中藥成分干擾特定免疫分析檢驗方法，造成血中藥物濃度測值偽升高或偽降低，非真實藥效變化。',
+    '無顯著影響': '現有臨床或文獻資料顯示兩者併用未見顯著藥動或藥效交互作用。',
+    '機轉未明': '原始資料庫或文獻未說明確切分子／藥理機轉，僅報告併用風險或臨床事件，建議密切監測。',
+    '跨庫分歧': '不同資料庫對此組合的方向或結論存在差異，請務必對照下方各庫原文與證據等級判讀。'
+  };
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function cleanNoiseMech(str) {
+    var s = String(str || '').trim();
+    if (!s) return '';
+    var stripped = s
+      .replace(/^(?:文獻回顧|案例報告|動物實驗|體外實驗|細胞實驗|臨床試驗|觀察性研究|系統性回顧|回顧文獻|個案報告|人體臨床試驗|交叉試驗|隨機對照試驗|cross-sectional study|case report|case series|review|animal study|in vitro|clinical trial|meta-analysis|systematic review|observational study|未明|機轉未明|不明|未知|無|無資料|文中未提及|unknown|unclear|n\/a|-|—)+[\s,，、;；。.]*$/i, '')
+      .trim();
+    if (/^注意觀察[:：]/.test(stripped)) return '';
+    return stripped;
+  }
+
+  function isExplicitUnknownText(str) {
+    var s = String(str || '').trim();
+    if (!s) return false;
+    return /^(?:未明|機轉未明|不明|未知|unknown|unclear|文中未提及|mechanism\s+unknown|not\s+clear)$/i.test(s);
+  }
+
+  function makeTag(label) {
+    var cls = '';
+    if (label === '跨庫分歧') cls = ' is-conflict';
+    else if (label === '機轉未明') cls = ' is-unknown';
+    return {
+      label: label,
+      tip: TAG_TIPS[label] || '依據原文資料庫記錄歸納之交互作用機轉分類。',
+      cls: cls
+    };
+  }
+
+  function dedupTags(list, isConflict) {
+    var seen = Object.create(null);
+    var out = [];
+    for (var i = 0; i < list.length; i++) {
+      var k = list[i];
+      if (!k || seen[k]) continue;
+      seen[k] = true;
+      out.push(makeTag(k));
+    }
+    if (isConflict && !seen['跨庫分歧']) {
+      if (out.length >= 3) out = out.slice(0, 2);
+      out.push(makeTag('跨庫分歧'));
+    }
+    return out.slice(0, 3);
+  }
+
+  function inferOutcomePhrase(direction, blob, isConflict) {
+    if (isConflict) return '各庫方向不一致，請對照下方原文並加強監測';
+    var hasBleed = /出血|INR|PT\/PTT|瘀青|瘀血|抗凝血|bleed|hemorrhag/i.test(blob);
+    var hasHypoGlu = /低血糖|hypoglyc/i.test(blob);
+    var hasHypoBp = /低血壓|hypotens/i.test(blob);
+    var hasSedation = /嗜睡|鎮靜|頭暈|呼吸抑制|sedat|drows/i.test(blob);
+    var hasQt = /\bQT\b|心律不整|torsade|arrhythm/i.test(blob);
+    var hasSeizure = /癲癇|痙攣|抽搐|seizure|convuls/i.test(blob);
+    var hasLiver = /肝毒性|肝損傷|hepatotox/i.test(blob);
+    var hasKidney = /腎毒性|腎損傷|nephrotox/i.test(blob);
+    var hasTox = /毒性|中毒|肌肉痠痛|橫紋肌|不良反應|副作用|toxic|myopath|rhabdomyoly/i.test(blob);
+    var hasConcUp = /濃度上升|濃度增加|濃度增高|濃度過高|AUC.*(?:增加|上升|提高)|Cmax.*(?:增加|上升|增高)|生體可用率.*(?:增加|上升)|血中累積|increase.*(?:concentration|level|AUC|bioavailability)/i.test(blob);
+    var hasConcDown = /濃度下降|濃度降低|濃度減少|AUC.*(?:下降|降低|減少)|Cmax.*(?:下降|降低|減少)|清除率.*(?:增加|上升)|decrease.*(?:concentration|level|AUC|bioavailability)/i.test(blob);
+
+    if (direction === '減少') {
+      if (hasSeizure) return '抗癲癇藥效下降或增加抽搐風險';
+      if (/warfarin|抗凝/i.test(blob) && /維他命\s*K|維生素\s*K|vitamin\s*K/i.test(blob)) return '抗凝藥效下降';
+      if (hasConcDown) return '西藥血中濃度與藥效下降';
+      return '西藥藥效下降';
+    }
+    if (direction === '不影響') {
+      return '現有文獻顯示無顯著臨床影響';
+    }
+    if (hasBleed) return '出血風險上升';
+    if (hasHypoGlu) return '低血糖風險上升';
+    if (hasHypoBp) return '低血壓風險上升';
+    if (hasQt) return 'QT 延長／心律不整風險上升';
+    if (hasSeizure) return '抽搐風險上升或影響抗癲癇控制';
+    if (hasSedation) return '嗜睡與中樞抑制風險上升';
+    if (hasLiver && hasKidney) return '肝腎毒性風險上升';
+    if (hasLiver) return '肝毒性風險上升';
+    if (hasKidney) return '腎毒性風險上升';
+    if (hasConcUp && hasTox) return '西藥血中濃度與毒性風險上升';
+    if (hasConcUp) return '西藥血中濃度上升';
+    if (hasTox) return '西藥毒性或副作用風險上升';
+    if (direction === '增加') return '西藥作用或不良反應風險上升';
+    return '併用風險可能改變，建議監測';
+  }
+
+  function summarizeFromPayload(p) {
+    var herb = String(p.herb || '').trim() || '此中藥／品項';
+    var drug = String(p.drug || '').trim() || '西藥';
+    var rawMechs = (p.rawMechs || []).filter(Boolean);
+    var rawEffects = (p.rawEffects || []).filter(Boolean);
+    var rawSummaries = (p.rawSummaries || []).filter(Boolean);
+    var direction = p.direction || '未知';
+    var isConflict = Boolean(p.isConflict);
+
+    // Strictly check if ALL provided mechanism fields explicitly say "未明" and there are NO summaries/literature clues
+    var mechCleaned = rawMechs.map(cleanNoiseMech).filter(Boolean);
+    var allExplicitlyUnknown = rawMechs.length > 0 && mechCleaned.length === 0 && rawMechs.every(isExplicitUnknownText) && rawSummaries.length === 0;
+    if (allExplicitlyUnknown) {
+      var unkOnly = isConflict
+        ? '機轉未明，文獻僅報告併用風險，各庫方向不一致，建議監測並對照原文'
+        : UNKNOWN_MSG;
+      return {
+        summary: unkOnly,
+        tags: dedupTags(['機轉未明'], isConflict),
+        category: 'unknown',
+        isConflict: isConflict,
+        details: p.details || []
+      };
+    }
+
+    var mechBlob = mechCleaned.join(' ； ');
+    var fullBlob = [mechBlob, rawSummaries.join(' ； '), rawEffects.join(' ； ')].filter(Boolean).join(' ； ');
+
+    var reasons = [];
+    var tags = [];
+
+    // 1. Structural similarity (check early so Ginseng x Digoxin captures both structural similarity and assay interference if present)
+    if (/結構類似|化學結構相似|類固醇結構|類似強心苷|structural\s*similar/i.test(fullBlob)) {
+      reasons.push('成分結構類似西藥並加強其作用');
+      tags.push('結構類似');
+    }
+
+    // 2. Assay interference
+    var isAssay = /檢驗干擾|偽升高|偽降低|假性升高|假性降低|\bFPIA\b|\bMEIA\b|immunoassay\s+interference|assay\s+interference/i.test(fullBlob);
+    if (isAssay && !reasons.length) {
+      var assaySummary = herb + '可能干擾特定免疫分析檢驗方法 → 血中濃度測值偽升高或偽降低（非真實藥效變化）';
+      if (isConflict) assaySummary += '；各庫方向不一致，請對照下方原文';
+      return {
+        summary: assaySummary,
+        tags: dedupTags(['檢驗干擾'], isConflict),
+        category: 'template',
+        isConflict: isConflict,
+        details: p.details || []
+      };
+    } else if (isAssay) {
+      reasons.push('並可能干擾特定免疫分析檢驗');
+      tags.push('檢驗干擾');
+    }
+
+    // 3. Specific CYP / P-gp / UGT-OATP detection
+    var cypMatch = fullBlob.match(/\bCYP\s*(3A4|3A5|3A|2C9|2C19|2D6|1A2|2E1|2B6)\b/i);
+    var cypIso = cypMatch ? ('CYP' + cypMatch[1].toUpperCase()) : '';
+    var hasCypAny = Boolean(cypIso) || /\bCYP\s*450\b|細胞色素|P450|肝臟酵素|代謝酵素|代謝酶/i.test(fullBlob);
+    var hasPgp = /\bP-?gp\b|P-glycoprotein|ABCB1|P-?醣蛋白/i.test(fullBlob);
+    var hasUgtOatp = /\bUGT\s*[0-9A-Z]*\b|\bOATP\s*[0-9A-Z]*\b|\bBCRP\b|SLCO1B1|葡萄糖醛酸化/i.test(fullBlob);
+
+    var isInhibit = /抑制.{0,14}(?:代謝|酵素|CYP|P-?gp|轉運|清除|分解|酶)|inhibit(?:s|ed|ing|ion)?\s+(?:of\s+)?(?:CYP|P-?gp|P-glycoprotein|UGT|OATP|metabolism|clearance)|(?:CYP\w*|P-?gp)\s*抑制|減緩.{0,8}代謝/i.test(fullBlob);
+    var isInduce = /誘導.{0,14}(?:代謝|酵素|CYP|P-?gp|轉運|酶)|induc(?:es|ed|ing|tion)?\s+(?:of\s+)?(?:CYP|P-?gp|P-glycoprotein|UGT|OATP|metabolism|clearance)|(?:CYP\w*|P-?gp)\s*誘導|加強.{0,14}代謝|加速.{0,10}代謝|代謝增加|促進.{0,8}代謝/i.test(fullBlob);
+    var isOralGutMetab = /口服.{0,16}(?:濃度增高|濃度上升|生體可用率)|靜脈注射.{0,14}不受影響|腸道.{0,8}(?:代謝|CYP3A4)|首渡效應|first-?pass/i.test(fullBlob);
+
+    if (isInhibit || (isOralGutMetab && direction === '增加')) {
+      if (cypIso) {
+        reasons.push('抑制 ' + cypIso + ' 代謝酵素');
+        tags.push(TAG_TIPS[cypIso + '抑制'] ? (cypIso + '抑制') : 'CYP抑制');
+      } else if (hasCypAny) {
+        reasons.push('抑制 CYP 代謝酵素');
+        tags.push('CYP抑制');
+      } else if (isOralGutMetab) {
+        reasons.push('抑制腸道首渡代謝');
+        tags.push('代謝抑制');
+      } else {
+        reasons.push('抑制西藥代謝排除');
+        tags.push('代謝抑制');
+      }
+      if (hasPgp) {
+        reasons.push('抑制 P-gp 外排轉運');
+        tags.push('P-gp');
+      }
+    } else if (isInduce) {
+      if (cypIso) {
+        reasons.push('誘導 ' + cypIso + ' 代謝酵素加速代謝');
+        tags.push('CYP誘導');
+      } else if (hasCypAny) {
+        reasons.push('誘導 CYP 代謝酵素加速代謝');
+        tags.push('CYP誘導');
+      } else {
+        reasons.push('加速西藥代謝排除');
+        tags.push('代謝誘導');
+      }
+      if (hasPgp) tags.push('P-gp');
+    } else {
+      if (hasPgp) {
+        reasons.push('影響 P-gp 外排轉運蛋白');
+        tags.push('P-gp');
+      }
+      if (hasUgtOatp) {
+        reasons.push('影響 UGT／OATP 代謝轉運路徑');
+        tags.push('UGT/OATP');
+      }
+      if (hasCypAny && !tags.length) {
+        reasons.push('影響肝臟 CYP 代謝酵素');
+        tags.push(direction === '減少' ? 'CYP誘導' : 'CYP抑制');
+      }
+    }
+
+    // 4. Physical adsorption / chelation / absorption
+    var isChelate = /螯合|吸附|鞣質|單寧|纖維素|膳食纖維|果膠|黏液質|結合.{0,8}吸收|chelat|adsorb|tannin|fiber/i.test(fullBlob);
+    var isAbsorb = /減少.{0,8}吸收|影響.{0,8}吸收|干擾.{0,8}吸收|延緩.{0,8}吸收|增加.{0,8}吸收|胃排空|生體可用率|bioavailability|absorption/i.test(fullBlob);
+    if (isChelate) {
+      reasons.push('在腸胃道產生物理吸附／螯合減少吸收（可錯開服藥時間）');
+      tags.push('物理吸附／螯合');
+    } else if (isAbsorb && !isOralGutMetab) {
+      reasons.push(direction === '減少' ? '減少腸胃道吸收' : '影響腸胃道吸收與生體可用率');
+      tags.push('吸收影響');
+    }
+
+    // 5. Protein binding competition
+    if (/蛋白結合|血漿蛋白|白蛋白|protein\s*binding|albumin/i.test(fullBlob)) {
+      reasons.push('競爭血漿蛋白結合使游離藥物增加');
+      tags.push('蛋白結合競爭');
+    }
+
+    // 6. Electrolyte / Renal excretion
+    var isPotassiumLoss = /鉀離子流失|低血鉀|血鉀降低|排鉀|hypokalem/i.test(fullBlob);
+    var isPotassiumGain = /含鉀|高血鉀|血鉀升高|hyperkalem/i.test(fullBlob);
+    var isRenal = /腎排泄|腎清除|腎臟排除|腎小管|renal\s*(?:excretion|clearance|elimination)/i.test(fullBlob);
+    if (isPotassiumLoss) {
+      reasons.push('導致鉀離子流失／低血鉀');
+      tags.push('電解質失衡');
+    } else if (isPotassiumGain) {
+      reasons.push('含鉀離子影響電解質平衡');
+      tags.push('電解質失衡');
+    }
+    if (isRenal) {
+      reasons.push('影響腎臟排泄清除');
+      tags.push('腎排泄');
+    }
+
+    // 7. Vitamin K antagonism
+    if (/維他命\s*K|維生素\s*K|vitamin\s*K/i.test(fullBlob)) {
+      reasons.push('含維生素 K 拮抗抗凝血作用');
+      tags.push('維生素K拮抗');
+    }
+
+    // 8. Antiplatelet / Anticoagulant PD additive
+    var hasThromboxane = /thromboxane|血栓素/i.test(fullBlob);
+    var hasPlatelet = /血小板|抗血小板|antiplatelet|platelet\s*aggreg/i.test(fullBlob);
+    var hasCoumarin = /香豆素|coumarin/i.test(fullBlob);
+    var hasInrCoag = /增加\s*INR|INR\s*值?升高|PT\/PTT|抗凝血作用加成|加重.{0,12}出血/i.test(fullBlob);
+    if (hasThromboxane) {
+      reasons.push('抑制 thromboxane 生成、抗血小板');
+      tags.push('抗血小板');
+    } else if (hasPlatelet && hasCoumarin) {
+      reasons.push('含香豆素並加強抗血小板作用');
+      tags.push('抗血小板');
+      tags.push('抗凝疊加');
+    } else if (hasPlatelet) {
+      reasons.push('抑制血小板凝集、抗血小板作用疊加');
+      tags.push('抗血小板');
+    } else if (hasCoumarin) {
+      reasons.push('含香豆素類成分並疊加抗凝血作用');
+      tags.push('抗凝疊加');
+    } else if (hasInrCoag && !/維他命\s*K|維生素\s*K|vitamin\s*K/i.test(fullBlob)) {
+      reasons.push('抗凝血作用疊加並使 INR／凝血指標上升');
+      tags.push('抗凝疊加');
+    }
+
+    // 9. Seizure / convulsant (e.g. Ginkgo 4'-O-Methylpyridoxine x Phenytoin)
+    if (/4'-?O-?Methylpyridoxine|引起\s*Seizure|誘發癲癇|致痙攣|降低癲癇閾值/i.test(fullBlob)) {
+      reasons.push('含致痙攣成分可能誘發抽搐並拮抗抗癲癇作用');
+      tags.push('中樞致痙攣');
+    }
+
+    // 10. Hypoglycemic PD
+    if (/降血糖作用(?:加成|疊加|增加)|本身具?降血糖|促進胰島素|胰島素敏感|低血糖風險|hypoglycem/i.test(fullBlob) && !/拮抗/.test(fullBlob)) {
+      reasons.push('降血糖藥效疊加');
+      tags.push('降血糖疊加');
+    } else if (/升血糖|血糖上升|拮抗降血糖|降低降血糖/i.test(fullBlob)) {
+      reasons.push('影響血糖調節並拮抗降血糖藥效');
+      tags.push('PD拮抗');
+    }
+
+    // 11. Antihypertensive / CV PD
+    if (/降血壓作用(?:加成|疊加|增加)|血管擴張|低血壓風險|hypotens/i.test(fullBlob)) {
+      reasons.push('降血壓／血管擴張作用疊加');
+      tags.push('降血壓疊加');
+    } else if (/抵銷.{0,8}(?:降血壓|利尿)|升血壓|血壓升高|高血壓/i.test(fullBlob)) {
+      reasons.push('拮抗降血壓／利尿藥效');
+      tags.push('PD拮抗');
+    }
+
+    // 12. CNS depression
+    if (/中樞(?:神經)?抑制|鎮靜作用(?:加成|疊加|增加)|嗜睡|安眠作用增強|GABA|呼吸抑制|CNS\s*depress/i.test(fullBlob)) {
+      reasons.push('中樞神經鎮靜抑制作用疊加');
+      tags.push('中樞抑制');
+    }
+
+    // 13. QT prolongation
+    if (/QT\s*延長|QT\s*prolong|心律不整|torsade/i.test(fullBlob)) {
+      reasons.push('延長 QT 間期／心律影響疊加');
+      tags.push('QT延長');
+    }
+
+    // 14. Serotonin
+    if (/血清素|serotonin|\b5-?HT\b|\bMAOI\b|單胺氧化酶/i.test(fullBlob)) {
+      reasons.push('影響中樞血清素路徑');
+      tags.push('血清素風險');
+    }
+
+    // 15. Hepatotoxicity / Nephrotoxicity
+    if (/肝毒性|肝損傷|腎毒性|腎損傷|hepatotox|nephrotox/i.test(fullBlob)) {
+      reasons.push('肝腎毒性負擔疊加');
+      tags.push('肝腎毒性');
+    }
+
+    // 16. Secondary grounded PD/PK fallback
+    if (!reasons.length) {
+      if (/膽固醇|降血脂|脂蛋白|cholesterol|lipid/i.test(fullBlob)) {
+        reasons.push('具降血脂調節作用與西藥協同加成');
+        tags.push('PD疊加');
+      } else if (/雌激素|荷爾蒙|甲狀腺|estrogen|thyroid|hormon/i.test(fullBlob)) {
+        reasons.push('具類荷爾蒙或內分泌調節作用');
+        tags.push(direction === '減少' ? 'PD拮抗' : 'PD疊加');
+      } else if (/免疫(?:刺激|增強|調節)|拮抗免疫抑制|immunostim|immunosuppress/i.test(fullBlob)) {
+        reasons.push('具免疫調節作用影響免疫抑制劑療效');
+        tags.push(direction === '減少' ? 'PD拮抗' : 'PD疊加');
+      } else if (/利尿作用(?:加成|增加)|利尿/i.test(fullBlob) && direction === '增加') {
+        reasons.push('利尿作用疊加');
+        tags.push('PD疊加');
+      } else if (/藥效(?:加成|疊加|增強)|作用加成|加強.*效果|協同作用|synerg|additive/i.test(fullBlob)) {
+        reasons.push('藥效學作用疊加');
+        tags.push('PD疊加');
+      } else if (/互相抵銷|抵銷.*(?:效果|藥效|療效)|拮抗|antagoni/i.test(fullBlob)) {
+        reasons.push('藥效學相互拮抗');
+        tags.push('PD拮抗');
+      } else if (/血中(?:藥物)?濃度(?:上升|增加|增高|過高|累積)/i.test(fullBlob)) {
+        reasons.push('使西藥體內暴露量或血中濃度上升');
+        tags.push('代謝抑制');
+      } else if (/血中(?:藥物)?濃度(?:下降|降低|減少)/i.test(fullBlob)) {
+        reasons.push('使西藥血中濃度下降');
+        tags.push('代謝誘導');
+      }
+    }
+
+    // 17. Explicitly no significant interaction
+    if (!reasons.length && direction === '不影響' && !isConflict && /無明顯影響|無顯著影響|並無影響|不受影響|無加成|no\s+significant/i.test(fullBlob)) {
+      return {
+        summary: herb + '與' + drug + '併用 → 現有文獻顯示無顯著交互作用影響',
+        tags: dedupTags(['無顯著影響'], false),
+        category: 'template',
+        isConflict: false,
+        details: p.details || []
+      };
+    }
+
+    // 18. Strict honesty fallback: unknown mechanism
+    if (!reasons.length) {
+      var unkSummary = isConflict
+        ? '機轉未明，文獻僅報告併用風險，各庫方向不一致，建議監測並對照原文'
+        : UNKNOWN_MSG;
+      return {
+        summary: unkSummary,
+        tags: dedupTags(['機轉未明'], isConflict),
+        category: 'unknown',
+        isConflict: isConflict,
+        details: p.details || []
+      };
+    }
+
+    var reasonStr = reasons.slice(0, 2).join('＋');
+    var outcomeStr = inferOutcomePhrase(direction, fullBlob, isConflict);
+    var summary = herb + reasonStr + ' → ' + outcomeStr;
+
+    return {
+      summary: summary,
+      tags: dedupTags(tags, isConflict),
+      category: 'template',
+      isConflict: isConflict,
+      details: p.details || []
+    };
+  }
+
+  function resolvePairDirection(pair) {
+    var dirs = [];
+    ['cmuDir', 'chimeiDir', 'pubmedDir', 'epmcDir', 'unpaywallDir'].forEach(function(k) {
+      var d = pair && pair[k] && pair[k].dir;
+      if (d && d !== '無' && d !== '未明示') dirs.push(d);
+    });
+    if (!dirs.length) return '未知';
+    var uniq = [];
+    dirs.forEach(function(d) { if (uniq.indexOf(d) === -1) uniq.push(d); });
+    if (uniq.length === 1) return uniq[0];
+    if (uniq.indexOf('增加') !== -1) return '增加';
+    if (uniq.indexOf('減少') !== -1) return '減少';
+    return uniq[0];
+  }
+
+  function summarizePair(pair) {
+    if (!pair) {
+      return { summary: UNKNOWN_MSG, tags: dedupTags(['機轉未明'], false), category: 'unknown', isConflict: false, details: [] };
+    }
+    var rawMechs = [];
+    var rawEffects = [];
+    var rawSummaries = [];
+    var details = [];
+    var litMap = (typeof DEFAULT_LITERATURE_MAP !== 'undefined' && DEFAULT_LITERATURE_MAP) ? DEFAULT_LITERATURE_MAP : {};
+
+    (pair.cmu || []).forEach(function(x) {
+      if (!x) return;
+      if (x.mechanism) rawMechs.push(x.mechanism);
+      if (x.summary) rawSummaries.push(x.summary);
+      var lits = litMap[(x.herb || '') + '||' + (x.drug || '')] || [];
+      lits.slice(0, 3).forEach(function(lit) {
+        if (lit && lit.interaction) rawSummaries.push(lit.interaction);
+      });
+      var dtxt = [x.mechanism, x.summary].filter(Boolean).join('｜');
+      if (dtxt) details.push({ db: '中醫大', text: dtxt });
+    });
+
+    (pair.chimei || []).forEach(function(x) {
+      if (!x) return;
+      if (x.mechanism) rawMechs.push(x.mechanism);
+      if (x.effect) rawEffects.push(x.effect);
+      var dtxt = [x.mechanism ? ('機轉：' + x.mechanism) : '', x.effect ? ('結果：' + x.effect) : ''].filter(Boolean).join('｜');
+      if (dtxt) details.push({ db: '奇美藥劑部', text: dtxt });
+    });
+
+    [['pubmed', 'PubMed'], ['epmc', 'Europe PMC'], ['unpaywall', 'Unpaywall']].forEach(function(entry) {
+      var arr = pair[entry[0]] || [];
+      arr.slice(0, 4).forEach(function(x) {
+        if (!x) return;
+        if (x.mechanism) rawMechs.push(x.mechanism);
+        if (x.outcome) rawEffects.push(x.outcome);
+        var dtxt = [x.mechanism ? ('機轉：' + x.mechanism) : '', x.outcome ? ('結果：' + x.outcome) : ''].filter(Boolean).join('｜');
+        if (dtxt) details.push({ db: entry[1], text: dtxt });
+      });
+    });
+
+    var seenDet = Object.create(null);
+    var uniqDetails = [];
+    details.forEach(function(d) {
+      var key = d.db + '::' + d.text;
+      if (!seenDet[key]) {
+        seenDet[key] = true;
+        uniqDetails.push(d);
+      }
+    });
+
+    return summarizeFromPayload({
+      herb: pair.herb || pair.herbDisplay || '',
+      drug: pair.drugDisplay || '',
+      rawMechs: rawMechs,
+      rawEffects: rawEffects,
+      rawSummaries: rawSummaries,
+      direction: resolvePairDirection(pair),
+      isConflict: pair.consensus === 'conflict',
+      details: uniqDetails.slice(0, 6)
+    });
+  }
+
+  function summarizeSingle(dbLabel, item, mode) {
+    if (!item) {
+      return { summary: UNKNOWN_MSG, tags: dedupTags(['機轉未明'], false), category: 'unknown', isConflict: false, details: [] };
+    }
+    var herb = item.herb || item.itemA || '';
+    var drug = item.drug || item.itemB || '';
+    var rawMechs = item.mechanism ? [item.mechanism] : [];
+    var rawEffects = [];
+    var rawSummaries = [];
+    if (item.effect) rawEffects.push(item.effect);
+    if (item.outcome) rawEffects.push(item.outcome);
+    if (item.summary) rawSummaries.push(item.summary);
+    if (mode === 'cmu' && typeof DEFAULT_LITERATURE_MAP !== 'undefined' && DEFAULT_LITERATURE_MAP) {
+      var lits = DEFAULT_LITERATURE_MAP[(item.herb || '') + '||' + (item.drug || '')] || [];
+      lits.slice(0, 3).forEach(function(lit) {
+        if (lit && lit.interaction) rawSummaries.push(lit.interaction);
+      });
+    }
+    var dir = '未知';
+    try {
+      if (typeof classifyInteractionDirection === 'function') {
+        var dObj = classifyInteractionDirection(
+          item.mechanism || '',
+          item.effect || item.outcome || item.summary || '',
+          item.advice || item.recommendation || '',
+          item.abstractText || '',
+          drug,
+          herb
+        );
+        if (dObj && dObj.dir) dir = dObj.dir;
+      }
+    } catch (e) {}
+
+    return summarizeFromPayload({
+      herb: herb,
+      drug: drug,
+      rawMechs: rawMechs,
+      rawEffects: rawEffects,
+      rawSummaries: rawSummaries,
+      direction: dir,
+      isConflict: false,
+      details: []
+    });
+  }
+
+  function renderBannerHtml(res, isSingle) {
+    var tagsHtml = (res.tags || []).map(function(t) {
+      return '<span class="dhi-v13-mech-tag' + t.cls + '" tabindex="0" role="button" data-mech-label="' + esc(t.label) + '" data-mech-tip="' + esc(t.tip) + '" title="' + esc(t.tip) + '">' + esc(t.label) + '</span>';
+    }).join('');
+
+    var detailHtml = '';
+    if (!isSingle && res.details && res.details.length) {
+      var rows = res.details.map(function(d) {
+        return '<div class="dhi-v13-mech-detail-row"><span class="dhi-v13-mech-detail-db">[' + esc(d.db) + ']</span>' + esc(d.text) + '</div>';
+      }).join('');
+      detailHtml =
+        '<details class="dhi-v13-mech-detail">' +
+          '<summary>▾ 看詳細機轉（共 ' + res.details.length + ' 筆原文依據）</summary>' +
+          '<div class="dhi-v13-mech-detail-box">' + rows + '</div>' +
+        '</details>';
+    }
+
+    return (
+      '<div class="dhi-v13-mech-banner' + (isSingle ? ' dhi-v13-mech-single' : '') + (res.isConflict ? ' dhi-v13-mech-conflict' : '') + '" data-mech-cat="' + esc(res.category) + '">' +
+        '<div class="dhi-v13-mech-row">' +
+          '<span class="dhi-v13-mech-label">🧬 機轉簡述</span>' +
+          '<span class="dhi-v13-mech-text">' + esc(res.summary) + '</span>' +
+          '<span class="dhi-v13-mech-tags">' + tagsHtml + '</span>' +
+        '</div>' +
+        detailHtml +
+      '</div>'
+    );
+  }
+
+  function renderPairBannerHtml(pair) {
+    return renderBannerHtml(summarizePair(pair), false);
+  }
+
+  function renderSingleBannerHtml(dbLabel, item, mode) {
+    return renderBannerHtml(summarizeSingle(dbLabel, item, mode), true);
+  }
+
+  function getPopover() {
+    var pop = document.getElementById('dhiV13MechPopover');
+    if (pop) return pop;
+    pop = document.createElement('div');
+    pop.id = 'dhiV13MechPopover';
+    pop.setAttribute('role', 'tooltip');
+    document.body.appendChild(pop);
+    return pop;
+  }
+
+  var pinnedTag = null;
+
+  function showMechPopover(el) {
+    if (!el) return;
+    var label = el.getAttribute('data-mech-label') || '';
+    var tip = el.getAttribute('data-mech-tip') || '';
+    if (!tip) return;
+    var pop = getPopover();
+    pop.innerHTML = '<div style="font-weight:800;color:#6ee7b7;margin-bottom:2px;">🧬 ' + esc(label) + '</div><div>' + esc(tip) + '</div>';
+    pop.classList.add('is-open');
+    var rect = el.getBoundingClientRect();
+    var popW = pop.offsetWidth || 280;
+    var popH = pop.offsetHeight || 64;
+    var left = Math.min(Math.max(10, rect.left), Math.max(10, window.innerWidth - popW - 10));
+    var top = rect.bottom + 8;
+    if (top + popH > window.innerHeight - 10) {
+      top = Math.max(10, rect.top - popH - 8);
+    }
+    pop.style.left = left + 'px';
+    pop.style.top = top + 'px';
+  }
+
+  function hideMechPopover() {
+    pinnedTag = null;
+    var pop = document.getElementById('dhiV13MechPopover');
+    if (pop) pop.classList.remove('is-open');
+  }
+
+  document.addEventListener('mouseover', function(e) {
+    var tag = e.target && e.target.closest ? e.target.closest('.dhi-v13-mech-tag') : null;
+    if (tag) showMechPopover(tag);
+  });
+  document.addEventListener('mouseout', function(e) {
+    var tag = e.target && e.target.closest ? e.target.closest('.dhi-v13-mech-tag') : null;
+    if (tag && pinnedTag !== tag) hideMechPopover();
+  });
+  document.addEventListener('focusin', function(e) {
+    var tag = e.target && e.target.closest ? e.target.closest('.dhi-v13-mech-tag') : null;
+    if (tag) showMechPopover(tag);
+  });
+  document.addEventListener('focusout', function(e) {
+    var tag = e.target && e.target.closest ? e.target.closest('.dhi-v13-mech-tag') : null;
+    if (tag && pinnedTag !== tag) hideMechPopover();
+  });
+  document.addEventListener('click', function(e) {
+    var tag = e.target && e.target.closest ? e.target.closest('.dhi-v13-mech-tag') : null;
+    if (tag) {
+      e.stopPropagation();
+      if (pinnedTag === tag) hideMechPopover();
+      else { pinnedTag = tag; showMechPopover(tag); }
+      return;
+    }
+    if (pinnedTag) hideMechPopover();
+  });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') hideMechPopover();
+  });
+
+  function computeCoverageStats() {
+    var pairs = Array.isArray(window.__cachedIntegratedPairs) ? window.__cachedIntegratedPairs : [];
+    var stats = {
+      integrated: { total: pairs.length, nonEmpty: 0, template: 0, unknown: 0, conflict: 0 },
+      singleDbs: {}
+    };
+    pairs.forEach(function(p) {
+      var r = summarizePair(p);
+      if (r.summary && r.summary.trim()) stats.integrated.nonEmpty++;
+      if (r.category === 'template') stats.integrated.template++;
+      else stats.integrated.unknown++;
+      if (r.isConflict) stats.integrated.conflict++;
+    });
+
+    var dbSources = [
+      ['cmu', '中醫大', (typeof state !== 'undefined' && Array.isArray(state.interactions) ? state.interactions : (typeof DEFAULT_INTERACTIONS !== 'undefined' ? DEFAULT_INTERACTIONS : []))],
+      ['chimei', '奇美藥劑部', (typeof state !== 'undefined' && Array.isArray(state.chimeiData) ? state.chimeiData : [])],
+      ['pubmed', 'PubMed', (typeof state !== 'undefined' && Array.isArray(state.pubmedData) ? state.pubmedData : [])],
+      ['epmc', 'Europe PMC', (typeof state !== 'undefined' && Array.isArray(state.epmcData) ? state.epmcData : [])],
+      ['unpaywall', 'Unpaywall', (typeof state !== 'undefined' && Array.isArray(state.unpaywallData) ? state.unpaywallData : [])]
+    ];
+    dbSources.forEach(function(src) {
+      var arr = src[2] || [];
+      var s = { total: arr.length, nonEmpty: 0, template: 0, unknown: 0 };
+      arr.forEach(function(item) {
+        var r = summarizeSingle(src[1], item, src[0]);
+        if (r.summary && r.summary.trim()) s.nonEmpty++;
+        if (r.category === 'template') s.template++;
+        else s.unknown++;
+      });
+      stats.singleDbs[src[0]] = s;
+    });
+    return stats;
+  }
+
+  window.__DHI_V13_MECH__ = {
+    version: 'v13',
+    summarizeFromPayload: summarizeFromPayload,
+    summarizePair: summarizePair,
+    summarizeSingle: summarizeSingle,
+    renderPairBannerHtml: renderPairBannerHtml,
+    renderSingleBannerHtml: renderSingleBannerHtml,
+    computeCoverageStats: computeCoverageStats,
+    TAG_TIPS: TAG_TIPS
+  };
+})();
+</script>
+
 </head>
 <body class="min-h-screen flex flex-col pb-24 dhi-minimal-collapsed">
   <!-- Frosted-Glass Sticky Header (Modeled after Chishan Ordering System) -->
@@ -5298,6 +6157,7 @@ function fetchPairDetailAll_(herbName, drugName) {
             </div>
           ` : ''}
 
+          ${window.__DHI_V13_MECH__ ? window.__DHI_V13_MECH__.renderSingleBannerHtml('中醫大', item, 'cmu') : ''}
           ${item.summary ? `
             <div>
               <h4 class="text-xs font-bold text-slate-500 uppercase tracking-wide mb-1">交互作用摘要</h4>
@@ -5436,6 +6296,7 @@ function fetchPairDetailAll_(herbName, drugName) {
             </div>
           </div>
 
+          ${window.__DHI_V13_MECH__ ? window.__DHI_V13_MECH__.renderSingleBannerHtml('奇美藥劑部', item, 'chimei') : ''}
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
             ${item.mechanism ? `
               <div class="rounded-lg bg-slate-50 border border-slate-200 p-3">
@@ -6076,6 +6937,7 @@ function fetchPairDetailAll_(herbName, drugName) {
             <p class="text-xs ${hasRec ? 'text-amber-950 font-medium' : 'text-slate-500'} leading-relaxed">${escapeHtml(item.recommendation)}</p>
           </div>
 
+          ${window.__DHI_V13_MECH__ ? window.__DHI_V13_MECH__.renderSingleBannerHtml(isEpmc ? 'Europe PMC' : (isUpw ? 'Unpaywall' : 'PubMed'), item, sourceMode) : ''}
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
             <div class="bg-slate-50 border border-slate-200/80 rounded-lg p-3">
               <div class="font-bold text-slate-700 mb-1">交互作用機轉</div>
@@ -7229,6 +8091,7 @@ function fetchPairDetailAll_(herbName, drugName) {
             <span class="font-bold text-slate-700">綜合摘要：</span>
             <span>${escapeHtml(synthParts.join(' ｜ '))}</span>
           </div>
+          ${window.__DHI_V13_MECH__ ? window.__DHI_V13_MECH__.renderPairBannerHtml(pair) : ''}
           ${(() => {
             const mon = getClinicalMonitoringPlan(pair.drugDisplay);
             if (!mon) return '';
@@ -13869,12 +14732,16 @@ function fetchPairDetailAll_(herbName, drugName) {
           }
           const isNti = (typeof classifyHighAlertNtiDrug === 'function' && Boolean(classifyHighAlertNtiDrug(p.drugDisplay)));
           const dbCount = ['cmu', 'chimei', 'pubmed', 'epmc', 'unpaywall'].filter(k => Array.isArray(p[k]) && p[k].length > 0).length;
+          const mechBrief = (window.__DHI_V13_MECH__ && typeof window.__DHI_V13_MECH__.summarizePair === 'function')
+            ? window.__DHI_V13_MECH__.summarizePair(p).summary
+            : '';
           return {
             herb: p.herbDisplay || '',
             drug: p.drugDisplay || '',
             brand: brand,
             isNti: isNti,
             level: level,
+            mechBrief: mechBrief,
             symptoms: symptoms.slice(0, 3),
             dbCount: dbCount
           };
@@ -13903,6 +14770,7 @@ function fetchPairDetailAll_(herbName, drugName) {
           const drugTitle = (it.brand && it.brand !== '-') ? `${it.drug}（本院常見品項：${it.brand}）` : it.drug;
           lines.push(`${idx + 1}. 【${it.herb}】＋【${drugTitle}】${it.isNti ? ' [高警訊藥品]' : ''}`);
           lines.push(`   安全等級：${it.level.badge}`);
+          if (it.mechBrief) lines.push(`   作用原因（機轉簡述）：${it.mechBrief}`);
           lines.push(`   建議做法：${it.level.action}`);
           if (it.symptoms.length) {
             lines.push('   自我觀察重點：');
@@ -13951,6 +14819,7 @@ function fetchPairDetailAll_(herbName, drugName) {
               <div class="font-bold text-slate-900">${idx + 1}. ${escHtml(it.herb)} ＋ ${drugTitle}${ntiTag}</div>
               <span class="px-2.5 py-0.5 rounded-full text-xs font-bold border ${it.level.badgeCls}">${escHtml(it.level.badge)}</span>
             </div>
+            ${it.mechBrief ? `<div class="mb-1.5 px-2.5 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-950"><strong>🧬 作用原因：</strong>${escHtml(it.mechBrief)}</div>` : ''}
             <div class="text-slate-800"><strong>建議做法：</strong>${escHtml(it.level.action)}</div>
             ${symHtml}
           </div>`;
@@ -14917,7 +15786,11 @@ function fetchPairDetailAll_(herbName, drugName) {
           if (p.epmc && p.epmc.length) dbs.push(`EPMC ${p.epmc.length} 筆`);
           if (p.unpaywall && p.unpaywall.length) dbs.push(`Unpaywall ${p.unpaywall.length} 筆`);
 
-          const mech = (p.cmu && p.cmu[0] && p.cmu[0].mechanism) ||
+          const mechBrief = (window.__DHI_V13_MECH__ && typeof window.__DHI_V13_MECH__.summarizePair === 'function')
+            ? window.__DHI_V13_MECH__.summarizePair(p).summary
+            : '';
+          const mech = mechBrief ||
+            (p.cmu && p.cmu[0] && p.cmu[0].mechanism) ||
             (p.chimei && p.chimei[0] && (p.chimei[0].mechanism || p.chimei[0].advice)) ||
             (p.pubmed && p.pubmed[0] && (p.pubmed[0].conclusion || p.pubmed[0].title)) ||
             '資料庫僅收錄初步文獻線索，建議人工核閱全文';
