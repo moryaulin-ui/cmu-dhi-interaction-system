@@ -2751,94 +2751,7 @@ footer a {
     }
   </style>
 
-  <style id="dhi-v17-ndltd-css">
-    #dhiV17NdltdPanel {
-      background: var(--theme-surface, #ffffff);
-      border: 1.5px solid #c7d2fe;
-      border-radius: 14px;
-      padding: 14px 16px;
-      margin-bottom: 12px;
-      box-shadow: 0 2px 8px rgba(49, 46, 129, 0.06);
-      max-width: 100%;
-      overflow-wrap: anywhere;
-    }
-    #dhiV17NdltdPanel.hidden { display: none !important; }
-    .ndltd-head {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
-      margin-bottom: 10px;
-    }
-    .ndltd-title { font-size: 14.5px; font-weight: 800; color: #312e81; display: flex; align-items: center; gap: 6px; }
-    .ndltd-mem-badge {
-      display: inline-flex; align-items: center; gap: 5px;
-      padding: 3px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
-      background: #eef2ff; color: #3730a3; border: 1px solid #c7d2fe;
-    }
-    .ndltd-mem-badge.is-hit { background: #ecfdf5; color: #065f46; border-color: #6ee7b7; }
-    .ndltd-notice {
-      background: #fffbeb; border: 1px solid #fcd34d; border-left: 4px solid #d97706;
-      border-radius: 10px; padding: 9px 12px; font-size: 12px; color: #92400e; margin-bottom: 10px;
-      line-height: 1.55;
-    }
-    .ndltd-query-box {
-      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
-      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 9px 12px; margin-bottom: 10px;
-    }
-    .ndltd-query-code {
-      flex: 1 1 240px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12.5px; color: #1e1b4b; background: #ffffff; border: 1px solid #cbd5e1;
-      border-radius: 8px; padding: 7px 10px; min-width: 0; width: 100%;
-    }
-    .ndltd-btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
-      min-height: 36px; padding: 6px 12px; border-radius: 9px; font-size: 12.5px; font-weight: 700;
-      cursor: pointer; border: 1px solid #cbd5e1; background: #ffffff; color: #1e293b; text-decoration: none;
-      white-space: nowrap; transition: background-color .15s, border-color .15s;
-    }
-    .ndltd-btn:hover { background: #f1f5f9; }
-    .ndltd-btn.primary { background: #4338ca; color: #ffffff; border-color: #4338ca; }
-    .ndltd-btn.primary:hover { background: #3730a3; }
-    .ndltd-btn.emerald { background: #0f766e; color: #ffffff; border-color: #0f766e; }
-    .ndltd-btn.emerald:hover { background: #115e59; }
-    .ndltd-form-wrap {
-      margin-top: 10px; padding: 12px; border-radius: 11px;
-      background: #f8fafc; border: 1px solid #c7d2fe;
-    }
-    .ndltd-form-wrap.hidden { display: none !important; }
-    .ndltd-form-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin-bottom: 8px;
-    }
-    .ndltd-field label { display: block; font-size: 11.5px; font-weight: 700; color: #334155; margin-bottom: 3px; }
-    .ndltd-field input, .ndltd-field textarea, .ndltd-field select {
-      width: 100%; padding: 7px 9px; border: 1px solid #cbd5e1; border-radius: 8px;
-      font-size: 12.5px; background: #ffffff; color: #0f172a;
-    }
-    .ndltd-status-msg { font-size: 12px; font-weight: 700; margin-top: 6px; }
-    .ndltd-status-msg.ok { color: #047857; }
-    .ndltd-status-msg.warn { color: #b45309; }
-    .ndltd-status-msg.err { color: #be123c; }
-    /* Dashboard NDLTD card */
-    .dhi-cd-ndltd-card {
-      margin-top: 14px; background: #eef2ff; border: 1.5px solid #a5b4fc;
-      border-radius: 12px; padding: 13px 15px;
-    }
-    .dhi-cd-ndltd-head {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
-      margin-bottom: 10px;
-    }
-    .dhi-cd-ndltd-title { font-size: 14px; font-weight: 800; color: #312e81; }
-    .dhi-cd-ndltd-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 8px;
-    }
-    .dhi-cd-ndltd-kpi {
-      background: #ffffff; border: 1px solid #c7d2fe; border-radius: 9px; padding: 8px 10px;
-    }
-    .dhi-cd-ndltd-kpi .k-lbl { font-size: 11px; color: #475569; font-weight: 600; }
-    .dhi-cd-ndltd-kpi .k-val { font-size: 18px; font-weight: 800; color: #312e81; font-variant-numeric: tabular-nums; margin-top: 2px; }
-    .dhi-cd-ndltd-kpi .k-val.sm { font-size: 12px; font-weight: 700; line-height: 1.35; }
-    @media print {
-      #dhiV17NdltdPanel { display: none !important; }
-    }
-  </style>
+  
 </head>
 <body class="min-h-screen flex flex-col pb-24 dhi-minimal-collapsed">
   <!-- Frosted-Glass Sticky Header (Modeled after Chishan Ordering System) -->
@@ -3095,7 +3008,7 @@ footer a {
           <button type="button" id="anticoagQuickCardBtn" title="高警訊抗凝血／抗血小板專區速查卡：Warfarin／DOAC／抗血小板 × 活血補益中藥五庫即時矩陣與圍手術期停藥檢核（快捷鍵 Alt+A）" class="text-xs sm:text-sm font-semibold text-rose-800 hover:text-rose-950 flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-rose-50/90 hover:bg-rose-100 border border-rose-300 transition">
             <span>🩸 抗凝血專區</span>
           </button>
-          <button type="button" id="rubricTwDbBtn" title="中醫大×奇美 15 大文獻判讀基準（R01–R15）與台灣本土三庫（GRB／臺灣博碩士論文／中文期刊）一鍵檢索面板（快捷鍵 Alt+R）" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 hover:border-emerald-300 transition shadow-sm">
+          <button type="button" id="rubricTwDbBtn" title="中醫大×奇美 15 大文獻判讀基準（R01–R15）與台灣本土多資料庫（GRB／中文期刊）一鍵檢索面板（快捷鍵 Alt+R）" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 hover:border-emerald-300 transition shadow-sm">
             <span>📚</span><span>15基準/本土庫</span>
           </button>
           <button type="button" id="formulationDoseBtn" title="中藥炮製／劑型與劑量門檻對照提醒卡（水煎劑 vs 濃縮散 vs 單體／PO vs IV 途徑差異・快捷鍵 Alt+F）" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100 hover:border-amber-300 transition shadow-sm">
@@ -3462,7 +3375,6 @@ footer a {
             <span id="pubmedCountBadge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800">PubMed 0 筆</span>
             <span id="epmcCountBadge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Europe PMC 0 筆</span>
             <span id="unpaywallCountBadge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">Unpaywall OA 0 筆</span>
-            <span id="ndltdCountBadge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800">博碩士論文 0 筆</span>
             <span id="queryModeHint" class="text-xs text-slate-500"></span>
           </div>
 
@@ -3476,7 +3388,6 @@ footer a {
               <button type="button" data-dbsource="pubmed" class="dbsource-btn px-2.5 py-1 rounded-md font-medium text-slate-600 hover:bg-white">PubMed</button>
               <button type="button" data-dbsource="epmc" class="dbsource-btn px-2.5 py-1 rounded-md font-medium text-emerald-700 hover:bg-white">🧬 Europe PMC</button>
               <button type="button" data-dbsource="unpaywall" class="dbsource-btn px-2.5 py-1 rounded-md font-medium text-amber-800 hover:bg-white">🔓 Unpaywall OA</button>
-              <button type="button" data-dbsource="ndltd" class="dbsource-btn px-2.5 py-1 rounded-md font-medium text-indigo-700 hover:bg-white">🎓 台灣博碩士論文</button>
             </div>
             <input type="text" id="resultKeywordInput" placeholder="在結果中找關鍵字..."
                    class="px-3 py-1.5 text-xs bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500 w-44 sm:w-52" />
@@ -3707,53 +3618,7 @@ footer a {
         </div>
       </div>
 
-      <section id="dhiV17NdltdPanel" class="hidden" aria-label="台灣博碩士論文中文檢索與試算表記憶">
-        <div class="ndltd-head">
-          <div class="ndltd-title">🎓 台灣博碩士論文知識加值系統（NDLTD）中文檢索與試算表記憶</div>
-          <div class="flex flex-wrap items-center gap-2">
-            <label class="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-900 bg-indigo-50 border border-indigo-200 rounded-full px-2.5 py-1 cursor-pointer select-none">
-              <input type="checkbox" id="ndltdSyncToggle" checked class="accent-indigo-700 w-3.5 h-3.5" />
-              <span>啟用試算表同步</span>
-            </label>
-            <span id="ndltdMemoryStatusBadge" class="ndltd-mem-badge">🔄 連線試算表中…</span>
-          </div>
-        </div>
-        <div class="ndltd-notice" id="ndltdCaptchaNotice">
-          ⚠ <strong>尊重 NDLTD 館方規範</strong>：國家圖書館 NDLTD 站點具圖形驗證碼與跨網域（CORS）限制，本系統不繞過驗證碼、亦不捏造論文結果。查詢時優先讀取「NDLTD中文檢索記憶」試算表；若尚未收錄，請點擊「一鍵開啟 NDLTD 檢索」自動複製中文檢索式前往查詢，並將查得論文透過下方表單寫入試算表記憶（append-only 自動去重）。
-        </div>
-        <div class="ndltd-query-box">
-          <input type="text" id="ndltdQueryInput" class="ndltd-query-code" aria-label="NDLTD 中文檢索式" placeholder="請先選擇中藥或西藥，或直接輸入中文檢索詞（如：丹參 交互作用）" />
-          <button type="button" id="ndltdCopyQueryBtn" class="ndltd-btn">📋 複製檢索式</button>
-          <a id="ndltdOpenSiteBtn" href="https://ndltd.ncl.edu.tw/cgi-bin/gs32/gsweb.cgi/ccd=ze9bYW/webmge?mode=basic" target="_blank" rel="noopener noreferrer" class="ndltd-btn primary">🎓 一鍵開啟 NDLTD 檢索 ↗</a>
-          <button type="button" id="ndltdSyncBtn" class="ndltd-btn">🔄 同步試算表記憶</button>
-          <button type="button" id="ndltdToggleFormBtn" class="ndltd-btn emerald">➕ 匯入／寫入論文記憶</button>
-        </div>
-        <div id="ndltdHitBanner" class="text-xs text-slate-600 font-medium"></div>
-        <div id="ndltdImportFormWrap" class="ndltd-form-wrap hidden">
-          <div class="text-xs font-bold text-indigo-950 mb-2">📝 匯入查得之台灣博碩士論文至試算表「NDLTD中文檢索記憶」（append-only，依原文連結或題名＋作者＋年份自動去重）</div>
-          <div class="ndltd-form-grid">
-            <div class="ndltd-field"><label for="ndltdInTitle">論文題名 *</label><input type="text" id="ndltdInTitle" placeholder="例：丹參併用 Warfarin 之藥動學交互作用研究" /></div>
-            <div class="ndltd-field"><label for="ndltdInAuthor">作者 *</label><input type="text" id="ndltdInAuthor" placeholder="例：王小明" /></div>
-            <div class="ndltd-field"><label for="ndltdInYear">年份 *</label><input type="text" id="ndltdInYear" placeholder="例：112 或 2023" /></div>
-            <div class="ndltd-field"><label for="ndltdInSchool">學校系所</label><input type="text" id="ndltdInSchool" placeholder="例：中國醫藥大學 藥學系" /></div>
-            <div class="ndltd-field"><label for="ndltdInDegree">學位</label><select id="ndltdInDegree"><option value="碩士">碩士</option><option value="博士">博士</option><option value="其他">其他</option></select></div>
-            <div class="ndltd-field"><label for="ndltdInHerb">中藥／方劑</label><input type="text" id="ndltdInHerb" placeholder="自動帶入所選中藥" /></div>
-            <div class="ndltd-field"><label for="ndltdInDrug">西藥</label><input type="text" id="ndltdInDrug" placeholder="自動帶入所選西藥" /></div>
-            <div class="ndltd-field"><label for="ndltdInKeywords">關鍵字</label><input type="text" id="ndltdInKeywords" placeholder="例：丹參、Warfarin、CYP2C9、交互作用" /></div>
-            <div class="ndltd-field"><label for="ndltdInUrl">原文連結（NDLTD 永久網址）</label><input type="url" id="ndltdInUrl" placeholder="https://hdl.handle.net/11296/..." /></div>
-            <div class="ndltd-field"><label for="ndltdInWriteKey">寫入驗證碼（若後端有設 NDLTD_WRITE_KEY）</label><input type="password" id="ndltdInWriteKey" placeholder="選填／依後端設定" /></div>
-          </div>
-          <div class="ndltd-field mb-2">
-            <label for="ndltdInSummary">摘要／機轉簡述</label>
-            <textarea id="ndltdInSummary" rows="2" placeholder="輸入論文摘要重點或藥理機轉簡述（若未提供將誠實顯示「機轉／摘要資料未提供」）"></textarea>
-          </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <button type="button" id="ndltdSaveBtn" class="ndltd-btn emerald">💾 寫入試算表記憶並更新儀表板</button>
-            <button type="button" id="ndltdCancelFormBtn" class="ndltd-btn">取消</button>
-            <span id="ndltdFormMsg" class="ndltd-status-msg"></span>
-          </div>
-        </div>
-      </section>
+      
 
       <div id="dhiV16ExpandToolbar" class="hidden" role="region" aria-label="查詢結果展開控制工具列">
         <div class="dhi-v16-tb-left">
@@ -3929,7 +3794,7 @@ footer a {
               <div class="font-serif-tc font-bold text-amber-900">③ 藥師審閱規則與流量紀錄（已隱藏）</div>
               <ul class="space-y-0.5 text-amber-950/80 list-disc list-inside">
                 <li><strong>臨床判讀邏輯庫</strong>（藥師審閱防錯規則）</li>
-                <li><strong>跨庫分歧自動覆核紀錄</strong>（三庫差異追蹤）</li>
+                <li><strong>跨庫分歧自動覆核紀錄</strong>（多資料庫差異追蹤）</li>
                 <li><strong>系統流量與查詢紀錄</strong>（Web App 統計後端）</li>
               </ul>
             </div>
@@ -4076,7 +3941,7 @@ footer a {
                 <tr>
                   <td class="px-3 py-2 font-bold text-sky-900"><code class="bg-sky-50 px-1.5 py-0.5 rounded border border-sky-200">01_主程式_PubMed同步排程.gs</code></td>
                   <td class="px-3 py-2 text-slate-500 font-mono text-[11px]">pubmed_dhi_5min_sync.gs</td>
-                  <td class="px-3 py-2 text-slate-700">v5.27 核心主檔：每 5 分鐘醫砭排程、PMC 全文無截斷讀取與分塊翻譯、三庫一致性與 5 次重讀稽核</td>
+                  <td class="px-3 py-2 text-slate-700">v5.27 核心主檔：每 5 分鐘醫砭排程、PMC 全文無截斷讀取與分塊翻譯、多資料庫一致性與 5 次重讀稽核</td>
                   <td class="px-3 py-2"><span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[10px]">必備主檔</span></td>
                 </tr>
                 <tr>
@@ -5098,7 +4963,7 @@ function fetchPairDetailAll_(herbName, drugName) {
       return valid[rawCategory] ? rawCategory : '健康食品';
     }
 
-    // v5.6 三庫統一分類引擎（左側交互品項 6 大類 × 右側西藥臨床治療 9 大類）
+    // v5.6 多資料庫統一分類引擎（左側交互品項 6 大類 × 右側西藥臨床治療 9 大類）
     const UNIFIED_HERB_CAT_ORDER = ['中藥（方劑）', '中藥（單味藥）', '健康食品', '水果', '菸', '酒'];
     const UNIFIED_DRUG_CAT_ORDER = [
       '抗凝血／抗血小板／血栓溶解',
@@ -5393,7 +5258,7 @@ function fetchPairDetailAll_(herbName, drugName) {
     function getActiveDbTotalCount() { return ACTIVE_DB_CATALOG.length; }
     function getActiveDbCountZh() {
       const n = ACTIVE_DB_CATALOG.length;
-      const map = { 1: '單庫', 2: '雙庫', 3: '三庫', 4: '四庫', 5: '五庫', 6: '六庫', 7: '七庫', 8: '八庫', 9: '九庫', 10: '十庫' };
+      const map = { 1: '單庫', 2: '雙庫', 3: '多資料庫', 4: '四庫', 5: '五庫', 6: '六庫', 7: '七庫', 8: '八庫', 9: '九庫', 10: '十庫' };
       return map[n] || `${n}庫`;
     }
     function getActiveDbNamesStr() { return ACTIVE_DB_CATALOG.map(d => d.label).join(' ＋ '); }
@@ -6261,7 +6126,7 @@ function fetchPairDetailAll_(herbName, drugName) {
         label.textContent = `中醫大 ${state.interactions.length.toLocaleString()} · 奇美 ${state.chimeiData.length.toLocaleString()} · ${pmText} · Europe PMC ${epmcCnt.toLocaleString()} · Unpaywall ${upwCnt.toLocaleString()}`;
         const canRetry = (pmCount <= 50 && pmSync === 'error');
         label.style.cursor = canRetry ? 'pointer' : '';
-        label.title = canRetry ? 'PubMed 雲端同步暫時失敗，點此立即重新連線同步完整資料庫' : '三庫即時收錄筆數';
+        label.title = canRetry ? 'PubMed 雲端同步暫時失敗，點此立即重新連線同步完整資料庫' : '多資料庫即時收錄筆數';
         if (!label.dataset.retryBound) {
           label.dataset.retryBound = '1';
           label.addEventListener('click', () => {
@@ -8056,7 +7921,7 @@ function fetchPairDetailAll_(herbName, drugName) {
         `S（主觀／用藥情境）：病人目前併用或擬併用「${pair.herb}」與西藥「${pair.drugDisplay}（院內商品名：${brand}）」，執行${getActiveDbCountZh()}交互作用審方評估。`,
         `O（客觀實證，收錄 ${pair.dbCount}/3 庫｜${pair.consensusLabel}）：`,
         ...oLines,
-        `A（藥師評估）：${ntiTag ? '涉及高警訊／窄治療指數西藥，' : ''}具潛在中西藥交互作用風險${cypList.length ? '（相關代謝／轉運途徑：' + cypList.join('、') + '）' : ''}。${pair.consensus === 'conflict' ? '⚠️ 注意：三庫結論存在分歧，建議優先依人體臨床實證與病人個別風險審慎評估。' : ''}`,
+        `A（藥師評估）：${ntiTag ? '涉及高警訊／窄治療指數西藥，' : ''}具潛在中西藥交互作用風險${cypList.length ? '（相關代謝／轉運途徑：' + cypList.join('、') + '）' : ''}。${pair.consensus === 'conflict' ? '⚠️ 注意：多資料庫結論存在分歧，建議優先依人體臨床實證與病人個別風險審慎評估。' : ''}`,
         `P（建議處置與監測計畫）：`,
         ...pLines
       ].join('\n');
@@ -8064,7 +7929,7 @@ function fetchPairDetailAll_(herbName, drugName) {
 
     function renderIntegratedCardHtml(pair, idx) {
       const covBadge = pair.dbCount === 3
-        ? '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-700 text-white shadow-sm">🏆 三庫共同收錄</span>'
+        ? '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-700 text-white shadow-sm">🏆 多資料庫共同收錄</span>'
         : pair.dbCount === 2
           ? '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-teal-700 text-white">🔗 雙庫交叉收錄</span>'
           : '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 border border-slate-200">📌 單庫收錄</span>';
@@ -9540,7 +9405,7 @@ function fetchPairDetailAll_(herbName, drugName) {
         window.__dhiPerformLightweightClear(e.currentTarget);
       });
 
-      // === P3: 整張處方一鍵貼上掃描引擎（自動斷詞＋方劑展開＋三庫全組合交叉審方）===
+      // === P3: 整張處方一鍵貼上掃描引擎（自動斷詞＋方劑展開＋多資料庫全組合交叉審方）===
       const RX_BRAND_TO_GENERIC = HOSPITAL_FORMULARY_BRAND_TO_GENERIC;
 
       const RX_HERB_ALIASES = {
@@ -9975,7 +9840,7 @@ function fetchPairDetailAll_(herbName, drugName) {
                 </div>`;
             }).join('')
           : `<div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-center text-xs text-emerald-900 font-semibold">
-               ✅ 目前辨識出的中西藥組合在三庫中未查到交互作用警示（仍請搭配病人肝腎功能與最新臨床文獻綜合判斷）。
+               ✅ 目前辨識出的中西藥組合在多資料庫中未查到交互作用警示（仍請搭配病人肝腎功能與最新臨床文獻綜合判斷）。
              </div>`;
 
         const moreNote = evaluatedPairs.length > 40
@@ -10192,7 +10057,7 @@ function fetchPairDetailAll_(herbName, drugName) {
           updateDbSourceButtons();
           renderSelectedBaskets();
           renderResults();
-          showToast('已將處方清單帶入三庫整合查詢');
+          showToast('已將處方清單帶入多資料庫整合查詢');
           const rc = document.getElementById('resultsContainer');
           if (rc) rc.scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
@@ -10276,7 +10141,7 @@ function fetchPairDetailAll_(herbName, drugName) {
             lines.push(`（尚有其餘 ${focusPairs.length - 10} 筆提醒未全數列出，建議回診時請藥師完整評估）`);
           }
         } else {
-          lines.push('', '✅ 目前三庫資料未檢出明顯交互作用提醒，仍建議中西藥錯開 1～2 小時服用較安心。');
+          lines.push('', '✅ 目前多資料庫未檢出明顯交互作用提醒，仍建議中西藥錯開 1～2 小時服用較安心。');
         }
 
         lines.push('', '📌 溫馨提醒：若服藥期間有任何不適，請勿自行停用慢性病西藥，請攜帶藥袋或此份提醒與醫師或藥師討論。');
@@ -10336,7 +10201,7 @@ function fetchPairDetailAll_(herbName, drugName) {
             lines.push(`${idx + 1}. ${lvl} ${p.herb}${via} × ${p.drugDisplay}${ev}`);
             if (p.takeaway) lines.push(`   重點：${p.takeaway.replace(/\s+/g, ' ').slice(0, 160)}`);
           });
-          lines.push('', '※ 以上為三庫（中醫大＋奇美＋PubMed）交叉初篩摘要，臨床處置請結合病人個別狀況與完整原文判讀。');
+          lines.push('', '※ 以上為多資料庫（中醫大＋奇美＋PubMed）交叉初篩摘要，臨床處置請結合病人個別狀況與完整原文判讀。');
           const txt = lines.join('\n');
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(txt).then(() => showToast('📋 已複製審方／衛教摘要至剪貼簿！')).catch(() => showToast('複製失敗，請手動選取'));
@@ -10415,7 +10280,7 @@ function fetchPairDetailAll_(herbName, drugName) {
             <h1>中西藥交互作用處方審方與用藥衛教單</h1>
             <div class="meta">
               <span>產出時間：${escapeHtml(nowText)}</span>
-              <span>資料來源：中醫大 ＋ 奇美藥劑部 ＋ PubMed 三庫整合實證</span>
+              <span>資料來源：中醫大 ＋ 奇美藥劑部 ＋ PubMed 多資料庫整合實證</span>
             </div>
             <div class="box">
               <div><strong>中藥／方劑／保健品：</strong>${escapeHtml(parsed.matchedHerbs.join('、') || '無')}${parsed.matchedFormulas.length ? `（方劑自動展開共 ${expandedHerbs.size} 味單味藥）` : ''}</div>
@@ -10436,7 +10301,7 @@ function fetchPairDetailAll_(herbName, drugName) {
               <strong>🏥 藥師監測與病人衛教重點（依本處方風險自動彙整）：</strong>
               <ul>${counselHtml}</ul>
             </div>
-            <div class="footer">※ 本單張為三庫實證系統初篩輔助工具，實際用藥調整請由醫師與藥師結合病人檢驗數據、肝腎功能與完整文獻原文綜合評估。審方藥師簽章：______________________</div>
+            <div class="footer">※ 本單張為多資料庫實證系統初篩輔助工具，實際用藥調整請由醫師與藥師結合病人檢驗數據、肝腎功能與完整文獻原文綜合評估。審方藥師簽章：______________________</div>
           </body></html>`);
           win.document.close();
           setTimeout(() => { try { win.focus(); win.print(); } catch (e) {} }, 250);
@@ -10637,7 +10502,7 @@ function fetchPairDetailAll_(herbName, drugName) {
           state.pubmedVisibleLimit = 25;
           renderResults();
           if (typeof showToast === 'function') {
-            showToast(state.expandFormulaHerbs ? '🌿 已開啟：查詢方劑時自動展開組成單味藥比對三庫交互作用' : '已關閉方劑自動展開（僅比對所選方劑本身）', 'info');
+            showToast(state.expandFormulaHerbs ? '🌿 已開啟：查詢方劑時自動展開組成單味藥比對多資料庫交互作用' : '已關閉方劑自動展開（僅比對所選方劑本身）', 'info');
           }
         });
       }
@@ -11093,7 +10958,7 @@ function fetchPairDetailAll_(herbName, drugName) {
           const pct = n => pairs.length ? ((n / pairs.length) * 100).toFixed(1) + '%' : '0%';
           covEl.innerHTML = `
             <div class="bg-sky-50/70 border border-sky-200 rounded-xl p-2.5"><div class="text-[11px] text-sky-700 font-semibold">雙庫以上重疊收錄</div><div class="text-base font-extrabold text-sky-900">${multiDbCnt.toLocaleString()} 筆 <span class="text-xs font-semibold text-sky-600">(${pct(multiDbCnt)})</span></div></div>
-            <div class="bg-indigo-50/70 border border-indigo-200 rounded-xl p-2.5"><div class="text-[11px] text-indigo-700 font-semibold">三庫以上高度共識</div><div class="text-base font-extrabold text-indigo-900">${triDbCnt.toLocaleString()} 筆 <span class="text-xs font-semibold text-indigo-600">(${pct(triDbCnt)})</span></div></div>
+            <div class="bg-indigo-50/70 border border-indigo-200 rounded-xl p-2.5"><div class="text-[11px] text-indigo-700 font-semibold">多資料庫高度共識</div><div class="text-base font-extrabold text-indigo-900">${triDbCnt.toLocaleString()} 筆 <span class="text-xs font-semibold text-indigo-600">(${pct(triDbCnt)})</span></div></div>
             <div class="bg-rose-50/70 border border-rose-200 rounded-xl p-2.5"><div class="text-[11px] text-rose-700 font-semibold">高警訊／NTI 西藥配對</div><div class="text-base font-extrabold text-rose-900">${ntiCnt.toLocaleString()} 筆 <span class="text-xs font-semibold text-rose-600">(${pct(ntiCnt)})</span></div></div>
             <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-2.5"><div class="text-[11px] text-amber-700 font-semibold">跨庫方向分歧配對</div><div class="text-base font-extrabold text-amber-900">${conflictCnt.toLocaleString()} 筆 <span class="text-xs font-semibold text-amber-600">(${pct(conflictCnt)})</span></div></div>
           `;
@@ -11914,7 +11779,7 @@ function fetchPairDetailAll_(herbName, drugName) {
                 <span class="text-[10px] opacity-70">(${p.dbCount}庫)</span>
               </button>`;
             }).join('')
-          : '<span class="text-[11px] text-slate-400">目前三庫無相關配對紀錄</span>';
+          : '<span class="text-[11px] text-slate-400">目前多資料庫無相關配對紀錄</span>';
 
         panel.innerHTML = `
           <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-sky-200/70">
@@ -11932,7 +11797,7 @@ function fetchPairDetailAll_(herbName, drugName) {
             ${mechHtml}
           </div>
           <div class="space-y-1">
-            <div class="text-[11px] font-bold text-slate-700">🎯 重點交互作用對手品項（點擊立即帶入 1對1 三庫比對）：</div>
+            <div class="text-[11px] font-bold text-slate-700">🎯 重點交互作用對手品項（點擊立即帶入 1對1 多資料庫比對）：</div>
             <div class="flex flex-wrap items-center gap-1.5">${partnersHtml}</div>
           </div>
         `;
@@ -11998,7 +11863,7 @@ function fetchPairDetailAll_(herbName, drugName) {
         grid.innerHTML = ranked.map((item, i) => {
           const p = item.pair;
           const covTag = p.dbCount === 3
-            ? '<span class="px-1.5 py-0.5 rounded bg-indigo-600 text-white text-[10px] font-bold">🏆三庫</span>'
+            ? '<span class="px-1.5 py-0.5 rounded bg-indigo-600 text-white text-[10px] font-bold">🏆多資料庫</span>'
             : (p.dbCount === 2
               ? '<span class="px-1.5 py-0.5 rounded bg-teal-600 text-white text-[10px] font-bold">🔗雙庫</span>'
               : '<span class="px-1.5 py-0.5 rounded bg-slate-200 text-slate-700 text-[10px] font-semibold">單庫</span>');
@@ -12091,7 +11956,7 @@ function fetchPairDetailAll_(herbName, drugName) {
             state.integratedFilter = 'all';
             state.integratedVisibleLimit = 25;
             renderResults();
-            if (typeof showToast === 'function') showToast('已恢復顯示全部三庫整合配對', 'info');
+            if (typeof showToast === 'function') showToast('已恢復顯示全部多資料庫整合配對', 'info');
           } else {
             state.dbSource = 'integrated';
             state.integratedFilter = 'conflict';
@@ -12983,7 +12848,7 @@ function fetchPairDetailAll_(herbName, drugName) {
         return `${m}:${r}`;
       }
 
-      // === USER-DB-AUTO-SYNC-UPGRADE (v5.64): 三庫全自動偵測與即時同步（中醫大＋奇美＋PubMed＋LED 統計） ===
+      // === USER-DB-AUTO-SYNC-UPGRADE (v5.64): 多資料庫全自動偵測與即時同步（中醫大＋奇美＋PubMed＋LED 統計） ===
       const LIVE_SHEET_ID_ = '';
       let autoDeepCheckCycle = 0;
       let lastVisibleProbeAt = Date.now();
@@ -13835,7 +13700,7 @@ function fetchPairDetailAll_(herbName, drugName) {
         } catch (_) {}
       }
 
-      // 動態收集三庫所有西藥學名 + 臨床藥理專有名詞 + 拉丁學名，翻譯前鎖定保護、譯後原樣還原
+      // 動態收集多資料庫所有西藥學名 + 臨床藥理專有名詞 + 拉丁學名，翻譯前鎖定保護、譯後原樣還原
       let cachedProtectRegex = null;
       function getClinicalProtectRegex() {
         if (cachedProtectRegex) return cachedProtectRegex;
@@ -21089,7 +20954,7 @@ function fetchPairDetailAll_(herbName, drugName) {
   </script>
 
 
-  <!-- === AUTO-39 (v5.92): 中醫大×奇美 15 大文獻判讀基準與台灣本土三庫檢索面板 Modal === -->
+  <!-- === AUTO-39 (v5.92): 中醫大×奇美 15 大文獻判讀基準與台灣本土多資料庫檢索面板 Modal === -->
   <div id="rubricTwDbModal" class="fixed inset-0 z-[95] hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-3 sm:p-5">
     <div class="bg-white rounded-2xl shadow-2xl border border-emerald-200 w-full max-w-5xl max-h-[90vh] flex flex-col overflow-hidden">
       <div class="bg-gradient-to-r from-emerald-700 via-teal-700 to-cyan-700 text-white px-5 py-3.5 flex items-center justify-between gap-3">
@@ -21106,7 +20971,7 @@ function fetchPairDetailAll_(herbName, drugName) {
       <!-- Tabs -->
       <div class="flex items-center justify-between gap-2 px-5 py-2.5 bg-emerald-50/70 border-b border-emerald-100 flex-wrap">
         <div class="flex items-center gap-2">
-          <button type="button" id="rubricTabTwBtn" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-emerald-700 text-white shadow-xs transition">🇹🇼 台灣本土三庫＋國際庫一鍵補查（DB01–DB08）</button>
+          <button type="button" id="rubricTabTwBtn" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-emerald-700 text-white shadow-xs transition">🇹🇼 台灣本土多資料庫＋國際庫一鍵補查（DB01–DB08）</button>
           <button type="button" id="rubricTab15Btn" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-emerald-800 border border-emerald-200 hover:bg-emerald-100 transition">📋 15 大文獻判讀基準速查（R01–R15）</button>
         </div>
         <span class="text-[11px] font-semibold text-emerald-800">v5.92 雙引擎同步強化（PubMed + Europe PMC）</span>
@@ -21150,12 +21015,12 @@ function fetchPairDetailAll_(herbName, drugName) {
 
       <div class="px-5 py-2.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-[11px] text-slate-500">
         <span>基準來源：中醫大 82 篇獨立文獻（396 筆）× 奇美 132 種獨立機轉（6,173 筆）100% 逐篇盤點</span>
-        <span class="font-semibold text-emerald-700">v5.92 15大判讀基準＋本土三庫面板（Alt+R）</span>
+        <span class="font-semibold text-emerald-700">v5.92 15大判讀基準＋本土多資料庫面板（Alt+R）</span>
       </div>
     </div>
   </div>
   <script>
-  // 【AUTO-39 v5.92】中醫大×奇美 15 大文獻判讀基準 & 台灣本土三庫檢索面板（IIFE 作用域隔離）
+  // 【AUTO-39 v5.92】中醫大×奇美 15 大文獻判讀基準 & 台灣本土多資料庫檢索面板（IIFE 作用域隔離）
   (function initRubricTwDbModuleV592() {
     const RUBRIC_15 = [
       { id: 'R01', status: '既有基準', cat: '證據層級與研究模型', title: '區分人體臨床實證（RCT／交叉藥動／個案報告／系統性回顧）與動物／體外實驗', note: '優先採信人體 RCT、交叉試驗與臨床個案；動物與體外微粒體僅作機轉輔助。', ex: 'PMID:15238367（西洋參×Warfarin 人體 RCT）、PMID:10375176（大鼠實驗）' },
@@ -21172,12 +21037,11 @@ function fetchPairDetailAll_(herbName, drugName) {
       { id: 'R12', status: '逐篇研讀新增', cat: '正向減毒增效與雙向交互作用', title: '區分「負向風險」vs「正向協同／減毒增效」vs「雙向（西藥反過來影響中藥）」', note: '避免將有益配伍誤標為警示；同步留意西藥抑制中藥酵素或增強中藥生物鹼毒性。', ex: '平胃散降 Indomethacin 胃潰瘍、三黃瀉心湯使 Oxacillin 劑量減半；奇美 #52/#127' },
       { id: 'R13', status: '逐篇研讀新增', cat: '體外與體內／人體實證不一致警訊', title: '體外（in vitro）抑制與體內／人體結果矛盾時加註外推限制，不直接升格禁忌', note: '丹參體外抑 CYP1A2/P-gp/CYP3A，但人體連服 14 天不影響 Theophylline、體內不影響 Clopidogrel。', ex: 'PMID:17961194（丹參×Theophylline）、PMID:21421030（丹參×Clopidogrel）、加味逍遙散' },
       { id: 'R14', status: '逐篇研讀新增', cat: 'NTI 高警訊、殘留期、複方疊加與宿主因子', title: '優先標記 NTI 西藥、停藥殘留效應期（Washout）、多藥三方疊加與性別／電解質因子', note: '葡萄柚汁停用 24h 仍影響 Felodipine；當歸＋紅花＋Clopidogrel 三方併用才顯著延長 PT/TT。', ex: 'PMID:17168768（32種核心西藥）、PMID:20176099（三方疊加）、奇美 #108（女性甘草酸敏感）' },
-      { id: 'R15', status: '逐篇研讀新增', cat: '多語系與台灣本土資料庫涵蓋', title: '同步納管國際英文庫與台灣本土中文庫（GRB 計畫、臺灣博碩士論文、中文藥學期刊）', note: '台灣濃縮科學中藥複方研究大量發表於 GRB 與碩博士論文，補齊 PubMed 覆蓋盲區。', ex: '中醫大收錄 GRB 49 筆（18 篇）、NDLTD 碩博士論文 28 筆（16 篇）、中文期刊 13 筆（3 篇）' }
+      { id: 'R15', status: '逐篇研讀新增', cat: '多語系與台灣本土資料庫涵蓋', title: '同步納管國際英文庫與台灣本土中文庫（GRB 計畫、中文藥學期刊）', note: '台灣濃縮科學中藥複方研究大量發表於 GRB 與中文藥學期刊，補齊 PubMed 覆蓋盲區。', ex: '中醫大收錄 GRB 49 筆（18 篇）、中文期刊 13 筆（3 篇）' }
     ];
 
     const DB_LIST = [
       { id: 'DB05', group: '🇹🇼 台灣本土', badge: 'bg-amber-100 text-amber-800', name: 'GRB 政府研究資訊系統（衛福部中醫藥司／國科會）', desc: '中醫大收錄 49 筆（18 篇）；台灣濃縮科學中藥複方體內 PK 與肝腎毒理核心來源。', buildUrl: (h, d) => 'https://www.grb.gov.tw/search?keyword=' + encodeURIComponent([h, d, '交互作用'].filter(Boolean).join(' ')) },
-      { id: 'DB06', group: '🇹🇼 台灣本土', badge: 'bg-amber-100 text-amber-800', name: '國家圖書館 臺灣博碩士論文知識加值系統（NDLTD）', desc: '中醫大收錄 28 筆（16 篇）；涵蓋水煎劑 vs 濃縮散與 Cyclosporine／MTX／AED 實測。', buildUrl: (h, d) => 'https://ndltd.ncl.edu.tw/cgi-bin/gs32/gsweb.cgi/ccd=search?searchmode=basic&q=' + encodeURIComponent([h, d].filter(Boolean).join(' ')) },
       { id: 'DB07A', group: '🇹🇼 台灣本土', badge: 'bg-amber-100 text-amber-800', name: '臺灣期刊論文索引系統（NCL PerioPath）', desc: '中醫大收錄中文藥學期刊（臺北市藥師公會會刊、當代醫學、中醫藥雜誌等）。', buildUrl: (h, d) => 'https://tpl.ncl.edu.tw/NclService/JournalContentList?q=' + encodeURIComponent([h, d].filter(Boolean).join(' ')) },
       { id: 'DB07B', group: '🇹🇼 台灣本土', badge: 'bg-amber-100 text-amber-800', name: '華藝線上圖書館（Airiti Library 中文期刊）', desc: '檢索《台灣臨床藥學雜誌》、《中醫藥雜誌》等繁體中文同儕審查實證文獻。', buildUrl: (h, d) => 'https://www.airitilibrary.com/Search/alPublicationSearch?SearchField=' + encodeURIComponent([h, d, '交互作用'].filter(Boolean).join(' ')) },
       { id: 'DB01', group: '🌐 國際英文', badge: 'bg-sky-100 text-sky-800', name: 'PubMed / MEDLINE（國際主力 API）', desc: '中醫大收錄 306 筆（45 篇）；本系統 5 分鐘自動排程核心來源。', buildUrl: (h, d) => 'https://pubmed.ncbi.nlm.nih.gov/?term=' + encodeURIComponent([h, d, 'interaction'].filter(Boolean).join(' AND ')) },
@@ -21297,7 +21161,7 @@ function fetchPairDetailAll_(herbName, drugName) {
       copyBtn.addEventListener('click', function() {
         const h = (herbInput.value || '').trim() || '中藥';
         const d = (drugInput.value || '').trim() || '西藥';
-        const qText = '【中文庫（GRB/NDLTD/華藝）】"' + h + '" AND "' + d + '" AND (交互作用 OR 藥物動力學 OR 併用)\n'
+        const qText = '【中文庫（GRB/華藝）】"' + h + '" AND "' + d + '" AND (交互作用 OR 藥物動力學 OR 併用)\n'
           + '【英文庫（PubMed/Europe PMC）】("' + h + '"[tiab]) AND ("' + d + '"[tiab]) AND (interaction[tiab] OR pharmacokinetics[tiab] OR CYP[tiab] OR bleeding[tiab])';
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(qText).then(function() {
@@ -21765,8 +21629,8 @@ function fetchPairDetailAll_(herbName, drugName) {
           + '</div>'
           + '<p class="text-xs text-slate-700 leading-relaxed">現行五庫未命中並不代表安全無虞（可能為冷門方劑、台灣濃縮科學中藥未收錄於 PubMed，或尚無人體試驗）。若併用 <strong>NTI 狹窄治療指數西藥</strong>（如 Warfarin、Digoxin、Cyclosporine、Tacrolimus、Theophylline、Methotrexate、Lithium），請採保守監測並展開方劑單味藥檢查。</p>'
           + '<div class="flex flex-wrap items-center gap-2 pt-1">'
-          + '<button type="button" id="v596JumpTwDbBtn" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-700 text-white hover:bg-emerald-800 transition">🇹🇼 啟動 L3 台灣本土三庫＋國際庫補查（Alt+R）</button>'
-          + '<span class="text-[11px] text-slate-500">建議依序檢索：L1 精確 → L2 拉丁名/活性成分 → L3 藥理類別＋GRB／NDLTD／華藝</span>'
+          + '<button type="button" id="v596JumpTwDbBtn" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-700 text-white hover:bg-emerald-800 transition">🇹🇼 啟動 L3 台灣本土多資料庫＋國際庫補查（Alt+R）</button>'
+          + '<span class="text-[11px] text-slate-500">建議依序檢索：L1 精確 → L2 拉丁名/活性成分 → L3 藥理類別＋GRB／華藝</span>'
           + '</div>';
         container.appendChild(box);
         const btn = box.querySelector('#v596JumpTwDbBtn');
@@ -25243,39 +25107,314 @@ function fetchPairDetailAll_(herbName, drugName) {
 <script id="dhi-ui-v1059-collab-dashboard-js">
 (function() {
   var SNAPSHOT_FILENAME = 'phase3_dashboard_snapshot_v1059_v1.json';
-  var DEFAULT_SNAPSHOT = {"version": "v10.59", "schema": "collab_dashboard_snapshot_v1", "updated_at": "2027-01-01 17:25:39 +08:00", "data_source": "即時試算表查證快照（唯讀、去識別化，未暴露試算表 ID 或金鑰）", "overview": {"total_tasks": 10382, "main_total": 8839, "round2_total": 1543, "done_with_lit": 588, "done_no_lit": 2151, "done_total": 2739, "pending_total": 7643, "in_progress": 0, "completion_pct": 26.38}, "queues": [{"id": "main", "name": "醫砭中藥PubMed檢索排程（主排程）", "total": 8839, "done_with_lit": 588, "done_no_lit": 2151, "done_total": 2739, "pending": 6100, "completion_pct": 30.99, "written_1to1": 1259, "last_run": "2027-01-01 17:25:39", "note": "Phase 1/2 已 100% 完檢，目前持續消化 Phase 3 方劑大全"}, {"id": "round2", "name": "PubMed檢索排程_第2輪（無文獻補詞重排）", "total": 1543, "done_with_lit": 0, "done_no_lit": 0, "done_total": 0, "pending": 1543, "completion_pct": 0.0, "written_1to1": 0, "high_count": 8, "medium_count": 1535, "last_run": "尚未啟動排程執行", "note": "high 8 筆（中文庫學名補詞）＋ medium 1,535 筆（拼音連寫／連字號變體）"}], "phases": [{"phase": "Phase 1（優先・常用中藥）", "main_total": 639, "main_with_lit": 426, "main_no_lit": 213, "main_pending": 0, "main_pct": 100.0, "main_written": 1253, "r2_total": 200, "r2_high": 8, "r2_medium": 192, "r2_pending": 200, "combined_total": 839, "combined_done": 639, "combined_pending": 200, "combined_pct": 76.16}, {"phase": "Phase 2（次優・常用方劑）", "main_total": 845, "main_with_lit": 131, "main_no_lit": 714, "main_pending": 0, "main_pct": 100.0, "main_written": 1, "r2_total": 248, "r2_high": 0, "r2_medium": 248, "r2_pending": 248, "combined_total": 1093, "combined_done": 845, "combined_pending": 248, "combined_pct": 77.31}, {"phase": "Phase 3（擴充・方劑大全）", "main_total": 7355, "main_with_lit": 31, "main_no_lit": 1224, "main_pending": 6100, "main_pct": 17.06, "main_written": 5, "r2_total": 1095, "r2_high": 0, "r2_medium": 1095, "r2_pending": 1095, "combined_total": 8450, "combined_done": 1255, "combined_pending": 7195, "combined_pct": 14.85}], "collaboration": {"total_accounts": 14, "active_accounts": 3, "stalled_accounts": 11, "stall_threshold_min": 30, "rate_1h": 78.0, "rate_3h_avg": 74.3, "executed_1h": 78, "executed_3h": 223, "eta_main_hours": 82.1, "eta_main_days": 3.42, "eta_all_hours": 102.9, "eta_all_days": 4.29, "eta_formula": "剩餘待檢索筆數 ÷ 近3小時實測均速 (74.3 筆/小時)"}, "outputs": {"pubmed_official_total": 9746, "pubmed_last_sync": "2027-01-01 17:25:21", "schedule_written_1to1": 1259, "collab_cumulative_added_1to1": 11444, "collab_cumulative_runs": 27221, "recent_1h_tasks": 78, "recent_3h_tasks": 223, "has_sync_timeseries": true, "recent_sync_series": [{"t": "17:07", "cat": "中藥", "upd": 2, "fill": 13}, {"t": "17:10", "cat": "酒", "upd": 0, "fill": 15}, {"t": "17:12", "cat": "菸", "upd": 7, "fill": 11}, {"t": "17:13", "cat": "健食", "upd": 3, "fill": 12}, {"t": "17:16", "cat": "健食", "upd": 10, "fill": 5}, {"t": "17:16", "cat": "健食", "upd": 0, "fill": 15}, {"t": "17:17", "cat": "健食", "upd": 2, "fill": 12}, {"t": "17:18", "cat": "中藥", "upd": 1, "fill": 13}, {"t": "17:21", "cat": "健食", "upd": 1, "fill": 14}, {"t": "17:25", "cat": "健食", "upd": 10, "fill": 8}]}};
-  var currentData = DEFAULT_SNAPSHOT;
-  var sourceStatusText = '內建即時快照（2027-01-01 17:25:39）';
+  var DEFAULT_SNAPSHOT = {"version": "v10.59", "schema": "collab_dashboard_snapshot_v1", "updated_at": "2027-01-01 17:25:39 +08:00", "data_source": "靜態備援快照（2027-01-01 17:25:39）", "overview": {"total_tasks": 10382, "main_total": 8839, "round2_total": 1543, "done_with_lit": 588, "done_no_lit": 2151, "done_total": 2739, "pending_total": 7643, "in_progress": 0, "completion_pct": 26.38}, "queues": [{"id": "main", "name": "醫砭中藥PubMed檢索排程（主排程）", "total": 8839, "done_with_lit": 588, "done_no_lit": 2151, "done_total": 2739, "pending": 6100, "completion_pct": 30.99, "written_1to1": 1259, "last_run": "2027-01-01 17:25:39", "note": "Phase 1/2 已 100% 完檢，目前持續消化 Phase 3 方劑大全"}, {"id": "round2", "name": "PubMed檢索排程_第2輪（無文獻補詞重排）", "total": 1543, "done_with_lit": 0, "done_no_lit": 0, "done_total": 0, "pending": 1543, "completion_pct": 0.0, "written_1to1": 0, "high_count": 8, "medium_count": 1535, "last_run": "尚未啟動排程執行", "note": "high 8 筆（中文庫學名補詞）＋ medium 1,535 筆（拼音連寫／連字號變體）"}], "phases": [{"phase": "Phase 1（優先・常用中藥）", "main_total": 639, "main_with_lit": 426, "main_no_lit": 213, "main_pending": 0, "main_pct": 100.0, "main_written": 1253, "r2_total": 200, "r2_high": 8, "r2_medium": 192, "r2_pending": 200, "combined_total": 839, "combined_done": 639, "combined_pending": 200, "combined_pct": 76.16}, {"phase": "Phase 2（次優・常用方劑）", "main_total": 845, "main_with_lit": 131, "main_no_lit": 714, "main_pending": 0, "main_pct": 100.0, "main_written": 1, "r2_total": 248, "r2_high": 0, "r2_medium": 248, "r2_pending": 248, "combined_total": 1093, "combined_done": 845, "combined_pending": 248, "combined_pct": 77.31}, {"phase": "Phase 3（擴充・方劑大全）", "main_total": 7355, "main_with_lit": 31, "main_no_lit": 1224, "main_pending": 6100, "main_pct": 17.06, "main_written": 5, "r2_total": 1095, "r2_high": 0, "r2_medium": 1095, "r2_pending": 1095, "combined_total": 8450, "combined_done": 1255, "combined_pending": 7195, "combined_pct": 14.85}], "collaboration": {"total_accounts": 14, "active_accounts": 3, "stalled_accounts": 11, "stall_threshold_min": 30, "rate_1h": 78.0, "rate_3h_avg": 74.3, "executed_1h": 78, "executed_3h": 223, "eta_main_hours": 82.1, "eta_main_days": 3.42, "eta_all_hours": 102.9, "eta_all_days": 4.29, "eta_formula": "剩餘待檢索筆數 ÷ 近3小時實測均速 (74.3 筆/小時)"}, "outputs": {"pubmed_official_total": 9746, "pubmed_last_sync": "2027-01-01 17:25:21", "schedule_written_1to1": 1259, "collab_cumulative_added_1to1": 11444, "collab_cumulative_runs": 27221, "recent_1h_tasks": 78, "recent_3h_tasks": 223, "has_sync_timeseries": true, "recent_sync_series": [{"t": "17:07", "cat": "中藥", "upd": 2, "fill": 13}, {"t": "17:10", "cat": "酒", "upd": 0, "fill": 15}, {"t": "17:12", "cat": "菸", "upd": 7, "fill": 11}, {"t": "17:13", "cat": "健食", "upd": 3, "fill": 12}, {"t": "17:16", "cat": "健食", "upd": 10, "fill": 5}, {"t": "17:16", "cat": "健食", "upd": 0, "fill": 15}, {"t": "17:17", "cat": "健食", "upd": 2, "fill": 12}, {"t": "17:18", "cat": "中藥", "upd": 1, "fill": 13}, {"t": "17:21", "cat": "健食", "upd": 1, "fill": 14}, {"t": "17:25", "cat": "健食", "upd": 10, "fill": 8}]}};
+
+  var currentData = null;
+  var sourceMode = 'init'; // 'live' | 'fallback_json' | 'fallback_builtin' | 'init'
+  var sourceStatusText = '尚未載入即時資料';
+  var lastLiveError = '';
+  var lastCacheAge = null;
+  var isFetching = false;
 
   function fmt(n) {
     return (typeof n === 'number' && isFinite(n)) ? n.toLocaleString('zh-TW') : String(n == null ? '-' : n);
   }
+  function pctNum(n, d) {
+    if (!d || !isFinite(n) || !isFinite(d)) return 0;
+    return Math.round((n / d) * 10000) / 100;
+  }
   function pctStr(n, d) {
-    if (!d) return '0.00%';
-    return ((n / d) * 100).toFixed(2) + '%';
+    return pctNum(n, d).toFixed(2) + '%';
   }
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function(c) {
       return ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' })[c];
     });
   }
+  function num(v, fb) {
+    var x = Number(v);
+    return isFinite(x) ? x : (fb != null ? fb : 0);
+  }
+
+  function getExecUrl() {
+    try {
+      var saved = localStorage.getItem('cmu_dhi_analytics_webapp_url_v1');
+      if (saved && saved.trim()) return saved.trim();
+    } catch (_) {}
+    try {
+      if (typeof DEFAULT_ANALYTICS_WEBAPP_URL === 'string' && DEFAULT_ANALYTICS_WEBAPP_URL.trim()) {
+        return DEFAULT_ANALYTICS_WEBAPP_URL.trim();
+      }
+    } catch (_) {}
+    return '';
+  }
+
+  function buildLiveEndpointUrl(manual) {
+    var base = getExecUrl();
+    if (!base) return '';
+    var sep = base.indexOf('?') >= 0 ? '&' : '?';
+    return base + sep + 'action=collab_dashboard&_t=' + Date.now() + (manual ? '&nocache=1' : '');
+  }
+
+  function parseUpdatedAtMs(str) {
+    if (!str) return 0;
+    var s = String(str).trim().replace(' ', 'T').replace(/\s*\+08:00$/, '+08:00');
+    var t = Date.parse(s);
+    if (!isNaN(t)) return t;
+    var t2 = Date.parse(String(str).replace(/-/g, '/'));
+    return isNaN(t2) ? 0 : t2;
+  }
+
+  function formatHoursAgoText(updatedAtStr) {
+    var ms = parseUpdatedAtMs(updatedAtStr);
+    if (!ms) return '較舊';
+    var diffHr = (Date.now() - ms) / 3600000;
+    if (!isFinite(diffHr) || diffHr < 0) return '非即時';
+    if (diffHr < 1) return Math.max(1, Math.round(diffHr * 60)) + ' 分鐘前';
+    return diffHr.toFixed(1) + ' 小時前';
+  }
+
+  /**
+   * 正規化與對帳：確保矩陣加總、雙佇列與總覽一致，並由實測數字重算完成率
+   */
+  function normalizeAndReconcile(raw) {
+    var d = raw || DEFAULT_SNAPSHOT;
+    var queues = Array.isArray(d.queues) ? d.queues : [];
+    var mainQRaw = queues[0] || {};
+    var r2QRaw = queues[1] || {};
+    var phasesRaw = Array.isArray(d.phases) ? d.phases : [];
+
+    var phases = phasesRaw.map(function(p) {
+      var mTot = num(p.main_total);
+      var mLit = num(p.main_with_lit);
+      var mNoLit = num(p.main_no_lit);
+      var mDone = mLit + mNoLit;
+      var mPend = p.main_pending != null ? num(p.main_pending) : Math.max(0, mTot - mDone);
+      var mWritten = num(p.main_written);
+
+      var r2Tot = num(p.r2_total);
+      var r2Lit = num(p.r2_with_lit);
+      var r2NoLit = num(p.r2_no_lit);
+      var r2Done = p.r2_done != null ? num(p.r2_done) : (r2Lit + r2NoLit);
+      var r2Pend = p.r2_pending != null ? num(p.r2_pending) : Math.max(0, r2Tot - r2Done);
+      var r2High = num(p.r2_high);
+      var r2Med = p.r2_medium != null ? num(p.r2_medium) : Math.max(0, r2Tot - r2High);
+
+      var cTot = mTot + r2Tot;
+      var cDone = mDone + r2Done;
+      var cPend = mPend + r2Pend;
+      var cPct = pctNum(cDone, cTot);
+
+      return {
+        phase: p.phase || '未分類階段',
+        main_total: mTot,
+        main_with_lit: mLit,
+        main_no_lit: mNoLit,
+        main_pending: mPend,
+        main_pct: pctNum(mDone, mTot),
+        main_written: mWritten,
+        r2_total: r2Tot,
+        r2_with_lit: r2Lit,
+        r2_no_lit: r2NoLit,
+        r2_done: r2Done,
+        r2_high: r2High,
+        r2_medium: r2Med,
+        r2_pending: r2Pend,
+        combined_total: cTot,
+        combined_done: cDone,
+        combined_pending: cPend,
+        combined_pct: cPct
+      };
+    });
+
+    var sumMainTot = 0, sumMainLit = 0, sumMainNoLit = 0, sumMainPend = 0, sumMainWritten = 0;
+    var sumR2Tot = 0, sumR2Lit = 0, sumR2NoLit = 0, sumR2Done = 0, sumR2Pend = 0;
+    phases.forEach(function(p) {
+      sumMainTot += p.main_total;
+      sumMainLit += p.main_with_lit;
+      sumMainNoLit += p.main_no_lit;
+      sumMainPend += p.main_pending;
+      sumMainWritten += p.main_written;
+      sumR2Tot += p.r2_total;
+      sumR2Lit += p.r2_with_lit;
+      sumR2NoLit += p.r2_no_lit;
+      sumR2Done += p.r2_done;
+      sumR2Pend += p.r2_pending;
+    });
+
+    var ovRaw = d.overview || {};
+    var mainTotal = ovRaw.main_total != null ? num(ovRaw.main_total) : (mainQRaw.total != null ? num(mainQRaw.total) : sumMainTot);
+    var r2Total = ovRaw.round2_total != null ? num(ovRaw.round2_total) : (r2QRaw.total != null ? num(r2QRaw.total) : sumR2Tot);
+    var totalTasks = ovRaw.total_tasks != null ? num(ovRaw.total_tasks) : (mainTotal + r2Total);
+    var doneWithLit = ovRaw.done_with_lit != null ? num(ovRaw.done_with_lit) : (sumMainLit + sumR2Lit);
+    var doneNoLit = ovRaw.done_no_lit != null ? num(ovRaw.done_no_lit) : (sumMainNoLit + sumR2NoLit);
+    var doneTotal = doneWithLit + doneNoLit;
+    var pendingTotal = ovRaw.pending_total != null ? num(ovRaw.pending_total) : Math.max(0, totalTasks - doneTotal);
+    var inProgress = num(ovRaw.in_progress);
+    var completionPct = pctNum(doneTotal, totalTasks);
+
+    var mainQDoneLit = mainQRaw.done_with_lit != null ? num(mainQRaw.done_with_lit) : sumMainLit;
+    var mainQDoneNoLit = mainQRaw.done_no_lit != null ? num(mainQRaw.done_no_lit) : sumMainNoLit;
+    var mainQDone = mainQDoneLit + mainQDoneNoLit;
+    var mainQPend = mainQRaw.pending != null ? num(mainQRaw.pending) : Math.max(0, mainTotal - mainQDone);
+
+    var r2QDoneLit = r2QRaw.done_with_lit != null ? num(r2QRaw.done_with_lit) : sumR2Lit;
+    var r2QDoneNoLit = r2QRaw.done_no_lit != null ? num(r2QRaw.done_no_lit) : sumR2NoLit;
+    var r2QDone = r2QDoneLit + r2QDoneNoLit;
+    var r2QPend = r2QRaw.pending != null ? num(r2QRaw.pending) : Math.max(0, r2Total - r2QDone);
+
+    var matrixMatchesOverview = (
+      phases.length > 0 &&
+      sumMainTot === mainTotal &&
+      sumR2Tot === r2Total &&
+      (sumMainTot + sumR2Tot) === totalTasks &&
+      (sumMainLit + sumR2Lit) === doneWithLit &&
+      (sumMainNoLit + sumR2NoLit) === doneNoLit &&
+      (sumMainPend + sumR2Pend) === pendingTotal
+    );
+
+    var acctSrc = d.accounts || d.collaboration || {};
+    var etaSrc = d.eta || d.collaboration || {};
+    var rate1h = num(etaSrc.rate_1h);
+    var rate3hAvg = num(etaSrc.rate_3h_avg);
+    var exec1h = num(etaSrc.executed_1h);
+    var exec3h = num(etaSrc.executed_3h);
+    var etaMainH = etaSrc.eta_main_hours != null ? num(etaSrc.eta_main_hours) : (rate3hAvg > 0 ? Math.round((mainQPend / rate3hAvg) * 10) / 10 : null);
+    var etaMainD = etaSrc.eta_main_days != null ? num(etaSrc.eta_main_days) : (etaMainH != null ? Math.round((etaMainH / 24) * 100) / 100 : null);
+    var etaAllH = etaSrc.eta_all_hours != null ? num(etaSrc.eta_all_hours) : (rate3hAvg > 0 ? Math.round((pendingTotal / rate3hAvg) * 10) / 10 : null);
+    var etaAllD = etaSrc.eta_all_days != null ? num(etaSrc.eta_all_days) : (etaAllH != null ? Math.round((etaAllH / 24) * 100) / 100 : null);
+
+    var outSrc = d.output || d.outputs || {};
+    var series = Array.isArray(d.recent_sync) ? d.recent_sync : (Array.isArray(outSrc.recent_sync_series) ? outSrc.recent_sync_series : []);
+
+    return {
+      version: d.version || 'v10.59',
+      schema: d.schema || 'collab_dashboard_live_v1',
+      updated_at: d.updated_at || '-',
+      data_source: d.data_source || '',
+      cache_age: d.cache_age != null ? num(d.cache_age) : null,
+      cached: !!d.cached,
+      reconciled: matrixMatchesOverview,
+      matrixSums: {
+        main_total: sumMainTot,
+        main_with_lit: sumMainLit,
+        main_no_lit: sumMainNoLit,
+        main_pending: sumMainPend,
+        r2_total: sumR2Tot,
+        r2_pending: sumR2Pend,
+        combined_total: sumMainTot + sumR2Tot,
+        combined_done: sumMainLit + sumMainNoLit + sumR2Done,
+        combined_pending: sumMainPend + sumR2Pend
+      },
+      overview: {
+        total_tasks: totalTasks,
+        main_total: mainTotal,
+        round2_total: r2Total,
+        done_with_lit: doneWithLit,
+        done_no_lit: doneNoLit,
+        done_total: doneTotal,
+        pending_total: pendingTotal,
+        in_progress: inProgress,
+        completion_pct: completionPct
+      },
+      queues: [
+        {
+          id: 'main',
+          name: mainQRaw.name || '醫砭中藥PubMed檢索排程（主排程）',
+          total: mainTotal,
+          done_with_lit: mainQDoneLit,
+          done_no_lit: mainQDoneNoLit,
+          done_total: mainQDone,
+          pending: mainQPend,
+          completion_pct: pctNum(mainQDone, mainTotal),
+          written_1to1: mainQRaw.written_1to1 != null ? num(mainQRaw.written_1to1) : sumMainWritten,
+          last_run: mainQRaw.last_run || '',
+          note: mainQRaw.note || '即時試算表主排程進度'
+        },
+        {
+          id: 'round2',
+          name: r2QRaw.name || 'PubMed檢索排程_第2輪（無文獻補詞重排）',
+          total: r2Total,
+          done_with_lit: r2QDoneLit,
+          done_no_lit: r2QDoneNoLit,
+          done_total: r2QDone,
+          pending: r2QPend,
+          completion_pct: pctNum(r2QDone, r2Total),
+          written_1to1: num(r2QRaw.written_1to1),
+          high_count: num(r2QRaw.high_count),
+          medium_count: num(r2QRaw.medium_count),
+          last_run: r2QRaw.last_run || '尚未啟動排程執行',
+          note: r2QRaw.note || ('high ' + num(r2QRaw.high_count) + ' 筆＋medium ' + num(r2QRaw.medium_count) + ' 筆')
+        }
+      ],
+      phases: phases,
+      accounts: {
+        total_accounts: num(acctSrc.total_accounts),
+        active_accounts: num(acctSrc.active_accounts),
+        stalled_accounts: num(acctSrc.stalled_accounts),
+        stall_threshold_min: num(acctSrc.stall_threshold_min, 30)
+      },
+      eta: {
+        rate_1h: rate1h,
+        rate_3h_avg: rate3hAvg,
+        executed_1h: exec1h,
+        executed_3h: exec3h,
+        eta_main_hours: etaMainH,
+        eta_main_days: etaMainD,
+        eta_all_hours: etaAllH,
+        eta_all_days: etaAllD,
+        eta_formula: etaSrc.eta_formula || (rate3hAvg > 0 ? ('剩餘待檢索筆數 ÷ 近3小時實測均速 (' + rate3hAvg.toFixed(1) + ' 筆/小時)') : '近 3 小時實測均速為 0 筆/小時，暫無法估算 ETA')
+      },
+      output: {
+        pubmed_official_total: num(outSrc.pubmed_official_total),
+        pubmed_last_sync: outSrc.pubmed_last_sync || d.updated_at || '-',
+        schedule_written_1to1: outSrc.schedule_written_1to1 != null ? num(outSrc.schedule_written_1to1) : sumMainWritten,
+        collab_cumulative_added_1to1: num(outSrc.collab_cumulative_added_1to1),
+        collab_cumulative_runs: num(outSrc.collab_cumulative_runs),
+        recent_1h_tasks: outSrc.recent_1h_tasks != null ? num(outSrc.recent_1h_tasks) : exec1h,
+        recent_3h_tasks: outSrc.recent_3h_tasks != null ? num(outSrc.recent_3h_tasks) : exec3h,
+        has_sync_timeseries: series.length > 0,
+        recent_sync_series: series
+      }
+    };
+  }
+
 
   function renderDashboardHtml(d) {
     var ov = d.overview;
     var mainQ = d.queues[0];
     var r2Q = d.queues[1];
-    var col = d.collaboration;
-    var out = d.outputs;
+    var acct = d.accounts;
+    var eta = d.eta;
+    var out = d.output;
 
-    var ovPct = ((ov.done_total / ov.total_tasks) * 100).toFixed(2);
-    var ovLitW = ((ov.done_with_lit / ov.total_tasks) * 100).toFixed(2);
-    var ovNoLitW = ((ov.done_no_lit / ov.total_tasks) * 100).toFixed(2);
+    var ovPct = ov.completion_pct.toFixed(2);
+    var ovLitW = pctNum(ov.done_with_lit, ov.total_tasks).toFixed(2);
+    var ovNoLitW = pctNum(ov.done_no_lit, ov.total_tasks).toFixed(2);
 
-    var mainPct = ((mainQ.done_total / mainQ.total) * 100).toFixed(2);
-    var mainLitW = ((mainQ.done_with_lit / mainQ.total) * 100).toFixed(2);
-    var mainNoLitW = ((mainQ.done_no_lit / mainQ.total) * 100).toFixed(2);
+    var mainPct = mainQ.completion_pct.toFixed(2);
+    var mainLitW = pctNum(mainQ.done_with_lit, mainQ.total).toFixed(2);
+    var mainNoLitW = pctNum(mainQ.done_no_lit, mainQ.total).toFixed(2);
 
-    var r2Pct = ((r2Q.done_total / r2Q.total) * 100).toFixed(2);
+    var r2Pct = r2Q.completion_pct.toFixed(2);
+    var r2LitW = pctNum(r2Q.done_with_lit, r2Q.total).toFixed(2);
+    var r2NoLitW = pctNum(r2Q.done_no_lit, r2Q.total).toFixed(2);
+
+    var fallbackBannerHtml = '';
+    if (sourceMode === 'fallback_json' || sourceMode === 'fallback_builtin') {
+      var ageText = formatHoursAgoText(d.updated_at);
+      fallbackBannerHtml = ''
+        + '<div id="dhiCdFallbackAlert" role="alert" style="margin-bottom:12px;padding:10px 14px;border-radius:10px;border:1.5px solid #dc2626;background:#fef2f2;color:#991b1b;font-size:13px;line-height:1.55;">'
+        +   '<strong>⚠ 即時試算表端點載入失敗</strong>（原因：' + esc(lastLiveError || '連線異常') + '），目前改顯示約 <strong>' + esc(ageText) + '</strong> 之靜態快照（時間：<strong>' + esc(d.updated_at) + '</strong>），數字非最新即時狀態；請確認後端補丁部署後點「🔄 重新整理」。'
+        + '</div>';
+    } else if (sourceMode === 'live') {
+      var cacheNote = (lastCacheAge != null && lastCacheAge > 0) ? ('（伺服器快取 ' + lastCacheAge + ' 秒）') : '（即時計算）';
+      fallbackBannerHtml = ''
+        + '<div id="dhiCdLiveBanner" style="margin-bottom:12px;padding:8px 14px;border-radius:10px;border:1px solid #10b981;background:#ecfdf5;color:#065f46;font-size:12.5px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;">'
+        +   '<span>✅ <strong>即時試算表同步成功</strong>' + esc(cacheNote) + '｜資料時間：<strong>' + esc(d.updated_at) + '</strong></span>'
+        +   '<span>' + (d.reconciled ? '✓ 派工矩陣與總覽對帳一致' : '⚠ 矩陣加總與總覽存在差異，請檢查排程階段欄位') + '</span>'
+        + '</div>';
+    }
 
     var phaseRowsHtml = d.phases.map(function(p) {
       return '<tr>'
@@ -25283,34 +25422,63 @@ function fetchPairDetailAll_(herbName, drugName) {
         + '<td>' + fmt(p.main_total) + '</td>'
         + '<td>' + fmt(p.main_with_lit) + ' / ' + fmt(p.main_no_lit) + '</td>'
         + '<td>' + fmt(p.main_pending) + '</td>'
-        + '<td>' + fmt(p.r2_total) + (p.r2_high ? ' <span style="color:#0f766e;font-weight:700;">(high ' + p.r2_high + ')</span>' : '') + '</td>'
+        + '<td>' + fmt(p.r2_pending) + (p.r2_high ? ' <span style="color:#0f766e;font-weight:700;">(high ' + fmt(p.r2_high) + ')</span>' : '') + '</td>'
         + '<td><strong>' + fmt(p.combined_total) + '</strong></td>'
         + '<td>' + fmt(p.combined_done) + ' / ' + fmt(p.combined_total) + ' (' + p.combined_pct.toFixed(2) + '%)</td>'
         + '</tr>';
     }).join('');
 
+    var phaseR2Breakdown = d.phases.map(function(p) {
+      return esc(p.phase.replace(/（.*?）/g, '')) + ' 共 ' + fmt(p.r2_total) + ' 筆';
+    }).join('、');
+
+    var phaseWrittenBreakdown = d.phases.map(function(p) {
+      return esc(p.phase.replace(/（.*?）/g, '')) + '：' + fmt(p.main_written);
+    }).join('｜');
+
+    var etaMainText = eta.eta_main_hours != null
+      ? ('約 <strong>' + eta.eta_main_hours + ' 小時（' + eta.eta_main_days + ' 天）</strong>')
+      : '<strong>暫無法估算（近 3 小時速率為 0）</strong>';
+    var etaAllText = eta.eta_all_hours != null
+      ? ('約 <strong>' + eta.eta_all_hours + ' 小時（' + eta.eta_all_days + ' 天）</strong>')
+      : '<strong>暫無法估算（近 3 小時速率為 0）</strong>';
+    var etaDetailLine = eta.rate_3h_avg > 0
+      ? ('主排程：' + fmt(mainQ.pending) + ' ÷ ' + eta.rate_3h_avg.toFixed(1) + ' ≈ ' + eta.eta_main_hours + ' 小時（' + eta.eta_main_days + ' 天）；雙佇列合計：' + fmt(ov.pending_total) + ' ÷ ' + eta.rate_3h_avg.toFixed(1) + ' ≈ ' + eta.eta_all_hours + ' 小時（' + eta.eta_all_days + ' 天）。')
+      : '目前近 3 小時實測速率為 0 筆/小時，待協作帳號推進後自動重算。';
+
+    var series = out.recent_sync_series || [];
     var maxSeries = 1;
-    (out.recent_sync_series || []).forEach(function(item) {
-      var tot = (item.upd || 0) + (item.fill || 0);
+    series.forEach(function(item) {
+      var tot = num(item.upd) + num(item.fill);
       if (tot > maxSeries) maxSeries = tot;
     });
-    var sparkHtml = (out.recent_sync_series || []).map(function(item) {
-      var tot = (item.upd || 0) + (item.fill || 0);
-      var h = Math.max(12, Math.round((tot / maxSeries) * 100));
-      return '<div class="dhi-cd-spark-col" title="' + esc(item.t + ' ' + item.cat + '：更新 ' + item.upd + ' 筆、補齊 ' + item.fill + ' 筆') + '">'
-        + '<div class="dhi-cd-spark-bar" style="height:' + h + '%;"></div>'
-        + '<div class="dhi-cd-spark-lbl">' + esc(item.t) + '</div>'
-        + '</div>';
-    }).join('');
+    var sparkHtml = series.length > 0
+      ? series.map(function(item) {
+          var tot = num(item.upd) + num(item.fill);
+          var h = Math.max(12, Math.round((tot / maxSeries) * 100));
+          return '<div class="dhi-cd-spark-col" title="' + esc(item.t + ' ' + item.cat + '：更新 ' + num(item.upd) + ' 筆、補齊 ' + num(item.fill) + ' 筆') + '">'
+            + '<div class="dhi-cd-spark-bar" style="height:' + h + '%;"></div>'
+            + '<div class="dhi-cd-spark-lbl">' + esc(item.t) + '</div>'
+            + '</div>';
+        }).join('')
+      : '<div style="font-size:12px;color:#64748b;padding:12px 4px;">目前無近期同步時間序列紀錄。</div>';
+    var seriesRangeLabel = series.length > 0
+      ? ('（更新＋手動補齊，' + esc(series[0].t) + '–' + esc(series[series.length - 1].t) + '）')
+      : '（暫無紀錄）';
+
+    var reconcileBadge = d.reconciled
+      ? '<span class="dhi-cd-badge" data-reconciled="true">合計 ' + fmt(ov.total_tasks) + ' 筆任務｜對帳一致</span>'
+      : '<span class="dhi-cd-badge is-warn" data-reconciled="false">合計 ' + fmt(ov.total_tasks) + ' 筆任務｜待對帳</span>';
 
     return ''
+      + fallbackBannerHtml
       + '<div class="dhi-cd-kpi-grid">'
       +   '<div class="dhi-cd-kpi"><div class="dhi-cd-kpi-label">排程總筆數</div><div class="dhi-cd-kpi-val" data-kpi="total">' + fmt(ov.total_tasks) + '</div><div class="dhi-cd-kpi-sub">主 ' + fmt(ov.main_total) + ' ＋ 第2輪 ' + fmt(ov.round2_total) + '</div></div>'
       +   '<div class="dhi-cd-kpi"><div class="dhi-cd-kpi-label">已完成（有文獻）</div><div class="dhi-cd-kpi-val is-accent" data-kpi="with-lit">' + fmt(ov.done_with_lit) + '</div><div class="dhi-cd-kpi-sub">' + pctStr(ov.done_with_lit, ov.total_tasks) + '</div></div>'
       +   '<div class="dhi-cd-kpi"><div class="dhi-cd-kpi-label">已完成（無文獻）</div><div class="dhi-cd-kpi-val" data-kpi="no-lit">' + fmt(ov.done_no_lit) + '</div><div class="dhi-cd-kpi-sub">' + pctStr(ov.done_no_lit, ov.total_tasks) + '</div></div>'
       +   '<div class="dhi-cd-kpi"><div class="dhi-cd-kpi-label">待檢索總數</div><div class="dhi-cd-kpi-val is-warn" data-kpi="pending">' + fmt(ov.pending_total) + '</div><div class="dhi-cd-kpi-sub">主 ' + fmt(mainQ.pending) + ' ＋ 第2輪 ' + fmt(r2Q.pending) + '</div></div>'
       +   '<div class="dhi-cd-kpi"><div class="dhi-cd-kpi-label">整體完成率</div><div class="dhi-cd-kpi-val is-accent" data-kpi="pct">' + ovPct + '%</div><div class="dhi-cd-kpi-sub">' + fmt(ov.done_total) + ' / ' + fmt(ov.total_tasks) + ' 筆</div></div>'
-      +   '<div class="dhi-cd-kpi"><div class="dhi-cd-kpi-label">協作運行帳號</div><div class="dhi-cd-kpi-val is-warn" data-kpi="accounts">' + col.active_accounts + ' / ' + col.total_accounts + '</div><div class="dhi-cd-kpi-sub">運行中 ' + col.active_accounts + '｜停擺 ' + col.stalled_accounts + '</div></div>'
+      +   '<div class="dhi-cd-kpi"><div class="dhi-cd-kpi-label">協作運行帳號</div><div class="dhi-cd-kpi-val is-warn" data-kpi="accounts">' + acct.active_accounts + ' / ' + acct.total_accounts + '</div><div class="dhi-cd-kpi-sub">運行中 ' + acct.active_accounts + '｜停擺 ' + acct.stalled_accounts + '</div></div>'
       + '</div>'
 
       + '<div class="dhi-cd-card">'
@@ -25326,7 +25494,7 @@ function fetchPairDetailAll_(herbName, drugName) {
       +     '</div>'
       +     '<div class="dhi-cd-queue-box" data-queue="round2">'
       +       '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;"><strong style="font-size:13.5px;color:#123524;">' + esc(r2Q.name) + '</strong><span class="dhi-cd-badge is-warn" data-bar="r2-pct">' + r2Pct + '%</span></div>'
-      +       '<div class="dhi-cd-bar-track"><div class="dhi-cd-bar-lit" style="width:0%;"></div></div>'
+      +       '<div class="dhi-cd-bar-track"><div class="dhi-cd-bar-lit" style="width:' + r2LitW + '%;"></div><div class="dhi-cd-bar-nolit" style="width:' + r2NoLitW + '%;"></div></div>'
       +       '<div class="dhi-cd-bar-meta"><span>總數 <strong>' + fmt(r2Q.total) + '</strong>（high <strong>' + fmt(r2Q.high_count) + '</strong>／medium <strong>' + fmt(r2Q.medium_count) + '</strong>）</span><span>有文獻 <strong>' + fmt(r2Q.done_with_lit) + '</strong></span><span>無文獻 <strong>' + fmt(r2Q.done_no_lit) + '</strong></span><span>待檢索 <strong>' + fmt(r2Q.pending) + '</strong></span></div>'
       +       '<div style="font-size:11.5px;color:#64748b;margin-top:5px;">' + esc(r2Q.note) + '</div>'
       +     '</div>'
@@ -25334,44 +25502,62 @@ function fetchPairDetailAll_(herbName, drugName) {
       + '</div>'
 
       + '<div class="dhi-cd-card">'
-      +   '<div class="dhi-cd-sec-title"><span>2. Phase 1／2／3 任務分解（主排程與第 2 輪分列，零重複計算）</span><span class="dhi-cd-badge">合計 10,382 筆任務</span></div>'
-      +   '<div class="dhi-cd-table-wrap"><table class="dhi-cd-table"><thead><tr>'
+      +   '<div class="dhi-cd-sec-title"><span>2. Phase 1／2／3 任務分解與派工矩陣（主排程與第 2 輪分列，零重複計算）</span>' + reconcileBadge + '</div>'
+      +   '<div class="dhi-cd-table-wrap" style="max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;"><table class="dhi-cd-table"><thead><tr>'
       +     '<th>優先階段</th><th>主排程總數</th><th>主排程有／無文獻</th><th>主排程待檢索</th><th>第 2 輪待檢索</th><th>兩佇列任務合計</th><th>任務完成率</th>'
       +   '</tr></thead><tbody>'
       +     phaseRowsHtml
-      +     '<tr class="is-total"><td>合計（雙佇列任務）</td><td>' + fmt(ov.main_total) + '</td><td>' + fmt(ov.done_with_lit) + ' / ' + fmt(ov.done_no_lit) + '</td><td>' + fmt(mainQ.pending) + '</td><td>' + fmt(ov.round2_total) + '</td><td>' + fmt(ov.total_tasks) + '</td><td>' + fmt(ov.done_total) + ' / ' + fmt(ov.total_tasks) + ' (' + ovPct + '%)</td></tr>'
+      +     '<tr class="is-total" data-row="matrix-total"><td>合計（雙佇列任務）</td><td>' + fmt(d.matrixSums.main_total) + '</td><td>' + fmt(d.matrixSums.main_with_lit) + ' / ' + fmt(d.matrixSums.main_no_lit) + '</td><td>' + fmt(d.matrixSums.main_pending) + '</td><td>' + fmt(d.matrixSums.r2_pending) + '</td><td>' + fmt(d.matrixSums.combined_total) + '</td><td>' + fmt(d.matrixSums.combined_done) + ' / ' + fmt(d.matrixSums.combined_total) + ' (' + pctStr(d.matrixSums.combined_done, d.matrixSums.combined_total) + ')</td></tr>'
       +   '</tbody></table></div>'
-      +   '<div style="font-size:11.5px;color:#475569;margin-top:7px;">口徑說明：第 2 輪（1,543 筆：Phase 1 共 200 筆、Phase 2 共 248 筆、Phase 3 共 1,095 筆）為第 1 輪無文獻品項補上新檢索名後之第 2 輪檢索任務，於上表分欄呈現並與主排程加總計算總排程任務進度，避免重複計入已檢詞條數。</div>'
+      +   '<div style="font-size:11.5px;color:#475569;margin-top:7px;">口徑說明：第 2 輪（' + fmt(r2Q.total) + ' 筆：' + phaseR2Breakdown + '）為第 1 輪無文獻品項補上新檢索名後之第 2 輪檢索任務，於上表分欄呈現並與主排程加總計算總排程任務進度，避免重複計入已檢詞條數。</div>'
       + '</div>'
 
       + '<div class="dhi-cd-two-col">'
       +   '<div class="dhi-cd-card">'
-      +     '<div class="dhi-cd-sec-title"><span>3. 協作帳號與 ETA 預估</span><span class="dhi-cd-badge is-warn">' + col.active_accounts + ' / ' + col.total_accounts + ' 運行中</span></div>'
+      +     '<div class="dhi-cd-sec-title"><span>3. 協作帳號與 ETA 預估</span><span class="dhi-cd-badge is-warn">' + acct.active_accounts + ' / ' + acct.total_accounts + ' 運行中</span></div>'
       +     '<div style="font-size:13px;line-height:1.75;color:#1e293b;">'
-      +       '<div>• <strong>帳號狀態（30 分鐘內活躍判定）</strong>：運行中 <strong>' + col.active_accounts + '</strong> 位、已停擺 <strong>' + col.stalled_accounts + '</strong> 位（共 ' + col.total_accounts + ' 位，僅呈現去識別化統計）。</div>'
-      +       '<div>• <strong>實測消化速率</strong>：近 1 小時 <strong>' + col.rate_1h.toFixed(1) + ' 筆/小時</strong>（' + col.executed_1h + ' 筆）｜近 3 小時均值 <strong>' + col.rate_3h_avg.toFixed(1) + ' 筆/小時</strong>（' + col.executed_3h + ' 筆）。</div>'
-      +       '<div>• <strong>主排程剩餘 ' + fmt(mainQ.pending) + ' 筆 ETA</strong>：約 <strong>' + col.eta_main_hours + ' 小時（' + col.eta_main_days + ' 天）</strong></div>'
-      +       '<div>• <strong>含第 2 輪合計 ' + fmt(ov.pending_total) + ' 筆 ETA</strong>：約 <strong>' + col.eta_all_hours + ' 小時（' + col.eta_all_days + ' 天）</strong></div>'
+      +       '<div>• <strong>帳號狀態（' + acct.stall_threshold_min + ' 分鐘內活躍判定）</strong>：運行中 <strong>' + acct.active_accounts + '</strong> 位、已停擺 <strong>' + acct.stalled_accounts + '</strong> 位（共 ' + acct.total_accounts + ' 位，僅呈現去識別化統計）。</div>'
+      +       '<div>• <strong>實測消化速率</strong>：近 1 小時 <strong>' + eta.rate_1h.toFixed(1) + ' 筆/小時</strong>（' + fmt(eta.executed_1h) + ' 筆）｜近 3 小時均值 <strong>' + eta.rate_3h_avg.toFixed(1) + ' 筆/小時</strong>（' + fmt(eta.executed_3h) + ' 筆）。</div>'
+      +       '<div>• <strong>主排程剩餘 ' + fmt(mainQ.pending) + ' 筆 ETA</strong>：' + etaMainText + '</div>'
+      +       '<div>• <strong>含第 2 輪合計 ' + fmt(ov.pending_total) + ' 筆 ETA</strong>：' + etaAllText + '</div>'
       +     '</div>'
-      +     '<div class="dhi-cd-formula"><strong>ETA 計算式</strong>：' + esc(col.eta_formula) + '。<br>主排程：6,100 ÷ 74.3 ≈ 82.1 小時（3.42 天）；雙佇列合計：7,643 ÷ 74.3 ≈ 102.9 小時（4.29 天）。若停擺帳號恢復運行，完成時間將按比例縮短。</div>'
+      +     '<div class="dhi-cd-formula"><strong>ETA 計算式</strong>：' + esc(eta.eta_formula) + '。<br>' + esc(etaDetailLine) + ' 若停擺帳號恢復運行，完成時間將按比例縮短。</div>'
       +   '</div>'
       +   '<div class="dhi-cd-card">'
-      +     '<div class="dhi-cd-sec-title"><span>4. 文獻產出指標與近期同步趨勢</span><span class="dhi-cd-badge">PubMed ' + fmt(out.pubmed_official_total) + ' 筆</span></div>'
+      +     '<div class="dhi-cd-sec-title"><span>4. 文獻產出指標與近期同步趨勢</span><span class="dhi-cd-badge" data-kpi="pubmed-total">PubMed ' + fmt(out.pubmed_official_total) + ' 筆</span></div>'
       +     '<div style="font-size:13px;line-height:1.75;color:#1e293b;">'
       +       '<div>• <strong>PubMed 正式表總筆數</strong>：<strong>' + fmt(out.pubmed_official_total) + '</strong> 筆（最後同步 ' + esc(out.pubmed_last_sync) + '）</div>'
-      +       '<div>• <strong>排程累計寫入 1 對 1 筆數</strong>：<strong>' + fmt(out.schedule_written_1to1) + '</strong> 筆（Phase 1：1,253｜Phase 2：1｜Phase 3：5）</div>'
+      +       '<div>• <strong>排程累計寫入 1 對 1 筆數</strong>：<strong>' + fmt(out.schedule_written_1to1) + '</strong> 筆（' + phaseWrittenBreakdown + '）</div>'
       +       '<div>• <strong>協作總累計新增 1 對 1（含早期主題排程）</strong>：<strong>' + fmt(out.collab_cumulative_added_1to1) + '</strong> 筆（累計執行 ' + fmt(out.collab_cumulative_runs) + ' 次）</div>'
       +       '<div>• <strong>最近推進</strong>：近 1 小時排程推進 <strong>' + fmt(out.recent_1h_tasks) + '</strong> 筆｜近 3 小時 <strong>' + fmt(out.recent_3h_tasks) + '</strong> 筆</div>'
       +     '</div>'
-      +     '<div style="margin-top:8px;font-size:11.5px;font-weight:700;color:#0f766e;">近期 10 次 PubMed 同步處理筆數（更新＋手動補齊，17:07–17:25）</div>'
+      +     '<div style="margin-top:8px;font-size:11.5px;font-weight:700;color:#0f766e;">近期 ' + series.length + ' 次 PubMed 同步處理筆數' + seriesRangeLabel + '</div>'
       +     '<div class="dhi-cd-spark-wrap">' + sparkHtml + '</div>'
       +   '</div>'
       + '</div>'
 
+
       + '<div class="dhi-cd-foot">'
       +   '<span>資料來源：<strong id="dhiCdSourceLabel">' + esc(sourceStatusText) + '</strong></span>'
-      +   '<span>最後更新：<strong>' + esc(d.updated_at) + '</strong>（更新快照 JSON 並推送同目錄後點「🔄 重新整理」即可同步）</span>'
+      +   '<span>最後更新：<strong id="dhiCdUpdatedAtLabel">' + esc(d.updated_at) + '</strong>（點「🔄 重新整理」即時重抓試算表）</span>'
       + '</div>';
+  }
+
+  function updateModalHeaderAndTriggers(d) {
+    if (!d || !d.overview) return;
+    var ov = d.overview;
+    var titleEl = document.getElementById('dhiCdHeaderTitle');
+    if (titleEl) {
+      titleEl.textContent = '📊 PubMed 協作檢索進度儀表板（含第 2 輪 ' + fmt(ov.round2_total) + ' 筆）';
+    }
+    var subEl = document.getElementById('dhiCdHeaderSub');
+    if (subEl) {
+      subEl.textContent = 'v10.59 即時進度視圖｜主排程 ' + fmt(ov.main_total) + ' 筆 ＋ 第 2 輪 ' + fmt(ov.round2_total) + ' 筆 ＝ ' + fmt(ov.total_tasks) + ' 筆';
+    }
+    var iBtn = document.getElementById('dhiV1059DashTriggerInline');
+    if (iBtn) {
+      iBtn.textContent = '📊 協作進度（' + ov.completion_pct.toFixed(2) + '%）';
+    }
   }
 
   function ensureModal() {
@@ -25386,8 +25572,8 @@ function fetchPairDetailAll_(herbName, drugName) {
       + '<div class="dhi-cd-panel">'
       +   '<div class="dhi-cd-header">'
       +     '<div>'
-      +       '<h2 class="dhi-cd-title">📊 PubMed 協作檢索進度儀表板（含第 2 輪 1,543 筆）</h2>'
-      +       '<div class="dhi-cd-sub">v10.59 唯讀進度視圖｜主排程 8,839 筆 ＋ 第 2 輪 1,543 筆 ＝ 10,382 筆</div>'
+      +       '<h2 id="dhiCdHeaderTitle" class="dhi-cd-title">📊 PubMed 協作檢索進度儀表板</h2>'
+      +       '<div id="dhiCdHeaderSub" class="dhi-cd-sub">v10.59 即時進度視圖｜正在連線試算表…</div>'
       +     '</div>'
       +     '<div class="dhi-cd-actions">'
       +       '<button type="button" id="dhiCdRefreshBtn" class="dhi-cd-btn">🔄 重新整理</button>'
@@ -25403,7 +25589,7 @@ function fetchPairDetailAll_(herbName, drugName) {
     });
     document.getElementById('dhiCdCloseBtn').addEventListener('click', closeDashboard);
     document.getElementById('dhiCdRefreshBtn').addEventListener('click', function() {
-      refreshSnapshot(true);
+      refreshDashboard(true);
     });
     document.addEventListener('keydown', function(ev) {
       if (ev.key === 'Escape' && modal.classList.contains('is-open')) {
@@ -25413,46 +25599,112 @@ function fetchPairDetailAll_(herbName, drugName) {
     return modal;
   }
 
-  function refreshSnapshot(manual) {
-    var btn = document.getElementById('dhiCdRefreshBtn');
-    if (btn) { btn.disabled = true; btn.textContent = '⏳ 更新中…'; }
-    var url = './' + SNAPSHOT_FILENAME + '?t=' + Date.now();
-    if (typeof fetch !== 'function') {
-      renderIntoModal();
-      if (btn) { btn.disabled = false; btn.textContent = '🔄 重新整理'; }
-      return;
-    }
-    fetch(url, { cache: 'no-store' })
-      .then(function(r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-      .then(function(json) {
-        if (json && json.overview && json.queues) {
-          currentData = json;
-          sourceStatusText = '同目錄快照 JSON 即時載入（' + SNAPSHOT_FILENAME + '）';
-        }
-      })
-      .catch(function() {
-        sourceStatusText = '內建即時查證快照（離線／回退模式）';
-      })
-      .finally(function() {
-        renderIntoModal();
-        if (btn) { btn.disabled = false; btn.textContent = '🔄 重新整理'; }
-        if (manual && typeof showToast === 'function') showToast('協作進度儀表板已更新');
-      });
-  }
-
   function renderIntoModal() {
+    var d = currentData || normalizeAndReconcile(DEFAULT_SNAPSHOT);
+    updateModalHeaderAndTriggers(d);
     var body = document.getElementById('dhiCdBody');
     if (body) {
-      body.innerHTML = renderDashboardHtml(currentData) + (window.__DHI_V17_NDLTD__ ? window.__DHI_V17_NDLTD__.renderDashboardCardHtml() : '');
+      body.innerHTML = renderDashboardHtml(d);
     }
+  }
+
+  function setRefreshBtnBusy(busy) {
+    var btn = document.getElementById('dhiCdRefreshBtn');
+    if (!btn) return;
+    btn.disabled = !!busy;
+    btn.textContent = busy ? '⏳ 更新中…' : '🔄 重新整理';
+  }
+
+  function fetchJsonNoCache(url) {
+    return fetch(url, { cache: 'no-store' }).then(function(r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    });
+  }
+
+  function refreshDashboard(manual) {
+    if (isFetching) return Promise.resolve({ ok: false, busy: true });
+    isFetching = true;
+    setRefreshBtnBusy(true);
+
+    if (typeof fetch !== 'function') {
+      sourceMode = 'fallback_builtin';
+      lastLiveError = '瀏覽器不支援 fetch';
+      currentData = normalizeAndReconcile(DEFAULT_SNAPSHOT);
+      sourceStatusText = '內建靜態快照（瀏覽器離線回退）';
+      renderIntoModal();
+      isFetching = false;
+      setRefreshBtnBusy(false);
+      return Promise.resolve({ ok: false, mode: sourceMode, error: lastLiveError });
+    }
+
+    var liveUrl = buildLiveEndpointUrl(manual);
+    var livePromise = liveUrl
+      ? fetchJsonNoCache(liveUrl).then(function(json) {
+          if (!json || json.ok === false) {
+            throw new Error((json && json.error) ? json.error : '後端回傳 ok=false');
+          }
+          if (!json.overview || !Array.isArray(json.phases)) {
+            throw new Error('即時回應缺少必要欄位（overview/phases）');
+          }
+          return json;
+        })
+      : Promise.reject(new Error('尚未設定 Apps Script /exec 端點網址'));
+
+    return livePromise
+      .then(function(liveJson) {
+        sourceMode = 'live';
+        lastLiveError = '';
+        lastCacheAge = liveJson.cache_age != null ? num(liveJson.cache_age) : 0;
+        currentData = normalizeAndReconcile(liveJson);
+        sourceStatusText = (liveJson.data_source || 'Apps Script 即時端點') + (lastCacheAge > 0 ? ('（快取 ' + lastCacheAge + ' 秒）') : '（即時）');
+        renderIntoModal();
+        if (manual && typeof showToast === 'function') {
+          showToast('協作進度儀表板已即時同步（' + currentData.updated_at + '）');
+        }
+        return { ok: true, mode: sourceMode, data: currentData, url: liveUrl };
+      })
+      .catch(function(liveErr) {
+        lastLiveError = (liveErr && liveErr.message) ? liveErr.message : String(liveErr);
+        var snapUrl = './' + SNAPSHOT_FILENAME + '?_t=' + Date.now();
+        return fetchJsonNoCache(snapUrl)
+          .then(function(snapJson) {
+            if (snapJson && snapJson.overview && snapJson.queues) {
+              sourceMode = 'fallback_json';
+              currentData = normalizeAndReconcile(snapJson);
+              sourceStatusText = '⚠ 退回同目錄靜態快照（' + SNAPSHOT_FILENAME + '）';
+            } else {
+              throw new Error('快照格式不符');
+            }
+          })
+          .catch(function() {
+            sourceMode = 'fallback_builtin';
+            currentData = normalizeAndReconcile(DEFAULT_SNAPSHOT);
+            sourceStatusText = '⚠ 退回內建靜態快照（非即時）';
+          })
+          .then(function() {
+            renderIntoModal();
+            if (manual && typeof showToast === 'function') {
+              showToast('⚠ 即時更新失敗：' + lastLiveError + '（已顯示靜態快照）');
+            }
+            return { ok: false, mode: sourceMode, error: lastLiveError, data: currentData };
+          });
+      })
+      .finally(function() {
+        isFetching = false;
+        setRefreshBtnBusy(false);
+      });
   }
 
   function openDashboard() {
     var modal = ensureModal();
+    if (!currentData) {
+      currentData = normalizeAndReconcile(DEFAULT_SNAPSHOT);
+    }
     renderIntoModal();
     modal.classList.add('is-open');
     document.body.style.overflow = 'hidden';
-    refreshSnapshot(false);
+    refreshDashboard(false);
   }
 
   function closeDashboard() {
@@ -25463,6 +25715,24 @@ function fetchPairDetailAll_(herbName, drugName) {
 
   window.__dhiOpenCollabDashboard = openDashboard;
   window.__dhiCloseCollabDashboard = closeDashboard;
+  window.__DHI_V19_COLLAB__ = {
+    open: openDashboard,
+    close: closeDashboard,
+    refresh: refreshDashboard,
+    getExecUrl: getExecUrl,
+    buildLiveEndpointUrl: buildLiveEndpointUrl,
+    normalizeAndReconcile: normalizeAndReconcile,
+    getState: function() {
+      return {
+        sourceMode: sourceMode,
+        sourceStatusText: sourceStatusText,
+        lastLiveError: lastLiveError,
+        lastCacheAge: lastCacheAge,
+        isFetching: isFetching,
+        data: currentData
+      };
+    }
+  };
 
   function mountTriggers() {
     var moreBtn = document.getElementById('dhiV1059MinimalMoreBtn');
@@ -25471,7 +25741,7 @@ function fetchPairDetailAll_(herbName, drugName) {
       sBtn.type = 'button';
       sBtn.id = 'dhiV1059DashTriggerShell';
       sBtn.textContent = '📊 協作進度';
-      sBtn.title = '開啟一頁式 PubMed 協作檢索進度儀表板（不干擾目前查詢）';
+      sBtn.title = '開啟一頁式 PubMed 協作檢索進度儀表板（即時同步）';
       sBtn.addEventListener('click', openDashboard);
       moreBtn.parentNode.insertBefore(sBtn, moreBtn);
     }
@@ -25482,8 +25752,9 @@ function fetchPairDetailAll_(herbName, drugName) {
       var iBtn = document.createElement('button');
       iBtn.type = 'button';
       iBtn.id = 'dhiV1059DashTriggerInline';
-      iBtn.textContent = '📊 協作進度（26.38%）';
-      iBtn.title = '開啟一頁式 PubMed 協作檢索進度儀表板';
+      var initPct = (currentData && currentData.overview) ? currentData.overview.completion_pct.toFixed(2) : DEFAULT_SNAPSHOT.overview.completion_pct.toFixed(2);
+      iBtn.textContent = '📊 協作進度（' + initPct + '%）';
+      iBtn.title = '開啟一頁式 PubMed 協作檢索進度儀表板（即時同步）';
       iBtn.addEventListener('click', openDashboard);
       bar.appendChild(iBtn);
       rc.parentNode.insertBefore(bar, rc);
@@ -25493,6 +25764,12 @@ function fetchPairDetailAll_(herbName, drugName) {
   function boot() {
     mountTriggers();
     setTimeout(mountTriggers, 450);
+    // 背景靜默抓取一次即時進度，讓首頁「協作進度（XX.XX%）」按鈕數字也即時更新
+    setTimeout(function() {
+      if (!isFetching && sourceMode === 'init') {
+        refreshDashboard(false);
+      }
+    }, 650);
   }
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', boot);
@@ -26987,725 +27264,6 @@ html:not([data-dhi-legacy="true"]) .dhi-v11-tool-group.dhi-v1048-hidden-tool,
 })();
 </script>
 
-<script id="dhi-v18-ndltd-js">
-(function() {
-  if (window.__DHI_V18_NDLTD__) return;
 
-  var NDLTD_BASIC_URL = 'https://ndltd.ncl.edu.tw/cgi-bin/gs32/gsweb.cgi/ccd=ze9bYW/webmge?mode=basic';
-  var STORAGE_KEY_NDLTD = 'cmu_dhi_ndltd_memory_v17';
-  var STORAGE_KEY_SYNC_ENABLED = 'cmu_dhi_ndltd_sync_enabled_v18';
-  var records = [];
-  var sheetSyncEnabled = true;
-  var syncMode = 'init'; // 'sheet' | 'error' | 'local' | 'init'
-  var lastSyncError = '';
-  var lastSheetStats = null;
-
-  function esc(s) {
-    return String(s == null ? '' : s)
-      .replace(/&/g, '&amp;').replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-  }
-
-  function normText(v) {
-    return String(v || '').trim().toLowerCase()
-      .replace(/[\s\u3000\-—–_:：,，、。.;；()（）\[\]【】「」『』"']+/g, '');
-  }
-
-  function nowTwStr() {
-    try {
-      var d = new Date();
-      var pad = function(n) { return n < 10 ? '0' + n : '' + n; };
-      return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate())
-        + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
-    } catch (_) { return ''; }
-  }
-
-  function computeDedupKey(rec) {
-    var u = String((rec && rec.url) || '').trim().replace(/\/+$/, '').toLowerCase();
-    if (u && /^https?:\/\//i.test(u)) return 'url::' + u;
-    return 'tav::' + normText(rec && rec.title) + '||' + normText(rec && rec.author) + '||' + normText(rec && rec.year);
-  }
-
-  function normalizeItem(raw) {
-    var r = raw || {};
-    var item = {
-      query: String(r.query || '').trim(),
-      herb: String(r.herb || '').trim(),
-      drug: String(r.drug || '').trim(),
-      title: String(r.title || '').trim(),
-      author: String(r.author || '').trim(),
-      school: String(r.school || '').trim(),
-      degree: String(r.degree || '').trim(),
-      year: String(r.year || '').trim(),
-      keywords: String(r.keywords || '').trim(),
-      brief: String(r.brief != null ? r.brief : (r.summary || '')).trim(),
-      summary: String(r.brief != null ? r.brief : (r.summary || '')).trim(),
-      url: String(r.url || '').trim(),
-      date: String(r.date != null ? r.date : (r.searchDate || '')).trim(),
-      searchDate: String(r.date != null ? r.date : (r.searchDate || '')).trim(),
-      source: String(r.source || '台灣博碩士論文（NDLTD）').trim(),
-      review: String(r.review != null ? r.review : (r.reviewStatus || '待覆核')).trim(),
-      reviewStatus: String(r.review != null ? r.review : (r.reviewStatus || '待覆核')).trim()
-    };
-    item.dedupKey = String(r.dedupKey || computeDedupKey(item));
-    return item;
-  }
-
-  function getExecUrl() {
-    try {
-      var saved = localStorage.getItem('cmu_dhi_analytics_webapp_url_v1') || '';
-      if (saved && /^https:\/\/script\.google\.com\/macros\/s\//i.test(saved.trim())) return saved.trim();
-    } catch (_) {}
-    var inp = document.getElementById('analyticsWebAppUrlInput');
-    if (inp && inp.value && /^https:\/\/script\.google\.com\/macros\/s\//i.test(inp.value.trim())) {
-      return inp.value.trim();
-    }
-    return window.DEFAULT_ANALYTICS_WEBAPP_URL || '';
-  }
-
-  function loadPrefsAndCache() {
-    try {
-      var flag = localStorage.getItem(STORAGE_KEY_SYNC_ENABLED);
-      sheetSyncEnabled = (flag === null) ? true : (flag === 'true');
-    } catch (_) {
-      sheetSyncEnabled = true;
-    }
-    try {
-      var raw = localStorage.getItem(STORAGE_KEY_NDLTD);
-      if (raw) {
-        var parsed = JSON.parse(raw);
-        if (Array.isArray(parsed)) records = parsed.map(normalizeItem);
-      }
-    } catch (_) {}
-  }
-
-  function saveLocalCache() {
-    try { localStorage.setItem(STORAGE_KEY_NDLTD, JSON.stringify(records)); } catch (_) {}
-  }
-
-  function setSyncEnabled(enabled) {
-    sheetSyncEnabled = !!enabled;
-    try { localStorage.setItem(STORAGE_KEY_SYNC_ENABLED, sheetSyncEnabled ? 'true' : 'false'); } catch (_) {}
-    var cb = document.getElementById('ndltdSyncToggle');
-    if (cb) cb.checked = sheetSyncEnabled;
-    if (!sheetSyncEnabled) {
-      syncMode = 'local';
-      lastSyncError = '';
-      syncUiForCurrentState();
-    } else {
-      syncFromSheet(false);
-    }
-  }
-
-  function computeLocalStats() {
-    var qSet = Object.create(null);
-    var hSet = Object.create(null);
-    var pending = 0;
-    var lastUpdated = '';
-    for (var i = 0; i < records.length; i++) {
-      var r = records[i];
-      if (r.query) qSet[r.query] = true;
-      if (r.herb) hSet[r.herb] = true;
-      if (!r.reviewStatus || r.reviewStatus === '待覆核') pending++;
-      if (r.searchDate && r.searchDate > lastUpdated) lastUpdated = r.searchDate;
-    }
-    return {
-      queryCount: Object.keys(qSet).length,
-      paperCount: records.length,
-      herbCount: Object.keys(hSet).length,
-      pendingCount: pending,
-      lastUpdated: lastUpdated || '尚無紀錄'
-    };
-  }
-
-  function normalizeStats(remoteStats) {
-    var local = computeLocalStats();
-    if (!remoteStats || typeof remoteStats !== 'object') return local;
-    var totalVal = (remoteStats.total != null) ? Number(remoteStats.total)
-      : (remoteStats.paperCount != null ? Number(remoteStats.paperCount) : local.paperCount);
-    var qVal = (remoteStats.queries != null) ? Number(remoteStats.queries)
-      : (remoteStats.queryCount != null ? Number(remoteStats.queryCount)
-      : (remoteStats.uniqueQueries != null ? Number(remoteStats.uniqueQueries) : local.queryCount));
-    var hVal = (remoteStats.herbs != null) ? Number(remoteStats.herbs)
-      : (remoteStats.herbCount != null ? Number(remoteStats.herbCount)
-      : (remoteStats.uniqueHerbs != null ? Number(remoteStats.uniqueHerbs) : local.herbCount));
-    var pVal = (remoteStats.pending != null) ? Number(remoteStats.pending)
-      : (remoteStats.pendingCount != null ? Number(remoteStats.pendingCount) : local.pendingCount);
-    var uVal = String(remoteStats.lastUpdated || remoteStats.updatedAt || local.lastUpdated || '尚無紀錄');
-    return {
-      queryCount: isNaN(qVal) ? local.queryCount : qVal,
-      paperCount: isNaN(totalVal) ? local.paperCount : totalVal,
-      herbCount: isNaN(hVal) ? local.herbCount : hVal,
-      pendingCount: isNaN(pVal) ? local.pendingCount : pVal,
-      lastUpdated: uVal
-    };
-  }
-
-  function getDisplayStats() {
-    if (syncMode === 'sheet' && lastSheetStats) {
-      return normalizeStats(lastSheetStats);
-    }
-    return computeLocalStats();
-  }
-
-  function buildChineseQuery() {
-    var herbs = (typeof state !== 'undefined' && state.selectedHerbs) ? Array.from(state.selectedHerbs) : [];
-    var drugs = (typeof state !== 'undefined' && state.selectedDrugs) ? Array.from(state.selectedDrugs) : [];
-    var hStr = herbs.map(function(h) { return '"' + String(h).trim() + '"'; }).join(' OR ');
-    var dParts = [];
-    drugs.forEach(function(d) {
-      var clean = String(d).trim();
-      if (!clean) return;
-      dParts.push('"' + clean + '"');
-      var base = clean.replace(/\s*\([^)]*\)\s*/g, '').trim();
-      if (base && base !== clean) dParts.push('"' + base + '"');
-    });
-    var dStr = Array.from(new Set(dParts)).join(' OR ');
-    var intClause = '("交互作用" OR "相互作用" OR "併用" OR "藥物交互作用")';
-    if (hStr && dStr) return '(' + hStr + ') AND (' + dStr + ') AND ' + intClause;
-    if (hStr) return (herbs.length === 1 ? herbs[0] + ' 交互作用｜' : '') + '(' + hStr + ') AND ' + intClause;
-    if (dStr) return '(' + dStr + ') AND ("中藥" OR "草藥") AND ' + intClause;
-    return '中藥 西藥 交互作用';
-  }
-
-  function getFilteredNdltdRecords() {
-    var herbs = (typeof state !== 'undefined' && state.selectedHerbs) ? Array.from(state.selectedHerbs) : [];
-    var drugs = (typeof state !== 'undefined' && state.selectedDrugs) ? Array.from(state.selectedDrugs) : [];
-    var kwEl = document.getElementById('resultKeywordInput');
-    var kw = kwEl ? String(kwEl.value || '').trim().toLowerCase() : '';
-
-    return records.filter(function(r) {
-      var hay = [r.query, r.herb, r.drug, r.title, r.author, r.school, r.keywords, r.brief].join(' ').toLowerCase();
-      if (herbs.length > 0) {
-        if (!herbs.some(function(h) { return hay.indexOf(String(h).toLowerCase()) !== -1; })) return false;
-      }
-      if (drugs.length > 0) {
-        if (!drugs.some(function(d) {
-          var dl = String(d).toLowerCase();
-          var base = dl.replace(/\s*\([^)]*\)\s*/g, '').trim();
-          return hay.indexOf(dl) !== -1 || (base && hay.indexOf(base) !== -1);
-        })) return false;
-      }
-      if (kw && hay.indexOf(kw) === -1) return false;
-      return true;
-    });
-  }
-
-  function renderNdltdCardHtml(rec, idx) {
-    var brief = String(rec.brief || rec.summary || '').trim();
-    var briefHtml = brief ? esc(brief) : '機轉／摘要資料未提供（請點擊原文連結查閱論文全文）';
-    var validUrl = rec.url && /^https?:\/\//i.test(rec.url) ? rec.url : '';
-    var pairTitle = [rec.herb || '（未指定中藥）', rec.drug || '（單邊／未指定西藥）'].join(' ←→ ');
-
-    return ''
-      + '<article data-dhi-v16-card="1" data-dhi-v16-expanded="false" data-dhi-ndltd-card="1" class="bg-white border border-indigo-200 rounded-xl p-4 sm:p-5 shadow-sm space-y-3 transition hover:shadow-md">'
-      +   '<div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-100">'
-      +     '<div class="flex flex-wrap items-center gap-2">'
-      +       '<span class="text-[11px] font-bold px-2 py-0.5 rounded bg-indigo-700 text-white">🎓 台灣博碩士論文</span>'
-      +       '<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">💾 試算表記憶 · ' + esc(rec.date || rec.searchDate || '已存檔') + '</span>'
-      +       (rec.degree ? '<span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-indigo-50 text-indigo-800 border border-indigo-200">' + esc(rec.degree) + '</span>' : '')
-      +       (rec.year ? '<span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-700">' + esc(rec.year) + '</span>' : '')
-      +       '<span class="text-base font-bold text-slate-900">' + esc(pairTitle) + '</span>'
-      +     '</div>'
-      +     '<div class="flex flex-wrap items-center gap-2">'
-      +       '<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">' + esc(rec.review || rec.reviewStatus || '待覆核') + '</span>'
-      +     '</div>'
-      +   '</div>'
-      +   '<div class="dhi-v13-mech-banner dhi-v13-mech-single" data-mech-cat="ndltd">'
-      +     '<div class="dhi-v13-mech-row">'
-      +       '<span class="dhi-v13-mech-label">🧬 機轉／摘要簡述</span>'
-      +       '<span class="dhi-v13-mech-text">' + briefHtml + '</span>'
-      +     '</div>'
-      +   '</div>'
-      +   '<div class="dhi-v16-toggle-row is-padless">'
-      +     '<span class="dhi-v16-toggle-hint">含論文題名、作者、學校系所、學位、年份、關鍵字、完整摘要與原文連結</span>'
-      +     '<button type="button" class="dhi-v16-toggle-btn" aria-expanded="false" aria-controls="dhi-v16-ndltd-' + idx + '">'
-      +       '<span class="dhi-v16-toggle-label">展開詳細</span>'
-      +       '<span class="dhi-v16-toggle-icon" aria-hidden="true">▾</span>'
-      +     '</button>'
-      +   '</div>'
-      +   '<div id="dhi-v16-ndltd-' + idx + '" class="dhi-v16-card-detail space-y-2.5 pt-2 border-t border-slate-100 text-xs sm:text-sm" hidden>'
-      +     '<div class="rounded-lg bg-indigo-50/60 border border-indigo-200 p-3 space-y-1">'
-      +       '<div class="font-bold text-indigo-950 text-sm">' + esc(rec.title) + '</div>'
-      +       '<div class="text-xs text-slate-700 flex flex-wrap gap-x-4 gap-y-1">'
-      +         '<span><strong>作者：</strong>' + esc(rec.author || '未提供') + '</span>'
-      +         '<span><strong>學校系所：</strong>' + esc(rec.school || '未提供') + '</span>'
-      +         '<span><strong>學位：</strong>' + esc(rec.degree || '未提供') + '</span>'
-      +         '<span><strong>年份：</strong>' + esc(rec.year || '未提供') + '</span>'
-      +       '</div>'
-      +     '</div>'
-      +     (rec.keywords ? '<div class="text-xs text-slate-700"><strong>關鍵字：</strong>' + esc(rec.keywords) + '</div>' : '')
-      +     '<div class="rounded-lg bg-slate-50 border border-slate-200 p-3">'
-      +       '<div class="text-xs font-bold text-slate-600 mb-1">摘要／機轉全文</div>'
-      +       '<p class="text-xs sm:text-sm text-slate-800 leading-relaxed whitespace-pre-line">' + briefHtml + '</p>'
-      +     '</div>'
-      +     '<div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 pt-1">'
-      +       '<span>檢索詞：' + esc(rec.query || '手動匯入') + ' ｜ 檢索日期：' + esc(rec.date || rec.searchDate || '-') + '</span>'
-      +       (validUrl ? '<a href="' + esc(validUrl) + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-indigo-700 hover:underline font-bold">查看 NDLTD 原文連結 ↗</a>' : '<span class="text-slate-400">未附原文連結</span>')
-      +     '</div>'
-      +   '</div>'
-      + '</article>';
-  }
-
-  function renderDashboardCardHtml() {
-    var st = getDisplayStats();
-    var modeTxt = !sheetSyncEnabled
-      ? '⏸ 試算表同步已停用（本機記憶模式）'
-      : (syncMode === 'sheet'
-        ? '✅ 已與試算表「NDLTD中文檢索記憶」即時對帳'
-        : (syncMode === 'error'
-          ? '⚠ 試算表同步失敗：' + (lastSyncError || '連線錯誤')
-          : '🔄 試算表同步連線中…'));
-    return ''
-      + '<div id="dhiCdNdltdCard" class="dhi-cd-ndltd-card">'
-      +   '<div class="dhi-cd-ndltd-head">'
-      +     '<div class="dhi-cd-ndltd-title">🎓 台灣博碩士論文（NDLTD）中文檢索記憶</div>'
-      +     '<span class="text-[11px] font-bold text-indigo-800" data-ndltd-sync-status="1">' + esc(modeTxt) + '</span>'
-      +   '</div>'
-      +   '<div class="dhi-cd-ndltd-grid">'
-      +     '<div class="dhi-cd-ndltd-kpi"><div class="k-lbl">已記憶檢索詞數</div><div class="k-val" data-ndltd-kpi="queryCount">' + st.queryCount + '</div></div>'
-      +     '<div class="dhi-cd-ndltd-kpi"><div class="k-lbl">論文筆數</div><div class="k-val" data-ndltd-kpi="paperCount">' + st.paperCount + '</div></div>'
-      +     '<div class="dhi-cd-ndltd-kpi"><div class="k-lbl">涵蓋中藥數</div><div class="k-val" data-ndltd-kpi="herbCount">' + st.herbCount + '</div></div>'
-      +     '<div class="dhi-cd-ndltd-kpi"><div class="k-lbl">待覆核筆數</div><div class="k-val" data-ndltd-kpi="pendingCount">' + st.pendingCount + '</div></div>'
-      +     '<div class="dhi-cd-ndltd-kpi"><div class="k-lbl">最近更新時間</div><div class="k-val sm" data-ndltd-kpi="lastUpdated">' + esc(st.lastUpdated) + '</div></div>'
-      +   '</div>'
-      + '</div>';
-  }
-
-  function refreshDashboardCard() {
-    var el = document.getElementById('dhiCdNdltdCard');
-    if (el && el.parentNode) {
-      var tmp = document.createElement('div');
-      tmp.innerHTML = renderDashboardCardHtml();
-      el.parentNode.replaceChild(tmp.firstChild, el);
-    }
-  }
-
-  function syncUiForCurrentState() {
-    var filtered = getFilteredNdltdRecords();
-    var badge = document.getElementById('ndltdCountBadge');
-    if (badge) badge.textContent = '博碩士論文 ' + filtered.length.toLocaleString() + ' 筆';
-
-    var cb = document.getElementById('ndltdSyncToggle');
-    if (cb) cb.checked = sheetSyncEnabled;
-
-    var panel = document.getElementById('dhiV17NdltdPanel');
-    var dbSrc = (typeof state !== 'undefined' && state.dbSource) ? state.dbSource : 'integrated';
-    var showPanel = (dbSrc === 'ndltd') || (dbSrc === 'both') || (dbSrc === 'integrated' && (filtered.length > 0 || (state.selectedHerbs && state.selectedHerbs.size > 0)));
-    if (panel) panel.classList.toggle('hidden', !showPanel);
-
-    var qInput = document.getElementById('ndltdQueryInput');
-    var autoQ = buildChineseQuery();
-    if (qInput && document.activeElement !== qInput) qInput.value = autoQ;
-
-    var memBadge = document.getElementById('ndltdMemoryStatusBadge');
-    var hitBanner = document.getElementById('ndltdHitBanner');
-    var st = getDisplayStats();
-
-    if (memBadge) {
-      if (!sheetSyncEnabled) {
-        memBadge.className = 'ndltd-mem-badge';
-        memBadge.textContent = '⏸ 試算表同步已停用（本機 ' + st.paperCount + ' 筆）';
-      } else if (syncMode === 'error') {
-        memBadge.className = 'ndltd-mem-badge';
-        memBadge.style.background = '#fef2f2';
-        memBadge.style.color = '#991b1b';
-        memBadge.style.borderColor = '#fca5a5';
-        memBadge.textContent = '⚠ 試算表同步失敗：' + (lastSyncError || '連線失敗');
-      } else if (syncMode === 'sheet') {
-        memBadge.style.background = '';
-        memBadge.style.color = '';
-        memBadge.style.borderColor = '';
-        memBadge.className = 'ndltd-mem-badge is-hit';
-        memBadge.textContent = filtered.length > 0
-          ? ('✅ 試算表記憶命中 ' + filtered.length + ' 筆（總 ' + st.paperCount + ' 筆）')
-          : ('✅ 試算表同步已啟用（共 ' + st.paperCount + ' 筆）');
-      } else {
-        memBadge.style.background = '';
-        memBadge.style.color = '';
-        memBadge.style.borderColor = '';
-        memBadge.className = 'ndltd-mem-badge';
-        memBadge.textContent = '🔄 試算表同步中…';
-      }
-    }
-
-    if (hitBanner) {
-      if (syncMode === 'error' && sheetSyncEnabled) {
-        hitBanner.innerHTML = '<span class="text-rose-700 font-bold">⚠ 試算表同步失敗（' + esc(lastSyncError || '無法連線後端 /exec') + '），目前僅顯示本機快取（' + filtered.length + ' 筆）；請檢查網路或後端部署後點「🔄 同步試算表記憶」。</span>';
-      } else if (filtered.length > 0) {
-        hitBanner.innerHTML = '✅ 命中既有記憶 <strong>' + filtered.length + ' 筆</strong>（最近更新：' + esc(filtered[0].date || st.lastUpdated) + '），可展開下方卡片查閱或點上方「一鍵開啟 NDLTD 檢索」重新檢索補錄。';
-      } else {
-        hitBanner.innerHTML = 'ℹ️ 目前查詢條件尚無試算表記憶（0 筆）。請點「一鍵開啟 NDLTD 檢索」至國家圖書館查閱，並將查得論文點「匯入／寫入論文記憶」寫入試算表。';
-      }
-    }
-
-    var rc = document.getElementById('resultsContainer');
-    if (rc) {
-      if (dbSrc === 'ndltd') {
-        if (filtered.length > 0) {
-          rc.innerHTML = filtered.map(function(r, idx) { return renderNdltdCardHtml(r, idx); }).join('');
-        } else {
-          rc.innerHTML = '<div class="bg-white border border-indigo-200 rounded-xl p-6 text-center text-sm text-slate-600 space-y-2">'
-            + '<div class="text-2xl">🎓</div>'
-            + '<div class="font-bold text-slate-800">目前條件尚無「台灣博碩士論文（NDLTD）」記憶紀錄</div>'
-            + '<p class="text-xs text-slate-500">因 NDLTD 站點具圖形驗證碼保護，請使用上方中文檢索式前往 NDLTD 查詢，並將查得論文匯入寫入試算表記憶。</p>'
-            + '</div>';
-        }
-      } else if ((dbSrc === 'integrated' || dbSrc === 'both') && filtered.length > 0) {
-        var oldWrap = rc.querySelector('#dhiV17NdltdIntegratedWrap');
-        if (oldWrap) oldWrap.remove();
-        var wrap = document.createElement('div');
-        wrap.id = 'dhiV17NdltdIntegratedWrap';
-        wrap.className = 'space-y-3 pt-2';
-        wrap.innerHTML = '<div class="flex items-center justify-between gap-2 px-1">'
-          + '<span class="text-xs font-extrabold text-indigo-900">🎓 台灣博碩士論文（NDLTD）記憶命中（' + filtered.length + ' 筆）</span>'
-          + '</div>'
-          + filtered.map(function(r, idx) { return renderNdltdCardHtml(r, 'int-' + idx); }).join('');
-        rc.appendChild(wrap);
-      }
-    }
-
-    if (window.__DHI_V16_COLLAPSE__ && typeof window.__DHI_V16_COLLAPSE__.syncToolbar === 'function') {
-      window.__DHI_V16_COLLAPSE__.syncToolbar();
-    }
-    refreshDashboardCard();
-  }
-
-  function buildListUrl(execUrl, q) {
-    var sep = execUrl.indexOf('?') === -1 ? '?' : '&';
-    return execUrl + sep + 'action=ndltd_list&q=' + encodeURIComponent(q || '') + '&_t=' + Date.now();
-  }
-
-  function buildStatsUrl(execUrl) {
-    var sep = execUrl.indexOf('?') === -1 ? '?' : '&';
-    return execUrl + sep + 'action=ndltd_stats&_t=' + Date.now();
-  }
-
-  function buildAddUrl(execUrl) {
-    var sep = execUrl.indexOf('?') === -1 ? '?' : '&';
-    return execUrl + sep + 'action=ndltd_add';
-  }
-
-  function syncFromSheet(manual, qParam) {
-    if (!sheetSyncEnabled) {
-      syncMode = 'local';
-      lastSyncError = '';
-      syncUiForCurrentState();
-      return Promise.resolve({ ok: false, disabled: true, error: '試算表同步已由使用者停用' });
-    }
-    var execUrl = getExecUrl();
-    if (!execUrl || typeof fetch !== 'function') {
-      syncMode = 'error';
-      lastSyncError = '未設定 Apps Script /exec 網址';
-      syncUiForCurrentState();
-      return Promise.resolve({ ok: false, error: lastSyncError });
-    }
-
-    var listUrl = buildListUrl(execUrl, qParam || '');
-    var statsUrl = buildStatsUrl(execUrl);
-
-    return Promise.all([
-      fetch(listUrl, { cache: 'no-store' }).then(function(r) {
-        if (!r.ok) throw new Error('list HTTP ' + r.status);
-        return r.json();
-      }),
-      fetch(statsUrl, { cache: 'no-store' }).then(function(r) {
-        if (!r.ok) throw new Error('stats HTTP ' + r.status);
-        return r.json();
-      }).catch(function() { return null; })
-    ]).then(function(results) {
-      var listData = results[0];
-      var statsData = results[1];
-      if (!listData || !listData.ok) {
-        throw new Error((listData && listData.error) || '後端 ndltd_list 回傳 ok:false');
-      }
-      var rawArr = Array.isArray(listData.items) ? listData.items
-        : (Array.isArray(listData.records) ? listData.records : null);
-      if (!rawArr) {
-        throw new Error('後端 ndltd_list 缺少 items 陣列');
-      }
-      var seen = Object.create(null);
-      var normalized = [];
-      for (var i = 0; i < rawArr.length; i++) {
-        var it = normalizeItem(rawArr[i]);
-        if (!it.title) continue;
-        if (!seen[it.dedupKey]) {
-          seen[it.dedupKey] = true;
-          normalized.push(it);
-        }
-      }
-      records = normalized;
-      lastSheetStats = (statsData && statsData.ok && statsData.stats) ? statsData.stats : (listData.stats || null);
-      syncMode = 'sheet';
-      lastSyncError = '';
-      saveLocalCache();
-      syncUiForCurrentState();
-      if (manual && typeof showToast === 'function') {
-        showToast('✅ 已同步 NDLTD 試算表記憶（共 ' + getDisplayStats().paperCount + ' 筆）');
-      }
-      return { ok: true, items: records, stats: getDisplayStats() };
-    }).catch(function(err) {
-      syncMode = 'error';
-      lastSyncError = String((err && err.message) || err || '連線失敗');
-      syncUiForCurrentState();
-      return { ok: false, error: lastSyncError };
-    });
-  }
-
-  function buildAddPayload(recInput, writeKey) {
-    var nowStr = nowTwStr();
-    var item = {
-      query: String(recInput.query || buildChineseQuery()).trim(),
-      herb: String(recInput.herb || '').trim(),
-      drug: String(recInput.drug || '').trim(),
-      title: String(recInput.title || '').trim(),
-      author: String(recInput.author || '').trim(),
-      school: String(recInput.school || '').trim(),
-      degree: String(recInput.degree || '碩士').trim(),
-      year: String(recInput.year || '').trim(),
-      keywords: String(recInput.keywords || '').trim(),
-      brief: String(recInput.brief != null ? recInput.brief : (recInput.summary || '')).trim(),
-      url: String(recInput.url || '').trim(),
-      date: nowStr,
-      source: '台灣博碩士論文（NDLTD）',
-      review: '待覆核'
-    };
-    var body = { action: 'ndltd_add', items: [item] };
-    if (writeKey) {
-      body.writeKey = writeKey;
-      body.adminCode = writeKey;
-    }
-    return { item: item, body: body };
-  }
-
-  function saveRecord(recInput, writeKey) {
-    var built = buildAddPayload(recInput, writeKey);
-    var item = built.item;
-    if (!item.title || !item.author || !item.year) {
-      return Promise.resolve({ ok: false, error: '請填寫必填欄位：論文題名、作者與年份' });
-    }
-    if (item.url && !/^https?:\/\/[^\s]+$/i.test(item.url)) {
-      return Promise.resolve({ ok: false, error: '原文連結必須為 http:// 或 https:// 網址' });
-    }
-
-    // If user explicitly turned OFF sheet sync, save locally only with honest notice
-    if (!sheetSyncEnabled) {
-      var normLocal = normalizeItem(item);
-      for (var i = 0; i < records.length; i++) {
-        if (records[i].dedupKey === normLocal.dedupKey) {
-          return Promise.resolve({
-            ok: true,
-            localOnly: true,
-            result: { added: 0, duplicate: 1, total: records.length },
-            message: '本機記憶已存在相同論文（去重略過，目前共 ' + records.length + ' 筆；試算表同步未啟用）'
-          });
-        }
-      }
-      records.unshift(normLocal);
-      saveLocalCache();
-      syncUiForCurrentState();
-      return Promise.resolve({
-        ok: true,
-        localOnly: true,
-        result: { added: 1, duplicate: 0, total: records.length },
-        message: '已寫入本機記憶（目前共 ' + records.length + ' 筆；試算表同步未啟用，未寫入雲端）'
-      });
-    }
-
-    // Sheet sync ENABLED (default): MUST POST to action=ndltd_add and report real outcome honestly!
-    var execUrl = getExecUrl();
-    if (!execUrl || typeof fetch !== 'function') {
-      syncMode = 'error';
-      lastSyncError = '未設定 Apps Script /exec 網址';
-      syncUiForCurrentState();
-      return Promise.resolve({ ok: false, error: '試算表寫入失敗：' + lastSyncError });
-    }
-
-    return fetch(buildAddUrl(execUrl), {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify(built.body)
-    })
-      .then(function(r) {
-        if (!r.ok) throw new Error('HTTP ' + r.status);
-        return r.json();
-      })
-      .then(function(resp) {
-        if (!resp || !resp.ok) {
-          var errMsg = (resp && resp.error) ? String(resp.error) : '後端回傳 ok:false';
-          syncMode = 'error';
-          lastSyncError = errMsg;
-          syncUiForCurrentState();
-          return { ok: false, error: '試算表寫入失敗：' + errMsg };
-        }
-        var res = resp.result || {
-          added: resp.duplicate ? 0 : 1,
-          duplicate: resp.duplicate ? 1 : 0,
-          total: (resp.stats && (resp.stats.total != null ? resp.stats.total : resp.stats.paperCount)) || (records.length + (resp.duplicate ? 0 : 1))
-        };
-        var isDup = (Number(res.duplicate) > 0 && Number(res.added) === 0);
-        // Auto re-sync from sheet (list + stats) & refresh collab dashboard immediately!
-        return syncFromSheet(false).then(function() {
-          var tot = (res.total != null) ? res.total : getDisplayStats().paperCount;
-          return {
-            ok: true,
-            duplicate: isDup,
-            result: res,
-            stats: getDisplayStats(),
-            message: isDup
-              ? ('試算表已存在相同論文（去重略過 ' + res.duplicate + ' 筆，試算表目前共 ' + tot + ' 筆）')
-              : ('已寫入試算表並完成同步（新增 ' + res.added + ' 筆，試算表目前共 ' + tot + ' 筆，協作儀表板已更新）')
-          };
-        });
-      })
-      .catch(function(err) {
-        var msg = String((err && err.message) || err || '網路連線錯誤');
-        syncMode = 'error';
-        lastSyncError = msg;
-        syncUiForCurrentState();
-        return { ok: false, error: '試算表寫入失敗：' + msg + '（未寫入試算表，請確認網路或後端部署後重試）' };
-      });
-  }
-
-  function wrapRenderResultsForV18() {
-    if (typeof window.renderResults === 'function' && !window.renderResults.__dhiV18Wrapped) {
-      var prev = window.renderResults;
-      var wrapped = function() {
-        var r = prev.apply(this, arguments);
-        try { syncUiForCurrentState(); } catch (_) {}
-        return r;
-      };
-      wrapped.__dhiV18Wrapped = true;
-      window.renderResults = wrapped;
-    }
-  }
-
-  function bindEvents() {
-    var copyBtn = document.getElementById('ndltdCopyQueryBtn');
-    var openBtn = document.getElementById('ndltdOpenSiteBtn');
-    var syncBtn = document.getElementById('ndltdSyncBtn');
-    var syncToggle = document.getElementById('ndltdSyncToggle');
-    var toggleFormBtn = document.getElementById('ndltdToggleFormBtn');
-    var cancelFormBtn = document.getElementById('ndltdCancelFormBtn');
-    var saveBtn = document.getElementById('ndltdSaveBtn');
-    var formWrap = document.getElementById('ndltdImportFormWrap');
-    var msgEl = document.getElementById('ndltdFormMsg');
-
-    function copyCurrentQuery() {
-      var q = (document.getElementById('ndltdQueryInput') || {}).value || buildChineseQuery();
-      try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(q); } catch (_) {}
-      if (typeof showToast === 'function') showToast('已複製 NDLTD 中文檢索式');
-      return q;
-    }
-
-    if (copyBtn) copyBtn.addEventListener('click', copyCurrentQuery);
-    if (openBtn) openBtn.addEventListener('click', function() { copyCurrentQuery(); });
-    if (syncBtn) syncBtn.addEventListener('click', function() { syncFromSheet(true); });
-    if (syncToggle) {
-      syncToggle.addEventListener('change', function() {
-        setSyncEnabled(!!syncToggle.checked);
-      });
-    }
-
-    if (toggleFormBtn && formWrap) {
-      toggleFormBtn.addEventListener('click', function() {
-        var willOpen = formWrap.classList.contains('hidden');
-        formWrap.classList.toggle('hidden', !willOpen);
-        if (willOpen) {
-          var herbs = (typeof state !== 'undefined' && state.selectedHerbs) ? Array.from(state.selectedHerbs) : [];
-          var drugs = (typeof state !== 'undefined' && state.selectedDrugs) ? Array.from(state.selectedDrugs) : [];
-          var ih = document.getElementById('ndltdInHerb');
-          var id = document.getElementById('ndltdInDrug');
-          if (ih && !ih.value && herbs.length) ih.value = herbs[0];
-          if (id && !id.value && drugs.length) id.value = drugs[0];
-          if (msgEl) { msgEl.textContent = ''; msgEl.className = 'ndltd-status-msg'; }
-        }
-      });
-    }
-    if (cancelFormBtn && formWrap) {
-      cancelFormBtn.addEventListener('click', function() { formWrap.classList.add('hidden'); });
-    }
-    if (saveBtn) {
-      saveBtn.addEventListener('click', function() {
-        if (msgEl) { msgEl.className = 'ndltd-status-msg'; msgEl.textContent = '⏳ 寫入試算表中…'; }
-        var payload = {
-          query: (document.getElementById('ndltdQueryInput') || {}).value || buildChineseQuery(),
-          herb: (document.getElementById('ndltdInHerb') || {}).value || '',
-          drug: (document.getElementById('ndltdInDrug') || {}).value || '',
-          title: (document.getElementById('ndltdInTitle') || {}).value || '',
-          author: (document.getElementById('ndltdInAuthor') || {}).value || '',
-          school: (document.getElementById('ndltdInSchool') || {}).value || '',
-          degree: (document.getElementById('ndltdInDegree') || {}).value || '碩士',
-          year: (document.getElementById('ndltdInYear') || {}).value || '',
-          keywords: (document.getElementById('ndltdInKeywords') || {}).value || '',
-          brief: (document.getElementById('ndltdInSummary') || {}).value || '',
-          url: (document.getElementById('ndltdInUrl') || {}).value || ''
-        };
-        var wKey = (document.getElementById('ndltdInWriteKey') || {}).value || '';
-        saveRecord(payload, wKey).then(function(res) {
-          if (!msgEl) return;
-          if (!res.ok) {
-            msgEl.className = 'ndltd-status-msg err';
-            msgEl.textContent = '⚠ ' + (res.error || '寫入失敗');
-          } else if (res.duplicate) {
-            msgEl.className = 'ndltd-status-msg warn';
-            msgEl.textContent = 'ℹ️ ' + (res.message || '試算表已存在相同論文，未重複寫入');
-          } else {
-            msgEl.className = 'ndltd-status-msg ok';
-            msgEl.textContent = '✅ ' + (res.message || '已寫入試算表並更新協作儀表板');
-            ['ndltdInTitle', 'ndltdInAuthor', 'ndltdInYear', 'ndltdInSchool', 'ndltdInKeywords', 'ndltdInSummary', 'ndltdInUrl'].forEach(function(fid) {
-              var el = document.getElementById(fid);
-              if (el) el.value = '';
-            });
-          }
-        });
-      });
-    }
-  }
-
-  function init() {
-    loadPrefsAndCache();
-    bindEvents();
-    wrapRenderResultsForV18();
-    syncUiForCurrentState();
-    if (sheetSyncEnabled) {
-      syncFromSheet(false);
-    }
-  }
-
-  var api = {
-    NDLTD_BASIC_URL: NDLTD_BASIC_URL,
-    isSyncEnabled: function() { return sheetSyncEnabled; },
-    setSyncEnabled: setSyncEnabled,
-    getSyncMode: function() { return syncMode; },
-    getLastSyncError: function() { return lastSyncError; },
-    getExecUrl: getExecUrl,
-    buildListUrl: buildListUrl,
-    buildStatsUrl: buildStatsUrl,
-    buildAddUrl: buildAddUrl,
-    buildAddPayload: buildAddPayload,
-    buildChineseQuery: buildChineseQuery,
-    computeStats: getDisplayStats,
-    computeDedupKey: computeDedupKey,
-    getRecords: function() { return records.slice(); },
-    getFilteredRecords: getFilteredNdltdRecords,
-    saveRecord: saveRecord,
-    syncFromSheet: syncFromSheet,
-    syncUiForCurrentState: syncUiForCurrentState,
-    renderDashboardCardHtml: renderDashboardCardHtml,
-    refreshDashboardCard: refreshDashboardCard,
-    clearLocalMemory: function() { records = []; lastSheetStats = null; saveLocalCache(); syncUiForCurrentState(); }
-  };
-
-  window.__DHI_V18_NDLTD__ = api;
-  window.__DHI_V17_NDLTD__ = api; // Backward-compatible alias for Collab Dashboard hook
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-  } else {
-    init();
-  }
-})();
-</script>
 </body>
 </html>
