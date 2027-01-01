@@ -430,8 +430,12 @@
         </div>
       </div>
       <div id="adminCodeRow" class="field">
-        <label for="fAdminCode">試算表寫入管理碼（僅於已連線 Apps Script 寫回時需輸入，前端不儲存）</label>
+        <label for="fAdminCode">試算表寫入管理碼（首次寫入輸入一次，前端原始碼絕不硬寫密碼）</label>
         <input id="fAdminCode" type="password" autocomplete="off" placeholder="已連接試算表寫回時請輸入管理碼">
+        <label style="display:flex;align-items:center;gap:6px;margin-top:6px;font-weight:500;font-size:12px;color:#475569;cursor:pointer;">
+          <input id="fRememberAdminCode" type="checkbox" checked style="width:auto;margin:0;">
+          記住此裝置管理碼（存於本機 localStorage，下次免重複輸入；可隨時於同步設定清除）
+        </label>
       </div>
       <div class="modal-foot" style="padding:10px 0 0;">
         <button type="button" id="cancelSiteModalBtn" class="btn btn-outline">取消</button>
@@ -458,6 +462,7 @@
       </div>
     </div>
     <div class="modal-foot">
+      <button type="button" id="clearAdminCodeBtn" class="btn btn-outline">清除本機管理碼</button>
       <button type="button" id="clearExecUrlBtn" class="btn btn-outline">清除連線（改本機模式）</button>
       <button type="button" id="saveExecUrlBtn" class="btn btn-primary">儲存並立即同步</button>
     </div>
@@ -474,6 +479,8 @@
 (function() {
   var STORAGE_KEY_SITES = 'chishan_tcm_portal_sites_v1';
   var STORAGE_KEY_EXEC = 'chishan_tcm_portal_exec_url_v1';
+  var STORAGE_KEY_ADMIN = 'chishan_tcm_portal_admin_code_v1';
+  var DEFAULT_EXEC_URL = 'https://script.google.com/macros/s/AKfycbx65gNGgH4WVrDWs-knlxZSTZ0AJ6_byKw9KZ95OKvxtqftQz3OVgNjkBWg74LMS4ehJg/exec';
 
   var BUILTIN_IDS = {
     builtin_dhi: true,
@@ -575,7 +582,14 @@
 
   function loadLocal() {
     try {
-      execUrl = localStorage.getItem(STORAGE_KEY_EXEC) || '';
+      try {
+        var sp = new URLSearchParams(window.location.search);
+        var qExec = (sp.get('exec') || '').trim();
+        if (/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec/i.test(qExec)) {
+          localStorage.setItem(STORAGE_KEY_EXEC, qExec);
+        }
+      } catch (_) {}
+      execUrl = (localStorage.getItem(STORAGE_KEY_EXEC) || DEFAULT_EXEC_URL || '').trim();
       var saved = JSON.parse(localStorage.getItem(STORAGE_KEY_SITES) || 'null');
       if (Array.isArray(saved) && saved.length) {
         // Ensure all 4 built-in sites exist
@@ -769,7 +783,11 @@
     document.getElementById('fOrder').value = editSite ? (editSite.order || 50) : (sites.length + 1) * 10;
     document.getElementById('fMaintainer').value = editSite ? (editSite.maintainer || '') : '藥劑科教學組';
     document.getElementById('fEnabled').checked = editSite ? Boolean(editSite.enabled) : true;
-    document.getElementById('fAdminCode').value = '';
+    var savedCode = '';
+    try { savedCode = localStorage.getItem(STORAGE_KEY_ADMIN) || ''; } catch (_) {}
+    document.getElementById('fAdminCode').value = savedCode;
+    var remChk = document.getElementById('fRememberAdminCode');
+    if (remChk) remChk.checked = true;
     document.getElementById('siteModal').classList.add('open');
   }
 
@@ -785,13 +803,21 @@
     var name = document.getElementById('fName').value.trim();
     var url = document.getElementById('fUrl').value.trim();
     if (!name || !url) return;
-    if (!/^(?:https?:\/\/|\.\/|\/)/i.test(url)) {
-      showToast('網址需以 https://、http:// 或 ./ 開頭');
+    if (!/^(?:https?:\/\/|\.\/)/i.test(url) || /^(?:javascript|data|vbscript):/i.test(url)) {
+      showToast('網址格式不合法（僅允許 https://、http:// 或 ./ 相對路徑）');
+      return;
+    }
+    var descVal = document.getElementById('fDesc').value.trim();
+    var iconVal = document.getElementById('fIcon').value.trim() || '🌐';
+    var maintVal = document.getElementById('fMaintainer').value.trim() || '藥劑科教學組';
+    if (name.length > 60 || url.length > 500 || descVal.length > 200 || maintVal.length > 40) {
+      showToast('欄位長度超過上限（名稱≤60、網址≤500、簡介≤200、維護者≤40）');
       return;
     }
     var isNew = !id;
-    if (isNew && sites.some(function(s) { return s.url.toLowerCase() === url.toLowerCase(); })) {
-      showToast('此網址已存在於平台清單中');
+    var normU = url.replace(/\/+$/, '').toLowerCase();
+    if (sites.some(function(s) { return s.id !== id && String(s.url || '').trim().replace(/\/+$/, '').toLowerCase() === normU; })) {
+      showToast('重複網址：此網址已存在於平台清單中');
       return;
     }
     var siteObj = {
@@ -799,33 +825,50 @@
       name: name,
       url: url,
       category: document.getElementById('fCategory').value,
-      desc: document.getElementById('fDesc').value.trim(),
-      icon: document.getElementById('fIcon').value.trim() || '🌐',
+      desc: descVal,
+      icon: iconVal,
       order: Number(document.getElementById('fOrder').value) || 50,
       enabled: document.getElementById('fEnabled').checked,
       updatedAt: nowStamp(),
-      maintainer: document.getElementById('fMaintainer').value.trim() || '藥劑科教學組',
+      maintainer: maintVal,
       supportsQueryParam: id === 'builtin_dhi'
     };
     var adminCode = document.getElementById('fAdminCode').value.trim();
+    var remChk = document.getElementById('fRememberAdminCode');
 
+    var syncedFromServer = false;
     if (execUrl) {
       var wr = await pushToSheet('upsert', siteObj, adminCode);
       if (wr && wr.ok) {
-        showToast('✅ 已寫回試算表並更新卡片牆');
+        if (remChk && remChk.checked && adminCode) {
+          try { localStorage.setItem(STORAGE_KEY_ADMIN, adminCode); } catch (_) {}
+        }
+        if (Array.isArray(wr.sites) && wr.sites.length) {
+          sites = wr.sites.map(function(row) {
+            var def = DEFAULT_SITES.find(function(d) { return d.id === row.id; });
+            return Object.assign({}, row, { supportsQueryParam: def ? def.supportsQueryParam : false });
+          });
+          syncedFromServer = true;
+        }
+        showToast('✅ 已雙向寫回試算表並更新卡片牆');
         sheetConnected = true;
+      } else if (wr && wr.error && !wr.offline) {
+        showToast('⛔ 試算表拒絕寫入：' + wr.error);
+        return;
       } else {
-        showToast('⚠ 試算表寫回未成功（' + (wr && wr.error ? wr.error : '離線') + '），已先存本機');
+        showToast('⚠ 網路離線，已先存本機備援');
       }
     } else {
       showToast('✅ 已儲存至本機（尚未連接試算表寫回）');
     }
 
-    if (isNew) {
-      sites.push(siteObj);
-    } else {
-      var idx = sites.findIndex(function(s) { return s.id === id; });
-      if (idx !== -1) sites[idx] = siteObj;
+    if (!syncedFromServer) {
+      if (isNew) {
+        sites.push(siteObj);
+      } else {
+        var idx = sites.findIndex(function(s) { return s.id === id; });
+        if (idx !== -1) sites[idx] = siteObj;
+      }
     }
     saveLocal();
     updateSyncStatusUI();
@@ -928,6 +971,10 @@
       sheetConnected = false;
       updateSyncStatusUI();
     }
+  });
+  document.getElementById('clearAdminCodeBtn').addEventListener('click', function() {
+    try { localStorage.removeItem(STORAGE_KEY_ADMIN); } catch (_) {}
+    showToast('已清除本機儲存的管理碼');
   });
   document.getElementById('clearExecUrlBtn').addEventListener('click', function() {
     execUrl = '';
