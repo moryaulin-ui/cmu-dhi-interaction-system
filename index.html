@@ -26263,5 +26263,179 @@ html:not([data-dhi-legacy="true"]) .dhi-v11-tool-group.dhi-v1048-hidden-tool,
 })();
 </script>
 
+
+<style id="dhi-ui-v1059-v14-portal-css">
+  #dhiV14DbPortalWrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
+  #dhiV14DbPortalBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    border-radius: 999px;
+    border: 1px solid #99f6e4;
+    background: #f0fdfa;
+    color: #0f766e;
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color .15s ease, border-color .15s ease;
+  }
+  #dhiV14DbPortalBtn:hover,
+  #dhiV14DbPortalBtn:focus {
+    background: #ccfbf1;
+    border-color: #0f766e;
+    outline: none;
+  }
+  .dhi-v14-portal-menu {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: calc(100% + 7px);
+    width: min(315px, calc(100vw - 24px));
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    box-shadow: 0 14px 32px rgba(15, 23, 42, 0.2);
+    padding: 6px;
+    z-index: 9999;
+    text-align: left;
+  }
+  .dhi-v14-portal-menu.is-open {
+    display: block;
+  }
+  .dhi-v14-portal-hdr {
+    font-size: 11px;
+    font-weight: 800;
+    color: #0f766e;
+    padding: 5px 9px 6px;
+    border-bottom: 1px solid #f1f5f9;
+    margin-bottom: 4px;
+  }
+  .dhi-v14-portal-link {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 9px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #0f172a;
+    transition: background-color .14s ease;
+  }
+  .dhi-v14-portal-link:hover,
+  .dhi-v14-portal-link:focus {
+    background: #ecfdf5;
+    outline: none;
+  }
+  .dhi-v14-portal-ico {
+    font-size: 18px;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .dhi-v14-portal-meta {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    flex: 1;
+  }
+  .dhi-v14-portal-meta strong {
+    font-size: 13px;
+    font-weight: 800;
+    color: #0f172a;
+  }
+  .dhi-v14-portal-meta small {
+    font-size: 11px;
+    color: #475569;
+    line-height: 1.35;
+  }
+  .dhi-v14-portal-ext {
+    font-size: 12px;
+    font-weight: 700;
+    color: #0f766e;
+    flex-shrink: 0;
+  }
+  @media (max-width: 640px) {
+    .dhi-v14-portal-menu {
+      right: -8px;
+    }
+  }
+</style>
+<script id="dhi-ui-v1059-v14-portal-js">
+(function() {
+  if (window.__DHI_V14_PORTAL__) return;
+
+  function mountPortal() {
+    if (document.getElementById('dhiV14DbPortalWrap')) return true;
+    var dashBtn = document.getElementById('dhiV1059DashTriggerShell');
+    var shellBar = document.getElementById('dhiV1045ShellBar');
+    var targetParent = (dashBtn && dashBtn.parentElement) || (shellBar && shellBar.querySelector('.dhi-v1045-shell-actions, .dhi-shell-actions')) || shellBar;
+    if (!targetParent) return false;
+
+    var wrap = document.createElement('div');
+    wrap.id = 'dhiV14DbPortalWrap';
+    wrap.innerHTML =
+      '<button type="button" id="dhiV14DbPortalBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="dhiV14DbPortalMenu" title="開啟同站中藥典、藥材圖鑑與醫砭中醫資料庫（新分頁）">' +
+        '<span>📚 資料庫入口</span><span style="font-size:10px;opacity:.75;">▾</span>' +
+      '</button>' +
+      '<div id="dhiV14DbPortalMenu" role="menu" aria-label="同站中醫藥資料庫入口" class="dhi-v14-portal-menu">' +
+        '<div class="dhi-v14-portal-hdr">同站中醫藥資料庫（新分頁開啟）</div>' +
+        '<a role="menuitem" href="./pharmacopoeia.html" target="_blank" rel="noopener noreferrer" class="dhi-v14-portal-link">' +
+          '<span class="dhi-v14-portal-ico">📖</span>' +
+          '<span class="dhi-v14-portal-meta"><strong>臺灣中藥典第五版</strong><small>885 筆（各論、製劑、基準方、毒劇與 56 通則）</small></span>' +
+          '<span class="dhi-v14-portal-ext">↗</span>' +
+        '</a>' +
+        '<a role="menuitem" href="./herb_atlas.html" target="_blank" rel="noopener noreferrer" class="dhi-v14-portal-link">' +
+          '<span class="dhi-v14-portal-ico">🌿</span>' +
+          '<span class="dhi-v14-portal-meta"><strong>中藥材外觀與圖鑑資料庫</strong><small>408 筆藥材 · 1,253 張實拍圖 · 七維度篩選</small></span>' +
+          '<span class="dhi-v14-portal-ext">↗</span>' +
+        '</a>' +
+        '<a role="menuitem" href="./yibian_db.html" target="_blank" rel="noopener noreferrer" class="dhi-v14-portal-link">' +
+          '<span class="dhi-v14-portal-ico">📜</span>' +
+          '<span class="dhi-v14-portal-meta"><strong>醫砭中醫資料庫查詢系統</strong><small>9 大分類 12,819 筆 · 禁忌症評估與收藏</small></span>' +
+          '<span class="dhi-v14-portal-ext">↗</span>' +
+        '</a>' +
+      '</div>';
+
+    if (dashBtn && dashBtn.parentElement === targetParent) {
+      targetParent.insertBefore(wrap, dashBtn);
+    } else {
+      targetParent.appendChild(wrap);
+    }
+
+    var btn = document.getElementById('dhiV14DbPortalBtn');
+    var menu = document.getElementById('dhiV14DbPortalMenu');
+    function setOpen(open) {
+      menu.classList.toggle('is-open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    btn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      setOpen(!menu.classList.contains('is-open'));
+    });
+    document.addEventListener('click', function(e) {
+      if (!menu.classList.contains('is-open')) return;
+      if (!e.target.closest || !e.target.closest('#dhiV14DbPortalWrap')) setOpen(false);
+    });
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && menu.classList.contains('is-open')) setOpen(false);
+    });
+    window.__DHI_V14_PORTAL__ = { version: 'v14', setOpen: setOpen };
+    return true;
+  }
+
+  if (!mountPortal()) {
+    var tries = 0;
+    var timer = setInterval(function() {
+      tries++;
+      if (mountPortal() || tries >= 40) clearInterval(timer);
+    }, 100);
+  }
+})();
+</script>
+
 </body>
 </html>
