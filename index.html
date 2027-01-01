@@ -1617,6 +1617,59 @@ footer a {
   color: #0f766e !important;
 }
 </style>
+<style id="dhi-ui-v1059-alias-tooltip-v7">
+/* v10.59 正規化原文名稱小提示（沿用 v3 深青綠 #0f766e 配色，不新增多色，不造成版面位移） */
+.dhi-alias-tip {
+  position: relative !important;
+  border-bottom: 1.5px dashed #0f766e !important;
+  cursor: help !important;
+  outline-offset: 2px !important;
+}
+.dhi-alias-tip:focus,
+.dhi-alias-tip:focus-visible {
+  outline: 2px solid #0f766e !important;
+  border-radius: 6px !important;
+}
+.dhi-alias-tip::after {
+  content: attr(data-tooltip);
+  position: absolute !important;
+  bottom: calc(100% + 7px) !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  background: #123524 !important;
+  color: #ffffff !important;
+  border: 1px solid #0f766e !important;
+  border-radius: 10px !important;
+  padding: 5px 10px !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  line-height: 1.45 !important;
+  white-space: nowrap !important;
+  max-width: 320px !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  box-shadow: 0 4px 12px rgba(18, 53, 36, 0.2) !important;
+  pointer-events: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  transition: opacity 0.14s ease !important;
+  z-index: 9999 !important;
+}
+.dhi-alias-tip:hover::after,
+.dhi-alias-tip:focus::after,
+.dhi-alias-tip:focus-visible::after,
+.dhi-alias-tip.is-tip-open::after {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+@media (max-width: 640px) {
+  .dhi-alias-tip::after {
+    white-space: normal !important;
+    width: max-content !important;
+    max-width: 240px !important;
+  }
+}
+</style>
 </head>
 <body class="min-h-screen flex flex-col pb-24 dhi-minimal-collapsed">
   <!-- Frosted-Glass Sticky Header (Modeled after Chishan Ordering System) -->
@@ -22948,12 +23001,20 @@ function fetchPairDetailAll_(herbName, drugName) {
   if (window.__DHI_UI_V1059_PHASE3_LOADER_INIT__) return;
   window.__DHI_UI_V1059_PHASE3_LOADER_INIT__ = true;
 
+  var DISTINCT_TIP_DEFAULT = '原文：炙甘草（蜜炙，炮製品專屬資料缺口／待查，不以甘草替代）';
+
   window.__DHI_PHASE3_FORMULA_META__ = {
     loaded: false,
+    rev: 'v3',
     addedCount: 0,
     totalRuntimeCount: 0,
     processedDistinct: {
-      '炙甘草': { processing: '蜜炙', base_herb: '甘草', gap_label: '炮製品專屬資料缺口／待查' }
+      '炙甘草': {
+        processing: '蜜炙',
+        base_herb: '甘草',
+        gap_label: '炮製品專屬資料缺口／待查',
+        tooltip: DISTINCT_TIP_DEFAULT
+      }
     },
     formulas: {}
   };
@@ -22990,7 +23051,7 @@ function fetchPairDetailAll_(herbName, drugName) {
     window.__DHI_PHASE3_FORMULA_META__.loaded = true;
     try {
       if (typeof window.dispatchEvent === 'function') {
-        window.dispatchEvent(new CustomEvent('dhi:phase3-formulas-loaded', { detail: { added: added, total: keys.length } }));
+        window.dispatchEvent(new CustomEvent('dhi:phase3-formulas-loaded', { detail: { added: added, total: keys.length, rev: 'v3' } }));
       }
     } catch (_) {}
     return added;
@@ -22998,21 +23059,117 @@ function fetchPairDetailAll_(herbName, drugName) {
 
   window.__DHI_MERGE_PHASE3_RUNTIME__ = mergePhase3Runtime;
 
+  function getActiveFormulaContext() {
+    var text = '';
+    var inp = document.getElementById('herbSearchInput');
+    if (inp && inp.value) text += ' ' + inp.value;
+    var basket = document.getElementById('selectedHerbsList') || document.querySelector('[id*="selectedHerb"]');
+    if (basket) text += ' ' + (basket.textContent || '');
+    var res = document.getElementById('resultsContainer');
+    if (res) text += ' ' + (res.textContent || '').slice(0, 6000);
+
+    var fMeta = window.__DHI_PHASE3_FORMULA_META__.formulas || {};
+    var activeFormulas = [];
+    var activeAliasMap = {};
+    var fNames = Object.keys(fMeta);
+    for (var i = 0; i < fNames.length; i++) {
+      var fn = fNames[i];
+      if (text.indexOf(fn) !== -1) {
+        activeFormulas.push(fn);
+        var aMap = fMeta[fn].a;
+        if (aMap) {
+          var aKeys = Object.keys(aMap);
+          for (var k = 0; k < aKeys.length; k++) {
+            activeAliasMap[aKeys[k]] = aMap[aKeys[k]];
+          }
+        }
+      }
+    }
+    return { text: text, activeFormulas: activeFormulas, activeAliasMap: activeAliasMap };
+  }
+
+  function buildHerbTooltipSpec(canonicalName, activeAliasMap) {
+    var clean = String(canonicalName || '').trim();
+    if (!clean) return null;
+    var distinctMap = window.__DHI_PHASE3_FORMULA_META__.processedDistinct || {};
+    if (Object.prototype.hasOwnProperty.call(distinctMap, clean)) {
+      var dInfo = distinctMap[clean];
+      var dTip = dInfo.tooltip || DISTINCT_TIP_DEFAULT;
+      return {
+        canonical: clean,
+        tipText: dTip,
+        ariaLabel: clean + '（' + dTip + '）',
+        isProcessedDistinct: true
+      };
+    }
+    if (activeAliasMap && Object.prototype.hasOwnProperty.call(activeAliasMap, clean)) {
+      var rawName = activeAliasMap[clean];
+      if (rawName && rawName !== clean) {
+        var aTip = '原文：' + rawName;
+        return {
+          canonical: clean,
+          raw: rawName,
+          tipText: aTip,
+          ariaLabel: clean + '（' + aTip + '）',
+          isProcessedDistinct: false
+        };
+      }
+    }
+    return null;
+  }
+
+  function applyTooltipToElement(el, spec) {
+    if (!el || !spec) return;
+    el.classList.add('dhi-alias-tip');
+    if (spec.isProcessedDistinct) el.classList.add('dhi-processed-distinct-tip');
+    el.setAttribute('title', spec.tipText);
+    el.setAttribute('data-tooltip', spec.tipText);
+    el.setAttribute('tabindex', '0');
+    el.setAttribute('aria-label', spec.ariaLabel);
+    if (!el.getAttribute('data-dhi-tip-bound')) {
+      el.setAttribute('data-dhi-tip-bound', '1');
+      el.addEventListener('click', function (ev) {
+        var wasOpen = el.classList.contains('is-tip-open');
+        var opens = document.querySelectorAll('.dhi-alias-tip.is-tip-open');
+        for (var i = 0; i < opens.length; i++) opens[i].classList.remove('is-tip-open');
+        if (!wasOpen) el.classList.add('is-tip-open');
+      });
+    }
+  }
+
+  function decorateAliasTooltips(rootEl, forcedAliasMap) {
+    var scope = rootEl || document.getElementById('resultsContainer') || document.querySelector('main') || document;
+    var ctx = forcedAliasMap ? { activeAliasMap: forcedAliasMap } : getActiveFormulaContext();
+    var aliasMap = ctx.activeAliasMap || {};
+    var targets = scope.querySelectorAll('span, button, a, li, strong, td');
+    var decorated = 0;
+    for (var i = 0; i < targets.length; i++) {
+      var el = targets[i];
+      if (el.children && el.children.length > 0) continue;
+      var txt = (el.textContent || '').trim();
+      if (!txt || txt.length > 10) continue;
+      var spec = buildHerbTooltipSpec(txt, aliasMap);
+      if (spec) {
+        applyTooltipToElement(el, spec);
+        decorated++;
+      }
+    }
+    return decorated;
+  }
+
+  window.__DHI_BUILD_HERB_TOOLTIP_SPEC__ = buildHerbTooltipSpec;
+  window.__DHI_DECORATE_ALIAS_TOOLTIPS__ = decorateAliasTooltips;
+
   function renderProcessedDistinctNotice() {
     var container = document.getElementById('resultsContainer') || document.querySelector('main');
     if (!container) return;
     var existing = document.getElementById('dhiV1059ProcessedDistinctGapNotice');
-    var selectedText = '';
-    var inp = document.getElementById('herbSearchInput');
-    if (inp && inp.value) selectedText += ' ' + inp.value;
-    var basket = document.getElementById('selectedHerbsList') || document.querySelector('[id*="selectedHerb"]');
-    if (basket) selectedText += ' ' + (basket.textContent || '');
-
+    var ctx = getActiveFormulaContext();
+    var selectedText = ctx.text;
     var triggered = [];
     var distinctMap = window.__DHI_PHASE3_FORMULA_META__.processedDistinct || {};
     var fMeta = window.__DHI_PHASE3_FORMULA_META__.formulas || {};
 
-    // Check direct selection or formula expansion containing processed_distinct herb (e.g. 炙甘草)
     var dKeys = Object.keys(distinctMap);
     for (var i = 0; i < dKeys.length; i++) {
       var dh = dKeys[i];
@@ -23020,14 +23177,17 @@ function fetchPairDetailAll_(herbName, drugName) {
         triggered.push({ herb: dh, viaFormula: null, info: distinctMap[dh] });
       }
     }
-    var fNames = Object.keys(fMeta);
-    for (var j = 0; j < fNames.length; j++) {
-      var fn = fNames[j];
-      if (selectedText.indexOf(fn) !== -1 && fMeta[fn].d) {
+    for (var j = 0; j < ctx.activeFormulas.length; j++) {
+      var fn = ctx.activeFormulas[j];
+      if (fMeta[fn] && fMeta[fn].d) {
         var fDKeys = Object.keys(fMeta[fn].d);
         for (var k = 0; k < fDKeys.length; k++) {
           var fdh = fDKeys[k];
-          triggered.push({ herb: fdh, viaFormula: fn, info: distinctMap[fdh] || { processing: fMeta[fn].d[fdh].p, base_herb: fMeta[fn].d[fdh].b, gap_label: '炮製品專屬資料缺口／待查' } });
+          triggered.push({
+            herb: fdh,
+            viaFormula: fn,
+            info: distinctMap[fdh] || { processing: fMeta[fn].d[fdh].p, base_herb: fMeta[fn].d[fdh].b, gap_label: '炮製品專屬資料缺口／待查', tooltip: DISTINCT_TIP_DEFAULT }
+          });
         }
       }
     }
@@ -23037,7 +23197,6 @@ function fetchPairDetailAll_(herbName, drugName) {
       return;
     }
 
-    // Deduplicate by herb
     var seen = {};
     var lines = [];
     for (var t = 0; t < triggered.length; t++) {
@@ -23046,7 +23205,8 @@ function fetchPairDetailAll_(herbName, drugName) {
       if (seen[key]) continue;
       seen[key] = true;
       var srcLabel = item.viaFormula ? ('（由方劑「' + item.viaFormula + '」展開）') : '';
-      lines.push('• ' + item.herb + srcLabel + '：' + (item.info.gap_label || '炮製品專屬資料缺口／待查') + '（炮製：' + (item.info.processing || '炮製品') + '｜基原：' + (item.info.base_herb || '-') + '；依規則不以生品資料靜默替代）');
+      var tipAttr = item.info.tooltip || DISTINCT_TIP_DEFAULT;
+      lines.push('• <span class="dhi-alias-tip dhi-processed-distinct-tip" tabindex="0" title="' + tipAttr + '" data-tooltip="' + tipAttr + '" aria-label="' + item.herb + '（' + tipAttr + '）">' + item.herb + '</span>' + srcLabel + '：' + (item.info.gap_label || '炮製品專屬資料缺口／待查') + '（炮製：' + (item.info.processing || '炮製品') + '｜基原：' + (item.info.base_herb || '-') + '；依規則不以生品資料靜默替代）');
     }
 
     if (!existing) {
@@ -23061,12 +23221,13 @@ function fetchPairDetailAll_(herbName, drugName) {
 
   function loadPhase3Json() {
     if (typeof fetch !== 'function') return;
-    fetch('./phase3_fangji_runtime_v1059_v2.json', { cache: 'no-cache' })
+    fetch('./phase3_fangji_runtime_v1059_v3.json', { cache: 'no-cache' })
       .then(function (resp) { return resp.ok ? resp.json() : null; })
       .then(function (data) {
         if (data) {
           mergePhase3Runtime(data);
           renderProcessedDistinctNotice();
+          decorateAliasTooltips(document);
         }
       })
       .catch(function () {});
@@ -23074,6 +23235,12 @@ function fetchPairDetailAll_(herbName, drugName) {
 
   function boot() {
     loadPhase3Json();
+    document.addEventListener('click', function (ev) {
+      if (!ev.target || !ev.target.closest || !ev.target.closest('.dhi-alias-tip')) {
+        var opens = document.querySelectorAll('.dhi-alias-tip.is-tip-open');
+        for (var i = 0; i < opens.length; i++) opens[i].classList.remove('is-tip-open');
+      }
+    });
     if (typeof MutationObserver !== 'undefined' && document.body) {
       var timer = null;
       new MutationObserver(function () {
@@ -23081,6 +23248,7 @@ function fetchPairDetailAll_(herbName, drugName) {
         timer = setTimeout(function () {
           timer = null;
           renderProcessedDistinctNotice();
+          decorateAliasTooltips(document);
         }, 120);
       }).observe(document.body, { childList: true, subtree: true });
     }
