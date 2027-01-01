@@ -23061,7 +23061,7 @@ function fetchPairDetailAll_(herbName, drugName) {
 
   function loadPhase3Json() {
     if (typeof fetch !== 'function') return;
-    fetch('./phase3_fangji_runtime_v1059.json', { cache: 'no-cache' })
+    fetch('./phase3_fangji_runtime_v1059_v2.json', { cache: 'no-cache' })
       .then(function (resp) { return resp.ok ? resp.json() : null; })
       .then(function (data) {
         if (data) {
