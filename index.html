@@ -1584,6 +1584,39 @@ button[aria-pressed="true"] *,
 }
 </style>
 
+<style id="dhi-ui-v1059-minimal-v4">
+/* v10.59 介面精簡 v4：上方免責橫幅移併下方臨床參考聲明；查配對／整張處方分頁列預設隱藏，點「⋯ 更多」展開可切換 */
+#dhiV1058D24Banner,
+.dhi-v1058-d24-banner,
+[id*="D24Banner"],
+[class*="d24-banner"] {
+  display: none !important;
+}
+
+/* 預設簡約狀態隱藏「查配對／整張處方掃描」分頁列，維持預設查配對模式 */
+body.dhi-minimal-collapsed #dhiV1045TaskStrip {
+  display: none !important;
+}
+
+/* 點擊「⋯ 更多」展開時恢復顯示分頁列，保留切換功能 */
+body:not(.dhi-minimal-collapsed) #dhiV1045TaskStrip {
+  display: block !important;
+}
+
+/* 下方臨床參考聲明保持顯示且符合 v3 統一配色 */
+footer {
+  display: block !important;
+  background: #ffffff !important;
+  border-top: 1px solid #cfe3dc !important;
+  color: #5b7268 !important;
+}
+footer strong {
+  color: #123524 !important;
+}
+footer a {
+  color: #0f766e !important;
+}
+</style>
 </head>
 <body class="min-h-screen flex flex-col pb-24 dhi-minimal-collapsed">
   <!-- Frosted-Glass Sticky Header (Modeled after Chishan Ordering System) -->
@@ -2988,7 +3021,7 @@ button[aria-pressed="true"] *,
   <footer class="bg-white border-t border-slate-200 mt-auto">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 text-xs text-slate-500 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
       <p>
-        <strong class="text-slate-700">臨床參考聲明：</strong>
+        <strong class="text-slate-700">臨床參考聲明：</strong>本系統僅供藥師臨床輔助查詢與風險提示，不得取代藥師專業判斷與醫師診斷決策。
         原始資料庫（<a href="https://dhi.cmu.edu.tw/query/" target="_blank" rel="noopener noreferrer" class="underline hover:text-teal-700">中國醫藥大學 CMU DHI</a> ＆ <a href="https://www.chimei.org.tw/main/cmh_department/55500/DIS/cdi_search.asp" target="_blank" rel="noopener noreferrer" class="underline hover:text-violet-700">奇美醫院藥劑部中西藥交互作用查詢系統</a>）建立於 2011 年；搜尋不到不代表完全無交互作用。臨床決策請搭配衛福部中西藥併用諮詢資料庫（<a href="https://www.cmdhi.mohw.gov.tw/" target="_blank" rel="noopener noreferrer" class="underline hover:text-teal-700">cmdhi.mohw.gov.tw</a>）、UpToDate Lexidrug 或 Micromedex 綜合評估。
       </p>
     </div>
@@ -22847,5 +22880,68 @@ function fetchPairDetailAll_(herbName, drugName) {
 })();
 </script>
 
+<script id="dhi-ui-v1059-minimal-v4-js">
+(function () {
+  if (window.__DHI_UI_V1059_MINIMAL_V4_INIT__) return;
+  window.__DHI_UI_V1059_MINIMAL_V4_INIT__ = true;
+
+  var DISCLAIMER = '本系統僅供藥師臨床輔助查詢與風險提示，不得取代藥師專業判斷與醫師診斷決策。';
+
+  function applyMinimalV4() {
+    // 1) 隱藏上方免責橫幅
+    var topBanner = document.getElementById('dhiV1058D24Banner');
+    if (topBanner) {
+      topBanner.style.setProperty('display', 'none', 'important');
+      topBanner.setAttribute('aria-hidden', 'true');
+    }
+
+    // 2) 確保下方臨床參考聲明已合併免責一句（冪等不重複）
+    var footers = document.querySelectorAll('footer p');
+    for (var i = 0; i < footers.length; i++) {
+      var p = footers[i];
+      if ((p.textContent || '').indexOf('臨床參考聲明') !== -1) {
+        if ((p.textContent || '').indexOf('不得取代藥師專業判斷與醫師診斷決策') === -1) {
+          var strong = p.querySelector('strong');
+          if (strong && strong.parentNode === p) {
+            strong.insertAdjacentText('afterend', DISCLAIMER);
+          } else {
+            p.insertAdjacentText('afterbegin', DISCLAIMER);
+          }
+        }
+        p.setAttribute('data-dhi-v4-disclaimer-merged', 'true');
+      }
+    }
+
+    // 3) 查配對／整張處方分頁列：預設維持查配對模式，由 body.dhi-minimal-collapsed 控制顯示/隱藏
+    var strip = document.getElementById('dhiV1045TaskStrip');
+    if (strip) {
+      var isCollapsed = document.body && document.body.classList.contains('dhi-minimal-collapsed');
+      strip.setAttribute('aria-hidden', isCollapsed ? 'true' : 'false');
+    }
+  }
+
+  function boot() {
+    applyMinimalV4();
+    setTimeout(applyMinimalV4, 150);
+    setTimeout(applyMinimalV4, 600);
+    if (typeof MutationObserver !== 'undefined' && document.body) {
+      var timer = null;
+      new MutationObserver(function () {
+        if (timer) return;
+        timer = setTimeout(function () {
+          timer = null;
+          applyMinimalV4();
+        }, 80);
+      }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+})();
+</script>
 </body>
 </html>
