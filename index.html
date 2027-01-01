@@ -2595,6 +2595,250 @@ footer a {
 })();
 </script>
 
+
+  <style id="dhi-v16-collapse-css">
+    html, body { max-width: 100%; overflow-x: clip; }
+    #dhiV16ExpandToolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+      background: var(--theme-surface, #ffffff);
+      border: 1px solid rgba(var(--theme-gold-rgb, 200, 159, 93), 0.42);
+      border-radius: 12px;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      box-shadow: 0 1px 4px rgba(var(--theme-navy-rgb, 74, 44, 26), 0.05);
+      max-width: 100%;
+    }
+    #dhiV16ExpandToolbar.hidden { display: none !important; }
+    .dhi-v16-tb-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 10px;
+      font-size: 12px;
+      color: #475569;
+      min-width: 0;
+    }
+    .dhi-v16-tb-title {
+      font-weight: 800;
+      color: var(--theme-navy, #0f172a);
+    }
+    .dhi-v16-tb-counter {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--theme-surface-tint, #f1f5f9);
+      color: var(--theme-navy, #334155);
+      font-weight: 700;
+      font-size: 11.5px;
+      font-variant-numeric: tabular-nums;
+    }
+    .dhi-v16-tb-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .dhi-v16-bulk-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 9px;
+      border: 1px solid rgba(var(--theme-gold-rgb, 200, 159, 93), 0.55);
+      background: #ffffff;
+      color: var(--theme-navy, #0f766e);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color .15s, border-color .15s, color .15s;
+      white-space: nowrap;
+    }
+    .dhi-v16-bulk-btn:hover {
+      background: var(--theme-surface-tint, #f0fdfa);
+      border-color: var(--theme-navy, #0f766e);
+    }
+    .dhi-v16-bulk-btn[aria-pressed="true"] {
+      background: var(--theme-navy, #0f766e);
+      color: #ffffff;
+      border-color: var(--theme-navy, #0f766e);
+    }
+    .dhi-v16-bulk-btn:focus-visible,
+    .dhi-v16-toggle-btn:focus-visible {
+      outline: 2px solid #0d9488;
+      outline-offset: 2px;
+    }
+    .dhi-v16-toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 6px 12px 2px;
+    }
+    .dhi-v16-toggle-row.is-padless {
+      padding: 2px 0 0;
+    }
+    .dhi-v16-toggle-hint {
+      font-size: 11px;
+      color: #64748b;
+    }
+    .dhi-v16-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 36px;
+      padding: 6px 14px;
+      border-radius: 9px;
+      border: 1px solid rgba(var(--theme-gold-rgb, 200, 159, 93), 0.6);
+      background: var(--theme-surface-tint, #f8fafc);
+      color: var(--theme-navy, #0f766e);
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background-color .15s, border-color .15s, color .15s;
+      white-space: nowrap;
+    }
+    .dhi-v16-toggle-btn:hover {
+      background: var(--theme-navy, #0f766e);
+      color: #ffffff;
+      border-color: var(--theme-navy, #0f766e);
+    }
+    .dhi-v16-toggle-btn[aria-expanded="true"] {
+      background: #ffffff;
+      color: var(--theme-navy, #0f766e);
+      border-color: var(--theme-navy, #0f766e);
+    }
+    .dhi-v16-card-detail[hidden] {
+      display: none !important;
+    }
+    /* Initial collapsed state: clamp mechanism summary cleanly to 2 lines & hide inline mech details until expanded */
+    article[data-dhi-v16-card="1"]:not([data-dhi-v16-expanded="true"]) .dhi-v13-mech-text {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    article[data-dhi-v16-card="1"]:not([data-dhi-v16-expanded="true"]) .dhi-v13-mech-detail {
+      display: none;
+    }
+    /* Mobile zero horizontal overflow safety */
+    #resultsContainer article[data-dhi-v16-card="1"] {
+      max-width: 100%;
+      overflow-wrap: anywhere;
+    }
+    @media print {
+      #dhiV16ExpandToolbar,
+      .dhi-v16-toggle-row {
+        display: none !important;
+      }
+      .dhi-v16-card-detail {
+        display: block !important;
+      }
+      article[data-dhi-v16-card="1"] .dhi-v13-mech-text {
+        display: block !important;
+        -webkit-line-clamp: unset !important;
+        overflow: visible !important;
+      }
+    }
+  </style>
+
+  <style id="dhi-v17-ndltd-css">
+    #dhiV17NdltdPanel {
+      background: var(--theme-surface, #ffffff);
+      border: 1.5px solid #c7d2fe;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(49, 46, 129, 0.06);
+      max-width: 100%;
+      overflow-wrap: anywhere;
+    }
+    #dhiV17NdltdPanel.hidden { display: none !important; }
+    .ndltd-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 10px;
+    }
+    .ndltd-title { font-size: 14.5px; font-weight: 800; color: #312e81; display: flex; align-items: center; gap: 6px; }
+    .ndltd-mem-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+      background: #eef2ff; color: #3730a3; border: 1px solid #c7d2fe;
+    }
+    .ndltd-mem-badge.is-hit { background: #ecfdf5; color: #065f46; border-color: #6ee7b7; }
+    .ndltd-notice {
+      background: #fffbeb; border: 1px solid #fcd34d; border-left: 4px solid #d97706;
+      border-radius: 10px; padding: 9px 12px; font-size: 12px; color: #92400e; margin-bottom: 10px;
+      line-height: 1.55;
+    }
+    .ndltd-query-box {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 9px 12px; margin-bottom: 10px;
+    }
+    .ndltd-query-code {
+      flex: 1 1 240px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px; color: #1e1b4b; background: #ffffff; border: 1px solid #cbd5e1;
+      border-radius: 8px; padding: 7px 10px; min-width: 0; width: 100%;
+    }
+    .ndltd-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      min-height: 36px; padding: 6px 12px; border-radius: 9px; font-size: 12.5px; font-weight: 700;
+      cursor: pointer; border: 1px solid #cbd5e1; background: #ffffff; color: #1e293b; text-decoration: none;
+      white-space: nowrap; transition: background-color .15s, border-color .15s;
+    }
+    .ndltd-btn:hover { background: #f1f5f9; }
+    .ndltd-btn.primary { background: #4338ca; color: #ffffff; border-color: #4338ca; }
+    .ndltd-btn.primary:hover { background: #3730a3; }
+    .ndltd-btn.emerald { background: #0f766e; color: #ffffff; border-color: #0f766e; }
+    .ndltd-btn.emerald:hover { background: #115e59; }
+    .ndltd-form-wrap {
+      margin-top: 10px; padding: 12px; border-radius: 11px;
+      background: #f8fafc; border: 1px solid #c7d2fe;
+    }
+    .ndltd-form-wrap.hidden { display: none !important; }
+    .ndltd-form-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin-bottom: 8px;
+    }
+    .ndltd-field label { display: block; font-size: 11.5px; font-weight: 700; color: #334155; margin-bottom: 3px; }
+    .ndltd-field input, .ndltd-field textarea, .ndltd-field select {
+      width: 100%; padding: 7px 9px; border: 1px solid #cbd5e1; border-radius: 8px;
+      font-size: 12.5px; background: #ffffff; color: #0f172a;
+    }
+    .ndltd-status-msg { font-size: 12px; font-weight: 700; margin-top: 6px; }
+    .ndltd-status-msg.ok { color: #047857; }
+    .ndltd-status-msg.warn { color: #b45309; }
+    .ndltd-status-msg.err { color: #be123c; }
+    /* Dashboard NDLTD card */
+    .dhi-cd-ndltd-card {
+      margin-top: 14px; background: #eef2ff; border: 1.5px solid #a5b4fc;
+      border-radius: 12px; padding: 13px 15px;
+    }
+    .dhi-cd-ndltd-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 10px;
+    }
+    .dhi-cd-ndltd-title { font-size: 14px; font-weight: 800; color: #312e81; }
+    .dhi-cd-ndltd-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 8px;
+    }
+    .dhi-cd-ndltd-kpi {
+      background: #ffffff; border: 1px solid #c7d2fe; border-radius: 9px; padding: 8px 10px;
+    }
+    .dhi-cd-ndltd-kpi .k-lbl { font-size: 11px; color: #475569; font-weight: 600; }
+    .dhi-cd-ndltd-kpi .k-val { font-size: 18px; font-weight: 800; color: #312e81; font-variant-numeric: tabular-nums; margin-top: 2px; }
+    .dhi-cd-ndltd-kpi .k-val.sm { font-size: 12px; font-weight: 700; line-height: 1.35; }
+    @media print {
+      #dhiV17NdltdPanel { display: none !important; }
+    }
+  </style>
 </head>
 <body class="min-h-screen flex flex-col pb-24 dhi-minimal-collapsed">
   <!-- Frosted-Glass Sticky Header (Modeled after Chishan Ordering System) -->
@@ -3218,6 +3462,7 @@ footer a {
             <span id="pubmedCountBadge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800">PubMed 0 筆</span>
             <span id="epmcCountBadge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Europe PMC 0 筆</span>
             <span id="unpaywallCountBadge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">Unpaywall OA 0 筆</span>
+            <span id="ndltdCountBadge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800">博碩士論文 0 筆</span>
             <span id="queryModeHint" class="text-xs text-slate-500"></span>
           </div>
 
@@ -3231,6 +3476,7 @@ footer a {
               <button type="button" data-dbsource="pubmed" class="dbsource-btn px-2.5 py-1 rounded-md font-medium text-slate-600 hover:bg-white">PubMed</button>
               <button type="button" data-dbsource="epmc" class="dbsource-btn px-2.5 py-1 rounded-md font-medium text-emerald-700 hover:bg-white">🧬 Europe PMC</button>
               <button type="button" data-dbsource="unpaywall" class="dbsource-btn px-2.5 py-1 rounded-md font-medium text-amber-800 hover:bg-white">🔓 Unpaywall OA</button>
+              <button type="button" data-dbsource="ndltd" class="dbsource-btn px-2.5 py-1 rounded-md font-medium text-indigo-700 hover:bg-white">🎓 台灣博碩士論文</button>
             </div>
             <input type="text" id="resultKeywordInput" placeholder="在結果中找關鍵字..."
                    class="px-3 py-1.5 text-xs bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500 w-44 sm:w-52" />
@@ -3458,6 +3704,59 @@ footer a {
         <div id="v593EmptyFilterNotice" class="hidden items-center justify-between gap-2 text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
           <span>目前檢索結果中沒有符合此臨床基準標籤的項目。</span>
           <button type="button" id="v593ResetFilterBtn" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold hover:bg-emerald-700 transition">顯示全部結果</button>
+        </div>
+      </div>
+
+      <section id="dhiV17NdltdPanel" class="hidden" aria-label="台灣博碩士論文中文檢索與試算表記憶">
+        <div class="ndltd-head">
+          <div class="ndltd-title">🎓 台灣博碩士論文知識加值系統（NDLTD）中文檢索與試算表記憶</div>
+          <span id="ndltdMemoryStatusBadge" class="ndltd-mem-badge">💾 記憶載入中…</span>
+        </div>
+        <div class="ndltd-notice" id="ndltdCaptchaNotice">
+          ⚠ <strong>尊重 NDLTD 館方規範</strong>：國家圖書館 NDLTD 站點具圖形驗證碼與跨網域（CORS）限制，本系統不繞過驗證碼、亦不捏造論文結果。查詢時優先讀取「NDLTD中文檢索記憶」試算表；若尚未收錄，請點擊「一鍵開啟 NDLTD 檢索」自動複製中文檢索式前往查詢，並將查得論文透過下方表單寫入試算表記憶（append-only 自動去重）。
+        </div>
+        <div class="ndltd-query-box">
+          <input type="text" id="ndltdQueryInput" class="ndltd-query-code" aria-label="NDLTD 中文檢索式" placeholder="請先選擇中藥或西藥，或直接輸入中文檢索詞（如：丹參 交互作用）" />
+          <button type="button" id="ndltdCopyQueryBtn" class="ndltd-btn">📋 複製檢索式</button>
+          <a id="ndltdOpenSiteBtn" href="https://ndltd.ncl.edu.tw/cgi-bin/gs32/gsweb.cgi/ccd=ze9bYW/webmge?mode=basic" target="_blank" rel="noopener noreferrer" class="ndltd-btn primary">🎓 一鍵開啟 NDLTD 檢索 ↗</a>
+          <button type="button" id="ndltdSyncBtn" class="ndltd-btn">🔄 同步試算表記憶</button>
+          <button type="button" id="ndltdToggleFormBtn" class="ndltd-btn emerald">➕ 匯入／寫入論文記憶</button>
+        </div>
+        <div id="ndltdHitBanner" class="text-xs text-slate-600 font-medium"></div>
+        <div id="ndltdImportFormWrap" class="ndltd-form-wrap hidden">
+          <div class="text-xs font-bold text-indigo-950 mb-2">📝 匯入查得之台灣博碩士論文至試算表「NDLTD中文檢索記憶」（append-only，依原文連結或題名＋作者＋年份自動去重）</div>
+          <div class="ndltd-form-grid">
+            <div class="ndltd-field"><label for="ndltdInTitle">論文題名 *</label><input type="text" id="ndltdInTitle" placeholder="例：丹參併用 Warfarin 之藥動學交互作用研究" /></div>
+            <div class="ndltd-field"><label for="ndltdInAuthor">作者 *</label><input type="text" id="ndltdInAuthor" placeholder="例：王小明" /></div>
+            <div class="ndltd-field"><label for="ndltdInYear">年份 *</label><input type="text" id="ndltdInYear" placeholder="例：112 或 2023" /></div>
+            <div class="ndltd-field"><label for="ndltdInSchool">學校系所</label><input type="text" id="ndltdInSchool" placeholder="例：中國醫藥大學 藥學系" /></div>
+            <div class="ndltd-field"><label for="ndltdInDegree">學位</label><select id="ndltdInDegree"><option value="碩士">碩士</option><option value="博士">博士</option><option value="其他">其他</option></select></div>
+            <div class="ndltd-field"><label for="ndltdInHerb">中藥／方劑</label><input type="text" id="ndltdInHerb" placeholder="自動帶入所選中藥" /></div>
+            <div class="ndltd-field"><label for="ndltdInDrug">西藥</label><input type="text" id="ndltdInDrug" placeholder="自動帶入所選西藥" /></div>
+            <div class="ndltd-field"><label for="ndltdInKeywords">關鍵字</label><input type="text" id="ndltdInKeywords" placeholder="例：丹參、Warfarin、CYP2C9、交互作用" /></div>
+            <div class="ndltd-field"><label for="ndltdInUrl">原文連結（NDLTD 永久網址）</label><input type="url" id="ndltdInUrl" placeholder="https://hdl.handle.net/11296/..." /></div>
+            <div class="ndltd-field"><label for="ndltdInWriteKey">寫入驗證碼（若後端有設 NDLTD_WRITE_KEY）</label><input type="password" id="ndltdInWriteKey" placeholder="選填／依後端設定" /></div>
+          </div>
+          <div class="ndltd-field mb-2">
+            <label for="ndltdInSummary">摘要／機轉簡述</label>
+            <textarea id="ndltdInSummary" rows="2" placeholder="輸入論文摘要重點或藥理機轉簡述（若未提供將誠實顯示「機轉／摘要資料未提供」）"></textarea>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="ndltdSaveBtn" class="ndltd-btn emerald">💾 寫入試算表記憶並更新儀表板</button>
+            <button type="button" id="ndltdCancelFormBtn" class="ndltd-btn">取消</button>
+            <span id="ndltdFormMsg" class="ndltd-status-msg"></span>
+          </div>
+        </div>
+      </section>
+
+      <div id="dhiV16ExpandToolbar" class="hidden" role="region" aria-label="查詢結果展開控制工具列">
+        <div class="dhi-v16-tb-left">
+          <span class="dhi-v16-tb-title">🧬 預設顯示機轉簡述</span>
+          <span id="dhiV16ExpandCounter" class="dhi-v16-tb-counter">目前顯示 0 筆 · 已展開 0 / 0 筆</span>
+        </div>
+        <div class="dhi-v16-tb-actions">
+          <button type="button" id="dhiV16ExpandAllBtn" class="dhi-v16-bulk-btn" aria-pressed="false">▾ 全部展開</button>
+          <button type="button" id="dhiV16CollapseAllBtn" class="dhi-v16-bulk-btn" aria-pressed="true">▴ 全部收合</button>
         </div>
       </div>
 
@@ -6111,7 +6410,7 @@ function fetchPairDetailAll_(herbName, drugName) {
       const uniqueMechs = Array.from(new Set(chimeiMatches.map(m => m.mechanism).filter(Boolean)));
 
       return `
-        <article class="bg-white border ${borderClass} rounded-xl p-4 sm:p-5 shadow-sm space-y-3.5 transition hover:shadow-md">
+        <article data-dhi-v16-card="1" data-dhi-v16-expanded="false" class="bg-white border ${borderClass} rounded-xl p-4 sm:p-5 shadow-sm space-y-3.5 transition hover:shadow-md">
           <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
             <div class="flex flex-wrap items-center gap-2">
               <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-teal-700 text-white">中醫大實證</span>
@@ -6135,6 +6434,15 @@ function fetchPairDetailAll_(herbName, drugName) {
             </div>
           </div>
 
+          ${window.__DHI_V13_MECH__ ? window.__DHI_V13_MECH__.renderSingleBannerHtml('中醫大', item, 'cmu') : ''}
+          <div class="dhi-v16-toggle-row is-padless">
+            <span class="dhi-v16-toggle-hint">含摘要、機轉全文、觀察症狀、檢驗、臨床建議與參考文獻</span>
+            <button type="button" class="dhi-v16-toggle-btn" aria-expanded="false" aria-controls="dhi-v16-cmu-${idx}">
+              <span class="dhi-v16-toggle-label">展開詳細</span>
+              <span class="dhi-v16-toggle-icon" aria-hidden="true">▾</span>
+            </button>
+          </div>
+          <div id="dhi-v16-cmu-${idx}" class="dhi-v16-card-detail space-y-3 pt-2 border-t border-slate-100" hidden>
           ${chimeiMatches.length > 0 ? `
             <div class="rounded-lg bg-violet-50/90 border border-violet-200 p-3 space-y-1.5">
               <div class="flex flex-wrap items-center justify-between gap-2">
@@ -6156,8 +6464,6 @@ function fetchPairDetailAll_(herbName, drugName) {
               ` : ''}
             </div>
           ` : ''}
-
-          ${window.__DHI_V13_MECH__ ? window.__DHI_V13_MECH__.renderSingleBannerHtml('中醫大', item, 'cmu') : ''}
           ${item.summary ? `
             <div>
               <h4 class="text-xs font-bold text-slate-500 uppercase tracking-wide mb-1">交互作用摘要</h4>
@@ -6248,6 +6554,7 @@ function fetchPairDetailAll_(herbName, drugName) {
             }
             return '';
           })()}
+          </div>
         </article>
       `;
     }
@@ -6265,7 +6572,7 @@ function fetchPairDetailAll_(herbName, drugName) {
       const variants = item.variants || [];
 
       return `
-        <article class="bg-white border ${borderClass} rounded-xl p-4 sm:p-5 shadow-sm space-y-3 transition hover:shadow-md">
+        <article data-dhi-v16-card="1" data-dhi-v16-expanded="false" class="bg-white border ${borderClass} rounded-xl p-4 sm:p-5 shadow-sm space-y-3 transition hover:shadow-md">
           <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
             <div class="flex flex-wrap items-center gap-2">
               <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-violet-700 text-white">奇美藥劑部</span>
@@ -6286,6 +6593,15 @@ function fetchPairDetailAll_(herbName, drugName) {
             </div>
           </div>
 
+          ${window.__DHI_V13_MECH__ ? window.__DHI_V13_MECH__.renderSingleBannerHtml('奇美藥劑部', item, 'chimei') : ''}
+          <div class="dhi-v16-toggle-row is-padless">
+            <span class="dhi-v16-toggle-hint">含建議處理方式、可能機轉與結果全文</span>
+            <button type="button" class="dhi-v16-toggle-btn" aria-expanded="false" aria-controls="dhi-v16-chimei-${idx}">
+              <span class="dhi-v16-toggle-label">展開詳細</span>
+              <span class="dhi-v16-toggle-icon" aria-hidden="true">▾</span>
+            </button>
+          </div>
+          <div id="dhi-v16-chimei-${idx}" class="dhi-v16-card-detail space-y-3 pt-2 border-t border-slate-100" hidden>
           <div class="rounded-lg border p-3 ${adviceBoxClass}">
             <div class="flex flex-wrap items-center gap-2">
               <span class="text-xs font-bold inline-flex items-center gap-1">
@@ -6295,8 +6611,6 @@ function fetchPairDetailAll_(herbName, drugName) {
               <span class="text-sm font-bold">${escapeHtml(item.advice || '未標註')}</span>
             </div>
           </div>
-
-          ${window.__DHI_V13_MECH__ ? window.__DHI_V13_MECH__.renderSingleBannerHtml('奇美藥劑部', item, 'chimei') : ''}
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
             ${item.mechanism ? `
               <div class="rounded-lg bg-slate-50 border border-slate-200 p-3">
@@ -6314,6 +6628,7 @@ function fetchPairDetailAll_(herbName, drugName) {
 
           <div class="text-xs text-slate-600 pt-1.5 border-t border-slate-100 flex flex-wrap items-center gap-2">
             ${getHospitalBrandBadgeHtml(item.drug)}
+          </div>
           </div>
         </article>
       `;
@@ -6892,7 +7207,7 @@ function fetchPairDetailAll_(herbName, drugName) {
           : `PMID ${escapeHtml(item.pmid)}`;
 
       return `
-        <article class="bg-white border ${cardBorderCls} rounded-xl p-4 shadow-sm hover:shadow-md transition space-y-3">
+        <article data-dhi-v16-card="1" data-dhi-v16-expanded="false" class="bg-white border ${cardBorderCls} rounded-xl p-4 shadow-sm hover:shadow-md transition space-y-3">
           <div class="flex flex-wrap items-start justify-between gap-2 pb-2.5 border-b border-slate-100">
             <div class="space-y-1">
               <div class="flex flex-wrap items-center gap-1.5">
@@ -6929,6 +7244,15 @@ function fetchPairDetailAll_(herbName, drugName) {
             </div>
           </div>
 
+          ${window.__DHI_V13_MECH__ ? window.__DHI_V13_MECH__.renderSingleBannerHtml(isEpmc ? 'Europe PMC' : (isUpw ? 'Unpaywall' : 'PubMed'), item, sourceMode) : ''}
+          <div class="dhi-v16-toggle-row is-padless">
+            <span class="dhi-v16-toggle-hint">含建議處理、機轉與結果全文、文獻摘要與出處連結</span>
+            <button type="button" class="dhi-v16-toggle-btn" aria-expanded="false" aria-controls="dhi-v16-pm-${sourceMode}-${idx}">
+              <span class="dhi-v16-toggle-label">展開詳細</span>
+              <span class="dhi-v16-toggle-icon" aria-hidden="true">▾</span>
+            </button>
+          </div>
+          <div id="dhi-v16-pm-${sourceMode}-${idx}" class="dhi-v16-card-detail space-y-3 pt-2 border-t border-slate-100" hidden>
           <div class="rounded-lg p-3 border ${hasRec ? 'bg-amber-50/80 border-amber-200' : 'bg-slate-50 border-slate-200'}">
             <div class="text-xs font-bold ${hasRec ? 'text-amber-900' : 'text-slate-600'} flex items-center gap-1.5 mb-1">
               <i data-lucide="shield-alert" class="w-3.5 h-3.5"></i>
@@ -6936,8 +7260,6 @@ function fetchPairDetailAll_(herbName, drugName) {
             </div>
             <p class="text-xs ${hasRec ? 'text-amber-950 font-medium' : 'text-slate-500'} leading-relaxed">${escapeHtml(item.recommendation)}</p>
           </div>
-
-          ${window.__DHI_V13_MECH__ ? window.__DHI_V13_MECH__.renderSingleBannerHtml(isEpmc ? 'Europe PMC' : (isUpw ? 'Unpaywall' : 'PubMed'), item, sourceMode) : ''}
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
             <div class="bg-slate-50 border border-slate-200/80 rounded-lg p-3">
               <div class="font-bold text-slate-700 mb-1">交互作用機轉</div>
@@ -6966,6 +7288,7 @@ function fetchPairDetailAll_(herbName, drugName) {
           <div class="text-xs text-slate-600 space-y-1 pt-2 border-t border-slate-100 leading-relaxed">
             <div><span class="font-semibold text-slate-700">文獻標題：</span><span data-auto-translate="1">${escapeHtml(item.title)}</span></div>
             <div class="font-mono text-[11px] text-slate-400 break-words">${escapeHtml(item.citation)}</div>
+          </div>
           </div>
         </article>
       `;
@@ -8042,7 +8365,7 @@ function fetchPairDetailAll_(herbName, drugName) {
       });
 
       return `
-        <article class="bg-white rounded-xl border ${cardBorder} shadow-sm overflow-hidden">
+        <article data-dhi-v16-card="1" data-dhi-v16-expanded="false" class="bg-white rounded-xl border ${cardBorder} shadow-sm overflow-hidden">
           <div class="px-4 py-3 bg-gradient-to-r from-slate-50 to-white border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
             <div class="space-y-1">
               <div class="flex flex-wrap items-center gap-1.5">
@@ -8087,11 +8410,19 @@ function fetchPairDetailAll_(herbName, drugName) {
               </button>
             </div>
           </div>
+          ${window.__DHI_V13_MECH__ ? window.__DHI_V13_MECH__.renderPairBannerHtml(pair) : ''}
+          <div class="dhi-v16-toggle-row pb-2.5">
+            <span class="dhi-v16-toggle-hint">點擊展開各庫詳細摘要、機轉全文、監測檢驗、臨床建議與文獻連結</span>
+            <button type="button" class="dhi-v16-toggle-btn" aria-expanded="false" aria-controls="dhi-v16-int-${idx}">
+              <span class="dhi-v16-toggle-label">展開詳細</span>
+              <span class="dhi-v16-toggle-icon" aria-hidden="true">▾</span>
+            </button>
+          </div>
+          <div id="dhi-v16-int-${idx}" class="dhi-v16-card-detail border-t border-slate-100" hidden>
           <div class="px-4 py-2 bg-slate-50/70 border-b border-slate-100 text-[11px] text-slate-600 flex flex-wrap items-center gap-x-3 gap-y-1">
             <span class="font-bold text-slate-700">綜合摘要：</span>
             <span>${escapeHtml(synthParts.join(' ｜ '))}</span>
           </div>
-          ${window.__DHI_V13_MECH__ ? window.__DHI_V13_MECH__.renderPairBannerHtml(pair) : ''}
           ${(() => {
             const mon = getClinicalMonitoringPlan(pair.drugDisplay);
             if (!mon) return '';
@@ -8165,6 +8496,7 @@ function fetchPairDetailAll_(herbName, drugName) {
                 showEmpty: false
               })}
             </div>` : ''}
+          </div>
         </article>
       `;
     }
@@ -25104,7 +25436,9 @@ function fetchPairDetailAll_(herbName, drugName) {
 
   function renderIntoModal() {
     var body = document.getElementById('dhiCdBody');
-    if (body) body.innerHTML = renderDashboardHtml(currentData);
+    if (body) {
+      body.innerHTML = renderDashboardHtml(currentData) + (window.__DHI_V17_NDLTD__ ? window.__DHI_V17_NDLTD__.renderDashboardCardHtml() : '');
+    }
   }
 
   function openDashboard() {
@@ -26524,5 +26858,643 @@ html:not([data-dhi-legacy="true"]) .dhi-v11-tool-group.dhi-v1048-hidden-tool,
 })();
 </script>
 
+
+<script id="dhi-v16-collapse-js">
+(function() {
+  if (window.__DHI_V16_COLLAPSE__) return;
+
+  function getCards() {
+    var rc = document.getElementById('resultsContainer');
+    if (!rc) return [];
+    return Array.prototype.slice.call(rc.querySelectorAll('article[data-dhi-v16-card="1"]'));
+  }
+
+  function setCardExpanded(article, expand) {
+    if (!article) return;
+    var btn = article.querySelector('.dhi-v16-toggle-btn');
+    var detail = article.querySelector('.dhi-v16-card-detail');
+    if (!btn || !detail) return;
+    var isOpen = !!expand;
+    article.setAttribute('data-dhi-v16-expanded', isOpen ? 'true' : 'false');
+    detail.hidden = !isOpen;
+    btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    var lbl = btn.querySelector('.dhi-v16-toggle-label');
+    var ico = btn.querySelector('.dhi-v16-toggle-icon');
+    if (lbl) lbl.textContent = isOpen ? '收合詳細' : '展開詳細';
+    if (ico) ico.textContent = isOpen ? '▴' : '▾';
+  }
+
+  function syncToolbar() {
+    var tb = document.getElementById('dhiV16ExpandToolbar');
+    var cntEl = document.getElementById('dhiV16ExpandCounter');
+    var expBtn = document.getElementById('dhiV16ExpandAllBtn');
+    var colBtn = document.getElementById('dhiV16CollapseAllBtn');
+    if (!tb) return;
+
+    var cards = getCards();
+    var total = cards.length;
+    if (total === 0) {
+      tb.classList.add('hidden');
+      return;
+    }
+    tb.classList.remove('hidden');
+
+    var expanded = 0;
+    for (var i = 0; i < total; i++) {
+      if (cards[i].getAttribute('data-dhi-v16-expanded') === 'true') expanded++;
+    }
+    if (cntEl) {
+      cntEl.textContent = '目前顯示 ' + total + ' 筆 · 已展開 ' + expanded + ' / ' + total + ' 筆';
+    }
+    if (expBtn) expBtn.setAttribute('aria-pressed', (expanded === total && total > 0) ? 'true' : 'false');
+    if (colBtn) colBtn.setAttribute('aria-pressed', (expanded === 0) ? 'true' : 'false');
+  }
+
+  function expandAll() {
+    var cards = getCards();
+    for (var i = 0; i < cards.length; i++) setCardExpanded(cards[i], true);
+    wrapRenderResults();
+    syncToolbar();
+  }
+
+  function collapseAll() {
+    var cards = getCards();
+    for (var i = 0; i < cards.length; i++) setCardExpanded(cards[i], false);
+    syncToolbar();
+  }
+
+  function init() {
+    var rc = document.getElementById('resultsContainer');
+    if (rc) {
+      // Delegated click ONLY on .dhi-v16-toggle-btn; links/buttons inside .dhi-v16-card-detail are unaffected
+      rc.addEventListener('click', function(e) {
+        var btn = e.target && e.target.closest ? e.target.closest('.dhi-v16-toggle-btn') : null;
+        if (!btn || !rc.contains(btn)) return;
+        e.preventDefault();
+        var article = btn.closest('article[data-dhi-v16-card="1"]');
+        if (!article) return;
+        var cur = article.getAttribute('data-dhi-v16-expanded') === 'true';
+        setCardExpanded(article, !cur);
+        syncToolbar();
+      });
+
+      var mo = new MutationObserver(function() {
+        syncToolbar();
+      });
+      mo.observe(rc, { childList: true });
+    }
+
+    var expBtn = document.getElementById('dhiV16ExpandAllBtn');
+    var colBtn = document.getElementById('dhiV16CollapseAllBtn');
+    if (expBtn) expBtn.addEventListener('click', expandAll);
+    if (colBtn) colBtn.addEventListener('click', collapseAll);
+
+    syncToolbar();
+  }
+
+  function wrapRenderResults() {
+    if (typeof window.renderResults === 'function' && !window.renderResults.__dhiV16Wrapped) {
+      var orig = window.renderResults;
+      var wrapped = function() {
+        var r = orig.apply(this, arguments);
+        try { syncToolbar(); } catch (_) {}
+        return r;
+      };
+      wrapped.__dhiV16Wrapped = true;
+      window.renderResults = wrapped;
+    }
+  }
+
+  window.__DHI_V16_COLLAPSE__ = {
+    expandAll: expandAll,
+    collapseAll: collapseAll,
+    syncToolbar: syncToolbar,
+    setCardExpanded: setCardExpanded,
+    wrapRenderResults: wrapRenderResults
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+
+<script id="dhi-v17-ndltd-js">
+(function() {
+  if (window.__DHI_V17_NDLTD__) return;
+
+  var NDLTD_BASIC_URL = 'https://ndltd.ncl.edu.tw/cgi-bin/gs32/gsweb.cgi/ccd=ze9bYW/webmge?mode=basic';
+  var STORAGE_KEY_NDLTD = 'cmu_dhi_ndltd_memory_v17';
+  var records = [];
+  var syncMode = 'init'; // 'sheet' | 'local' | 'init'
+  var lastSheetStats = null;
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function normText(v) {
+    return String(v || '').trim().toLowerCase()
+      .replace(/[\s\u3000\-—–_:：,，、。.;；()（）\[\]【】「」『』"']+/g, '');
+  }
+
+  function nowTwStr() {
+    try {
+      var d = new Date();
+      var pad = function(n) { return n < 10 ? '0' + n : '' + n; };
+      return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate())
+        + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+    } catch (_) { return ''; }
+  }
+
+  function computeDedupKey(rec) {
+    var u = String((rec && rec.url) || '').trim().replace(/\/+$/, '').toLowerCase();
+    if (u && /^https?:\/\//i.test(u)) return 'url::' + u;
+    return 'tav::' + normText(rec && rec.title) + '||' + normText(rec && rec.author) + '||' + normText(rec && rec.year);
+  }
+
+  function getExecUrl() {
+    try {
+      var saved = localStorage.getItem('cmu_dhi_analytics_webapp_url_v1') || '';
+      if (saved && /^https:\/\/script\.google\.com\/macros\/s\//i.test(saved.trim())) return saved.trim();
+    } catch (_) {}
+    return window.DEFAULT_ANALYTICS_WEBAPP_URL || '';
+  }
+
+  function loadLocalCache() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY_NDLTD);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) records = parsed;
+      }
+    } catch (_) {}
+  }
+
+  function saveLocalCache() {
+    try {
+      localStorage.setItem(STORAGE_KEY_NDLTD, JSON.stringify(records));
+    } catch (_) {}
+  }
+
+  function computeStats() {
+    var qSet = Object.create(null);
+    var hSet = Object.create(null);
+    var pending = 0;
+    var lastUpdated = '';
+    for (var i = 0; i < records.length; i++) {
+      var r = records[i];
+      if (r.query) qSet[r.query] = true;
+      if (r.herb) hSet[r.herb] = true;
+      if (!r.reviewStatus || r.reviewStatus === '待覆核') pending++;
+      if (r.searchDate && r.searchDate > lastUpdated) lastUpdated = r.searchDate;
+    }
+    return {
+      queryCount: Object.keys(qSet).length,
+      paperCount: records.length,
+      herbCount: Object.keys(hSet).length,
+      pendingCount: pending,
+      lastUpdated: lastUpdated || '尚無紀錄'
+    };
+  }
+
+  function buildChineseQuery() {
+    var herbs = (typeof state !== 'undefined' && state.selectedHerbs) ? Array.from(state.selectedHerbs) : [];
+    var drugs = (typeof state !== 'undefined' && state.selectedDrugs) ? Array.from(state.selectedDrugs) : [];
+    var hStr = herbs.map(function(h) { return '"' + String(h).trim() + '"'; }).join(' OR ');
+    var dParts = [];
+    drugs.forEach(function(d) {
+      var clean = String(d).trim();
+      if (!clean) return;
+      dParts.push('"' + clean + '"');
+      // If hospital brand/Chinese name exists in parentheses, keep clean term too
+      var base = clean.replace(/\s*\([^)]*\)\s*/g, '').trim();
+      if (base && base !== clean) dParts.push('"' + base + '"');
+    });
+    var dStr = Array.from(new Set(dParts)).join(' OR ');
+    var intClause = '("交互作用" OR "相互作用" OR "併用" OR "藥物交互作用")';
+    if (hStr && dStr) {
+      return '(' + hStr + ') AND (' + dStr + ') AND ' + intClause;
+    }
+    if (hStr) {
+      return (herbs.length === 1 ? herbs[0] + ' 交互作用｜' : '') + '(' + hStr + ') AND ' + intClause;
+    }
+    if (dStr) {
+      return '(' + dStr + ') AND ("中藥" OR "草藥") AND ' + intClause;
+    }
+    return '中藥 西藥 交互作用';
+  }
+
+  function getFilteredNdltdRecords() {
+    var herbs = (typeof state !== 'undefined' && state.selectedHerbs) ? Array.from(state.selectedHerbs) : [];
+    var drugs = (typeof state !== 'undefined' && state.selectedDrugs) ? Array.from(state.selectedDrugs) : [];
+    var kwEl = document.getElementById('resultKeywordInput');
+    var kw = kwEl ? String(kwEl.value || '').trim().toLowerCase() : '';
+
+    return records.filter(function(r) {
+      var hay = [r.query, r.herb, r.drug, r.title, r.author, r.school, r.keywords, r.summary].join(' ').toLowerCase();
+      if (herbs.length > 0) {
+        var hHit = herbs.some(function(h) { return hay.indexOf(String(h).toLowerCase()) !== -1; });
+        if (!hHit) return false;
+      }
+      if (drugs.length > 0) {
+        var dHit = drugs.some(function(d) {
+          var dl = String(d).toLowerCase();
+          var base = dl.replace(/\s*\([^)]*\)\s*/g, '').trim();
+          return hay.indexOf(dl) !== -1 || (base && hay.indexOf(base) !== -1);
+        });
+        if (!dHit) return false;
+      }
+      if (kw && hay.indexOf(kw) === -1) return false;
+      return true;
+    });
+  }
+
+  function renderNdltdCardHtml(rec, idx) {
+    var brief = String(rec.summary || '').trim();
+    var briefHtml = brief
+      ? esc(brief)
+      : '機轉／摘要資料未提供（請點擊原文連結查閱論文全文）';
+    var validUrl = rec.url && /^https?:\/\//i.test(rec.url) ? rec.url : '';
+    var pairTitle = [rec.herb || '（未指定中藥）', rec.drug || '（單邊／未指定西藥）'].join(' ←→ ');
+
+    return ''
+      + '<article data-dhi-v16-card="1" data-dhi-v16-expanded="false" data-dhi-ndltd-card="1" class="bg-white border border-indigo-200 rounded-xl p-4 sm:p-5 shadow-sm space-y-3 transition hover:shadow-md">'
+      +   '<div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-100">'
+      +     '<div class="flex flex-wrap items-center gap-2">'
+      +       '<span class="text-[11px] font-bold px-2 py-0.5 rounded bg-indigo-700 text-white">🎓 台灣博碩士論文</span>'
+      +       '<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">💾 試算表記憶 · ' + esc(rec.searchDate || '已存檔') + '</span>'
+      +       (rec.degree ? '<span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-indigo-50 text-indigo-800 border border-indigo-200">' + esc(rec.degree) + '</span>' : '')
+      +       (rec.year ? '<span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-700">' + esc(rec.year) + '</span>' : '')
+      +       '<span class="text-base font-bold text-slate-900">' + esc(pairTitle) + '</span>'
+      +     '</div>'
+      +     '<div class="flex flex-wrap items-center gap-2">'
+      +       '<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">' + esc(rec.reviewStatus || '待覆核') + '</span>'
+      +     '</div>'
+      +   '</div>'
+      +   '<div class="dhi-v13-mech-banner dhi-v13-mech-single" data-mech-cat="ndltd">'
+      +     '<div class="dhi-v13-mech-row">'
+      +       '<span class="dhi-v13-mech-label">🧬 機轉／摘要簡述</span>'
+      +       '<span class="dhi-v13-mech-text">' + briefHtml + '</span>'
+      +     '</div>'
+      +   '</div>'
+      +   '<div class="dhi-v16-toggle-row is-padless">'
+      +     '<span class="dhi-v16-toggle-hint">含論文題名、作者、學校系所、學位、年份、關鍵字、完整摘要與原文連結</span>'
+      +     '<button type="button" class="dhi-v16-toggle-btn" aria-expanded="false" aria-controls="dhi-v16-ndltd-' + idx + '">'
+      +       '<span class="dhi-v16-toggle-label">展開詳細</span>'
+      +       '<span class="dhi-v16-toggle-icon" aria-hidden="true">▾</span>'
+      +     '</button>'
+      +   '</div>'
+      +   '<div id="dhi-v16-ndltd-' + idx + '" class="dhi-v16-card-detail space-y-2.5 pt-2 border-t border-slate-100 text-xs sm:text-sm" hidden>'
+      +     '<div class="rounded-lg bg-indigo-50/60 border border-indigo-200 p-3 space-y-1">'
+      +       '<div class="font-bold text-indigo-950 text-sm">' + esc(rec.title) + '</div>'
+      +       '<div class="text-xs text-slate-700 flex flex-wrap gap-x-4 gap-y-1">'
+      +         '<span><strong>作者：</strong>' + esc(rec.author || '未提供') + '</span>'
+      +         '<span><strong>學校系所：</strong>' + esc(rec.school || '未提供') + '</span>'
+      +         '<span><strong>學位：</strong>' + esc(rec.degree || '未提供') + '</span>'
+      +         '<span><strong>年份：</strong>' + esc(rec.year || '未提供') + '</span>'
+      +       '</div>'
+      +     '</div>'
+      +     (rec.keywords ? '<div class="text-xs text-slate-700"><strong>關鍵字：</strong>' + esc(rec.keywords) + '</div>' : '')
+      +     '<div class="rounded-lg bg-slate-50 border border-slate-200 p-3">'
+      +       '<div class="text-xs font-bold text-slate-600 mb-1">摘要／機轉全文</div>'
+      +       '<p class="text-xs sm:text-sm text-slate-800 leading-relaxed whitespace-pre-line">' + briefHtml + '</p>'
+      +     '</div>'
+      +     '<div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 pt-1">'
+      +       '<span>檢索詞：' + esc(rec.query || '手動匯入') + ' ｜ 檢索日期：' + esc(rec.searchDate || '-') + '</span>'
+      +       (validUrl ? '<a href="' + esc(validUrl) + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-indigo-700 hover:underline font-bold">查看 NDLTD 原文連結 ↗</a>' : '<span class="text-slate-400">未附原文連結</span>')
+      +     '</div>'
+      +   '</div>'
+      + '</article>';
+  }
+
+  function renderDashboardCardHtml() {
+    var st = computeStats();
+    var modeTxt = syncMode === 'sheet'
+      ? '✅ 已與試算表「NDLTD中文檢索記憶」即時對帳'
+      : '💾 本機記憶快取（連線試算表後自動同步對帳）';
+    return ''
+      + '<div id="dhiCdNdltdCard" class="dhi-cd-ndltd-card">'
+      +   '<div class="dhi-cd-ndltd-head">'
+      +     '<div class="dhi-cd-ndltd-title">🎓 台灣博碩士論文（NDLTD）中文檢索記憶</div>'
+      +     '<span class="text-[11px] font-bold text-indigo-800">' + esc(modeTxt) + '</span>'
+      +   '</div>'
+      +   '<div class="dhi-cd-ndltd-grid">'
+      +     '<div class="dhi-cd-ndltd-kpi"><div class="k-lbl">已記憶檢索詞數</div><div class="k-val" data-ndltd-kpi="queryCount">' + st.queryCount + '</div></div>'
+      +     '<div class="dhi-cd-ndltd-kpi"><div class="k-lbl">論文筆數</div><div class="k-val" data-ndltd-kpi="paperCount">' + st.paperCount + '</div></div>'
+      +     '<div class="dhi-cd-ndltd-kpi"><div class="k-lbl">涵蓋中藥數</div><div class="k-val" data-ndltd-kpi="herbCount">' + st.herbCount + '</div></div>'
+      +     '<div class="dhi-cd-ndltd-kpi"><div class="k-lbl">待覆核筆數</div><div class="k-val" data-ndltd-kpi="pendingCount">' + st.pendingCount + '</div></div>'
+      +     '<div class="dhi-cd-ndltd-kpi"><div class="k-lbl">最近更新時間</div><div class="k-val sm" data-ndltd-kpi="lastUpdated">' + esc(st.lastUpdated) + '</div></div>'
+      +   '</div>'
+      + '</div>';
+  }
+
+  function refreshDashboardCard() {
+    var el = document.getElementById('dhiCdNdltdCard');
+    if (el && el.parentNode) {
+      var tmp = document.createElement('div');
+      tmp.innerHTML = renderDashboardCardHtml();
+      el.parentNode.replaceChild(tmp.firstChild, el);
+    }
+  }
+
+  function syncUiForCurrentState() {
+    var filtered = getFilteredNdltdRecords();
+    var badge = document.getElementById('ndltdCountBadge');
+    if (badge) badge.textContent = '博碩士論文 ' + filtered.length.toLocaleString() + ' 筆';
+
+    var panel = document.getElementById('dhiV17NdltdPanel');
+    var dbSrc = (typeof state !== 'undefined' && state.dbSource) ? state.dbSource : 'integrated';
+    var showPanel = (dbSrc === 'ndltd') || (dbSrc === 'both') || (dbSrc === 'integrated' && (filtered.length > 0 || (state.selectedHerbs && state.selectedHerbs.size > 0)));
+    if (panel) panel.classList.toggle('hidden', !showPanel);
+
+    var qInput = document.getElementById('ndltdQueryInput');
+    var autoQ = buildChineseQuery();
+    if (qInput && document.activeElement !== qInput) {
+      qInput.value = autoQ;
+    }
+
+    var memBadge = document.getElementById('ndltdMemoryStatusBadge');
+    var hitBanner = document.getElementById('ndltdHitBanner');
+    var st = computeStats();
+    if (memBadge) {
+      if (filtered.length > 0) {
+        memBadge.className = 'ndltd-mem-badge is-hit';
+        memBadge.textContent = '💾 試算表記憶命中 ' + filtered.length + ' 筆 · 更新：' + (filtered[0].searchDate || st.lastUpdated);
+      } else {
+        memBadge.className = 'ndltd-mem-badge';
+        memBadge.textContent = (syncMode === 'sheet' ? '✅ 試算表已連線' : '💾 本機記憶') + '（總收錄 ' + st.paperCount + ' 筆）';
+      }
+    }
+    if (hitBanner) {
+      if (filtered.length > 0) {
+        hitBanner.innerHTML = '✅ 命中既有記憶 <strong>' + filtered.length + ' 筆</strong>（最近更新：' + esc(filtered[0].searchDate || st.lastUpdated) + '），可展開下方卡片查閱或點上方「一鍵開啟 NDLTD 檢索」重新檢索補錄。';
+      } else {
+        hitBanner.innerHTML = 'ℹ️ 目前查詢條件尚無試算表記憶（0 筆）。請點「一鍵開啟 NDLTD 檢索」至國家圖書館查閱，並將查得論文點「匯入／寫入論文記憶」存檔。';
+      }
+    }
+
+    // Render NDLTD cards into #resultsContainer
+    var rc = document.getElementById('resultsContainer');
+    if (rc) {
+      if (dbSrc === 'ndltd') {
+        if (filtered.length > 0) {
+          rc.innerHTML = filtered.map(function(r, idx) { return renderNdltdCardHtml(r, idx); }).join('');
+        } else {
+          rc.innerHTML = '<div class="bg-white border border-indigo-200 rounded-xl p-6 text-center text-sm text-slate-600 space-y-2">'
+            + '<div class="text-2xl">🎓</div>'
+            + '<div class="font-bold text-slate-800">目前條件尚無「台灣博碩士論文（NDLTD）」記憶紀錄</div>'
+            + '<p class="text-xs text-slate-500">因 NDLTD 站點具圖形驗證碼保護，請使用上方中文檢索式前往 NDLTD 查詢，並將查得論文匯入寫入試算表記憶。</p>'
+            + '</div>';
+        }
+      } else if ((dbSrc === 'integrated' || dbSrc === 'both') && filtered.length > 0) {
+        // Remove any prior injected NDLTD block first, then append cleanly
+        var oldWrap = rc.querySelector('#dhiV17NdltdIntegratedWrap');
+        if (oldWrap) oldWrap.remove();
+        var wrap = document.createElement('div');
+        wrap.id = 'dhiV17NdltdIntegratedWrap';
+        wrap.className = 'space-y-3 pt-2';
+        wrap.innerHTML = '<div class="flex items-center justify-between gap-2 px-1">'
+          + '<span class="text-xs font-extrabold text-indigo-900">🎓 台灣博碩士論文（NDLTD）記憶命中（' + filtered.length + ' 筆）</span>'
+          + '</div>'
+          + filtered.map(function(r, idx) { return renderNdltdCardHtml(r, 'int-' + idx); }).join('');
+        rc.appendChild(wrap);
+      }
+    }
+
+    if (window.__DHI_V16_COLLAPSE__ && typeof window.__DHI_V16_COLLAPSE__.syncToolbar === 'function') {
+      window.__DHI_V16_COLLAPSE__.syncToolbar();
+    }
+    refreshDashboardCard();
+  }
+
+  function syncFromSheet(manual) {
+    var execUrl = getExecUrl();
+    if (!execUrl || typeof fetch !== 'function') {
+      syncMode = 'local';
+      syncUiForCurrentState();
+      return Promise.resolve({ ok: false, fallback: true });
+    }
+    var url = execUrl + (execUrl.indexOf('?') === -1 ? '?' : '&') + 'action=ndltd_list&_t=' + Date.now();
+    return fetch(url, { cache: 'no-store' })
+      .then(function(r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function(data) {
+        if (data && data.ok && Array.isArray(data.records)) {
+          // Merge sheet records with any unsynced local records via dedupKey
+          var map = Object.create(null);
+          var merged = [];
+          data.records.forEach(function(rec) {
+            var k = rec.dedupKey || computeDedupKey(rec);
+            if (!map[k]) { map[k] = true; rec.dedupKey = k; merged.push(rec); }
+          });
+          records = merged;
+          lastSheetStats = data.stats || null;
+          syncMode = 'sheet';
+          saveLocalCache();
+          syncUiForCurrentState();
+          if (manual && typeof showToast === 'function') showToast('已同步 NDLTD 試算表記憶（共 ' + records.length + ' 筆）');
+          return data;
+        }
+        throw new Error((data && data.error) || '回傳格式不符');
+      })
+      .catch(function() {
+        syncMode = 'local';
+        syncUiForCurrentState();
+        return { ok: false, fallback: true };
+      });
+  }
+
+  function saveRecord(recInput, writeKey) {
+    var rec = {
+      query: String(recInput.query || buildChineseQuery()).trim(),
+      herb: String(recInput.herb || '').trim(),
+      drug: String(recInput.drug || '').trim(),
+      title: String(recInput.title || '').trim(),
+      author: String(recInput.author || '').trim(),
+      school: String(recInput.school || '').trim(),
+      degree: String(recInput.degree || '碩士').trim(),
+      year: String(recInput.year || '').trim(),
+      keywords: String(recInput.keywords || '').trim(),
+      summary: String(recInput.summary || '').trim(),
+      url: String(recInput.url || '').trim(),
+      searchDate: nowTwStr(),
+      source: '台灣博碩士論文（NDLTD）',
+      reviewStatus: '待覆核'
+    };
+    if (!rec.title || !rec.author || !rec.year) {
+      return Promise.resolve({ ok: false, error: '請填寫必填欄位：論文題名、作者與年份' });
+    }
+    if (rec.url && !/^https?:\/\/[^\s]+$/i.test(rec.url)) {
+      return Promise.resolve({ ok: false, error: '原文連結必須為 http:// 或 https:// 網址' });
+    }
+    rec.dedupKey = computeDedupKey(rec);
+
+    // Local dedup check first
+    for (var i = 0; i < records.length; i++) {
+      var exK = records[i].dedupKey || computeDedupKey(records[i]);
+      if (exK === rec.dedupKey) {
+        return Promise.resolve({ ok: true, duplicate: true, message: '此論文已存在於記憶中（去重鍵相同，未重複寫入）', stats: computeStats() });
+      }
+    }
+
+    // Append locally immediately for instant feedback, then attempt remote append-only POST
+    records.unshift(rec);
+    saveLocalCache();
+    syncUiForCurrentState();
+
+    var execUrl = getExecUrl();
+    if (!execUrl || typeof fetch !== 'function') {
+      return Promise.resolve({ ok: true, duplicate: false, localOnly: true, message: '已寫入本機記憶並更新儀表板（離線／未設定後端 /exec）', record: rec, stats: computeStats() });
+    }
+
+    return fetch(execUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'ndltd_save', writeKey: writeKey || '', record: rec })
+    })
+      .then(function(r) { return r.json(); })
+      .then(function(resp) {
+        if (resp && resp.ok) {
+          syncMode = 'sheet';
+          if (resp.duplicate) {
+            // Keep deduped state
+            syncUiForCurrentState();
+            return resp;
+          }
+          syncUiForCurrentState();
+          return resp;
+        }
+        return { ok: true, duplicate: false, localOnly: true, message: '已寫入本機記憶並更新儀表板（試算表同步待後端套用 v17 補丁：' + ((resp && resp.error) || '未啟用') + '）', record: rec, stats: computeStats() };
+      })
+      .catch(function() {
+        return { ok: true, duplicate: false, localOnly: true, message: '已寫入本機記憶並更新儀表板（目前為離線或跨網域模式，待上線後可同步至試算表）', record: rec, stats: computeStats() };
+      });
+  }
+
+  function wrapRenderResultsForV17() {
+    if (typeof window.renderResults === 'function' && !window.renderResults.__dhiV17Wrapped) {
+      var prev = window.renderResults;
+      var wrapped = function() {
+        var r = prev.apply(this, arguments);
+        try { syncUiForCurrentState(); } catch (_) {}
+        return r;
+      };
+      wrapped.__dhiV17Wrapped = true;
+      window.renderResults = wrapped;
+    }
+  }
+
+  function bindEvents() {
+    var copyBtn = document.getElementById('ndltdCopyQueryBtn');
+    var openBtn = document.getElementById('ndltdOpenSiteBtn');
+    var syncBtn = document.getElementById('ndltdSyncBtn');
+    var toggleFormBtn = document.getElementById('ndltdToggleFormBtn');
+    var cancelFormBtn = document.getElementById('ndltdCancelFormBtn');
+    var saveBtn = document.getElementById('ndltdSaveBtn');
+    var formWrap = document.getElementById('ndltdImportFormWrap');
+    var msgEl = document.getElementById('ndltdFormMsg');
+
+    function copyCurrentQuery() {
+      var q = (document.getElementById('ndltdQueryInput') || {}).value || buildChineseQuery();
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(q);
+      } catch (_) {}
+      if (typeof showToast === 'function') showToast('已複製 NDLTD 中文檢索式');
+      return q;
+    }
+
+    if (copyBtn) copyBtn.addEventListener('click', copyCurrentQuery);
+    if (openBtn) openBtn.addEventListener('click', function() { copyCurrentQuery(); });
+    if (syncBtn) syncBtn.addEventListener('click', function() { syncFromSheet(true); });
+
+    if (toggleFormBtn && formWrap) {
+      toggleFormBtn.addEventListener('click', function() {
+        var willOpen = formWrap.classList.contains('hidden');
+        formWrap.classList.toggle('hidden', !willOpen);
+        if (willOpen) {
+          var herbs = (typeof state !== 'undefined' && state.selectedHerbs) ? Array.from(state.selectedHerbs) : [];
+          var drugs = (typeof state !== 'undefined' && state.selectedDrugs) ? Array.from(state.selectedDrugs) : [];
+          var ih = document.getElementById('ndltdInHerb');
+          var id = document.getElementById('ndltdInDrug');
+          if (ih && !ih.value && herbs.length) ih.value = herbs[0];
+          if (id && !id.value && drugs.length) id.value = drugs[0];
+          if (msgEl) { msgEl.textContent = ''; msgEl.className = 'ndltd-status-msg'; }
+        }
+      });
+    }
+    if (cancelFormBtn && formWrap) {
+      cancelFormBtn.addEventListener('click', function() { formWrap.classList.add('hidden'); });
+    }
+    if (saveBtn) {
+      saveBtn.addEventListener('click', function() {
+        var payload = {
+          query: (document.getElementById('ndltdQueryInput') || {}).value || buildChineseQuery(),
+          herb: (document.getElementById('ndltdInHerb') || {}).value || '',
+          drug: (document.getElementById('ndltdInDrug') || {}).value || '',
+          title: (document.getElementById('ndltdInTitle') || {}).value || '',
+          author: (document.getElementById('ndltdInAuthor') || {}).value || '',
+          school: (document.getElementById('ndltdInSchool') || {}).value || '',
+          degree: (document.getElementById('ndltdInDegree') || {}).value || '碩士',
+          year: (document.getElementById('ndltdInYear') || {}).value || '',
+          keywords: (document.getElementById('ndltdInKeywords') || {}).value || '',
+          summary: (document.getElementById('ndltdInSummary') || {}).value || '',
+          url: (document.getElementById('ndltdInUrl') || {}).value || ''
+        };
+        var wKey = (document.getElementById('ndltdInWriteKey') || {}).value || '';
+        saveRecord(payload, wKey).then(function(res) {
+          if (!msgEl) return;
+          if (!res.ok) {
+            msgEl.className = 'ndltd-status-msg err';
+            msgEl.textContent = '⚠ ' + (res.error || '寫入失敗');
+          } else if (res.duplicate) {
+            msgEl.className = 'ndltd-status-msg warn';
+            msgEl.textContent = 'ℹ️ ' + (res.message || '偵測到重複論文，未重複寫入');
+          } else {
+            msgEl.className = 'ndltd-status-msg ok';
+            msgEl.textContent = '✅ ' + (res.message || '已寫入記憶並更新協作儀表板');
+            ['ndltdInTitle', 'ndltdInAuthor', 'ndltdInYear', 'ndltdInSchool', 'ndltdInKeywords', 'ndltdInSummary', 'ndltdInUrl'].forEach(function(fid) {
+              var el = document.getElementById(fid);
+              if (el) el.value = '';
+            });
+          }
+        });
+      });
+    }
+  }
+
+  function init() {
+    loadLocalCache();
+    bindEvents();
+    wrapRenderResultsForV17();
+    syncUiForCurrentState();
+    syncFromSheet(false);
+  }
+
+  window.__DHI_V17_NDLTD__ = {
+    NDLTD_BASIC_URL: NDLTD_BASIC_URL,
+    buildChineseQuery: buildChineseQuery,
+    computeStats: computeStats,
+    computeDedupKey: computeDedupKey,
+    getRecords: function() { return records.slice(); },
+    getFilteredRecords: getFilteredNdltdRecords,
+    saveRecord: saveRecord,
+    syncFromSheet: syncFromSheet,
+    syncUiForCurrentState: syncUiForCurrentState,
+    renderDashboardCardHtml: renderDashboardCardHtml,
+    refreshDashboardCard: refreshDashboardCard,
+    clearLocalMemory: function() { records = []; saveLocalCache(); syncUiForCurrentState(); }
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
 </body>
 </html>
