@@ -22943,5 +22943,155 @@ function fetchPairDetailAll_(herbName, drugName) {
   }
 })();
 </script>
+<script id="dhi-ui-v1059-phase3-formula-loader-js">
+(function () {
+  if (window.__DHI_UI_V1059_PHASE3_LOADER_INIT__) return;
+  window.__DHI_UI_V1059_PHASE3_LOADER_INIT__ = true;
+
+  window.__DHI_PHASE3_FORMULA_META__ = {
+    loaded: false,
+    addedCount: 0,
+    totalRuntimeCount: 0,
+    processedDistinct: {
+      '炙甘草': { processing: '蜜炙', base_herb: '甘草', gap_label: '炮製品專屬資料缺口／待查' }
+    },
+    formulas: {}
+  };
+
+  function getFormulaMapRef() {
+    try {
+      if (typeof FORMULA_COMPOSITION_MAP !== 'undefined' && FORMULA_COMPOSITION_MAP) {
+        return FORMULA_COMPOSITION_MAP;
+      }
+    } catch (_) {}
+    return window.FORMULA_COMPOSITION_MAP || null;
+  }
+
+  function mergePhase3Runtime(payload) {
+    if (!payload || !payload.formulas) return 0;
+    var fmap = getFormulaMapRef();
+    var added = 0;
+    var keys = Object.keys(payload.formulas);
+    window.__DHI_PHASE3_FORMULA_META__.totalRuntimeCount = keys.length;
+    if (payload.processed_distinct) {
+      window.__DHI_PHASE3_FORMULA_META__.processedDistinct = payload.processed_distinct;
+    }
+    for (var i = 0; i < keys.length; i++) {
+      var name = keys[i];
+      var rec = payload.formulas[name];
+      if (!rec || !Array.isArray(rec.h) || rec.h.length === 0) continue;
+      window.__DHI_PHASE3_FORMULA_META__.formulas[name] = rec;
+      if (fmap && !Object.prototype.hasOwnProperty.call(fmap, name)) {
+        fmap[name] = rec.h.slice();
+        added++;
+      }
+    }
+    window.__DHI_PHASE3_FORMULA_META__.addedCount = added;
+    window.__DHI_PHASE3_FORMULA_META__.loaded = true;
+    try {
+      if (typeof window.dispatchEvent === 'function') {
+        window.dispatchEvent(new CustomEvent('dhi:phase3-formulas-loaded', { detail: { added: added, total: keys.length } }));
+      }
+    } catch (_) {}
+    return added;
+  }
+
+  window.__DHI_MERGE_PHASE3_RUNTIME__ = mergePhase3Runtime;
+
+  function renderProcessedDistinctNotice() {
+    var container = document.getElementById('resultsContainer') || document.querySelector('main');
+    if (!container) return;
+    var existing = document.getElementById('dhiV1059ProcessedDistinctGapNotice');
+    var selectedText = '';
+    var inp = document.getElementById('herbSearchInput');
+    if (inp && inp.value) selectedText += ' ' + inp.value;
+    var basket = document.getElementById('selectedHerbsList') || document.querySelector('[id*="selectedHerb"]');
+    if (basket) selectedText += ' ' + (basket.textContent || '');
+
+    var triggered = [];
+    var distinctMap = window.__DHI_PHASE3_FORMULA_META__.processedDistinct || {};
+    var fMeta = window.__DHI_PHASE3_FORMULA_META__.formulas || {};
+
+    // Check direct selection or formula expansion containing processed_distinct herb (e.g. 炙甘草)
+    var dKeys = Object.keys(distinctMap);
+    for (var i = 0; i < dKeys.length; i++) {
+      var dh = dKeys[i];
+      if (selectedText.indexOf(dh) !== -1) {
+        triggered.push({ herb: dh, viaFormula: null, info: distinctMap[dh] });
+      }
+    }
+    var fNames = Object.keys(fMeta);
+    for (var j = 0; j < fNames.length; j++) {
+      var fn = fNames[j];
+      if (selectedText.indexOf(fn) !== -1 && fMeta[fn].d) {
+        var fDKeys = Object.keys(fMeta[fn].d);
+        for (var k = 0; k < fDKeys.length; k++) {
+          var fdh = fDKeys[k];
+          triggered.push({ herb: fdh, viaFormula: fn, info: distinctMap[fdh] || { processing: fMeta[fn].d[fdh].p, base_herb: fMeta[fn].d[fdh].b, gap_label: '炮製品專屬資料缺口／待查' } });
+        }
+      }
+    }
+
+    if (triggered.length === 0) {
+      if (existing) existing.remove();
+      return;
+    }
+
+    // Deduplicate by herb
+    var seen = {};
+    var lines = [];
+    for (var t = 0; t < triggered.length; t++) {
+      var item = triggered[t];
+      var key = item.herb + '|' + (item.viaFormula || '');
+      if (seen[key]) continue;
+      seen[key] = true;
+      var srcLabel = item.viaFormula ? ('（由方劑「' + item.viaFormula + '」展開）') : '';
+      lines.push('• ' + item.herb + srcLabel + '：' + (item.info.gap_label || '炮製品專屬資料缺口／待查') + '（炮製：' + (item.info.processing || '炮製品') + '｜基原：' + (item.info.base_herb || '-') + '；依規則不以生品資料靜默替代）');
+    }
+
+    if (!existing) {
+      existing = document.createElement('div');
+      existing.id = 'dhiV1059ProcessedDistinctGapNotice';
+      existing.setAttribute('role', 'status');
+      existing.style.cssText = 'margin:12px auto;max-width:1148px;padding:12px 16px;border-radius:16px;background:#ffffff;border:1.5px solid #cfe3dc;color:#123524;font-size:13px;line-height:1.6;';
+      container.insertBefore(existing, container.firstChild);
+    }
+    existing.innerHTML = '<strong style="color:#0f766e;">炮製品專屬資料提示（不靜默替代）：</strong><br>' + lines.join('<br>');
+  }
+
+  function loadPhase3Json() {
+    if (typeof fetch !== 'function') return;
+    fetch('./phase3_fangji_runtime_v1059.json', { cache: 'no-cache' })
+      .then(function (resp) { return resp.ok ? resp.json() : null; })
+      .then(function (data) {
+        if (data) {
+          mergePhase3Runtime(data);
+          renderProcessedDistinctNotice();
+        }
+      })
+      .catch(function () {});
+  }
+
+  function boot() {
+    loadPhase3Json();
+    if (typeof MutationObserver !== 'undefined' && document.body) {
+      var timer = null;
+      new MutationObserver(function () {
+        if (timer) return;
+        timer = setTimeout(function () {
+          timer = null;
+          renderProcessedDistinctNotice();
+        }, 120);
+      }).observe(document.body, { childList: true, subtree: true });
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+})();
+</script>
 </body>
 </html>
