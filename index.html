@@ -636,7 +636,7 @@ html[data-dhi-legacy="true"] #dhiV1048BackTopBtn {
   display: none !important;
 }
 html[data-dhi-legacy="true"] .dhi-v1048-hidden-tool {
-  display: inline-flex !important;
+  display: inline-flex;
 }
 @media print {
   #dhiV1048BackTopBtn, .dhi-v1048-toolbox-bar { display: none !important; }
@@ -2226,17 +2226,25 @@ footer a {
             <span id="herbBasketCount" class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">已選 0 項</span>
           </div>
 
-          <!-- Large Friendly Search Input + Voice Input -->
-          <div class="relative">
+          <!-- Large Friendly Search Input + Voice Input + Categorized Dropdown Toggle (v12) -->
+          <div class="relative dhi-v12-input-wrap" data-dd-wrap="herb">
             <i data-lucide="search" class="w-4 h-4 text-emerald-600 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
             <input type="text" id="herbSearchInput" autocomplete="off"
-                   placeholder="點這裡輸入或用語音說：當歸、丹參、葡萄柚、大蒜、人參..."
-                   class="w-full pl-10 pr-11 py-2.5 text-sm sm:text-base border-2 border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition" />
-            <button type="button" id="herbVoiceBtn" data-sound="voice" title="語音輸入中藥或保健品名稱"
-                    class="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-emerald-700 hover:bg-emerald-50 transition" aria-label="語音輸入中藥名稱">
-              <i data-lucide="mic" class="w-4 h-4"></i>
-            </button>
-            <div id="herbSuggestions" class="hidden absolute z-20 left-0 right-0 mt-1 bg-white border border-slate-200 rounded-xl shadow-xl max-h-60 overflow-y-auto scrollbar-thin divide-y divide-slate-100"></div>
+                   role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="herbSuggestions"
+                   placeholder="點這裡輸入或點右側箭頭選分類：當歸、丹參、十全濟陰丸..."
+                   class="w-full pl-10 pr-24 py-2.5 text-sm sm:text-base border-2 border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition dhi-v12-search-input" />
+            <div class="dhi-v12-input-actions">
+              <button type="button" id="herbVoiceBtn" data-sound="voice" title="語音輸入中藥或保健品名稱"
+                      class="p-1.5 rounded-lg text-emerald-700 hover:bg-emerald-50 transition dhi-v12-voice-btn" aria-label="語音輸入中藥名稱">
+                <i data-lucide="mic" class="w-4 h-4"></i>
+              </button>
+              <button type="button" id="herbDropdownToggleBtn" title="展開或收合中藥分類下拉選單"
+                      aria-label="展開或收合中藥分類下拉選單" aria-expanded="false" aria-controls="herbSuggestions"
+                      class="dhi-v12-dd-toggle dhi-v12-dd-toggle-herb">
+                <span class="dhi-v12-chevron" aria-hidden="true">▾</span>
+              </button>
+            </div>
+            <div id="herbSuggestions" role="listbox" aria-label="中藥分類清單" class="hidden dhi-v12-cat-dropdown dhi-v12-cat-dropdown-herb absolute z-40 left-0 right-0 mt-1 bg-white border border-slate-200 rounded-xl shadow-xl overflow-y-auto scrollbar-thin"></div>
           </div>
 
           <!-- One-Tap Everyday Chips (No typing required!) -->
@@ -2280,17 +2288,25 @@ footer a {
             <span id="drugBasketCount" class="text-xs font-bold px-2.5 py-1 rounded-full bg-sky-50 text-sky-700 border border-sky-200 shrink-0">已選 0 項</span>
           </div>
 
-          <!-- Large Friendly Search Input + Voice Input -->
-          <div class="relative">
+          <!-- Large Friendly Search Input + Voice Input + Categorized Dropdown Toggle (v12) -->
+          <div class="relative dhi-v12-input-wrap" data-dd-wrap="drug">
             <i data-lucide="search" class="w-4 h-4 text-sky-600 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
             <input type="text" id="drugSearchInput" autocomplete="off"
-                   placeholder="輸入或用語音說藥名：Warfarin、阿斯匹靈、伯基、脈優..."
-                   class="w-full pl-10 pr-11 py-2.5 text-sm sm:text-base border-2 border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition" />
-            <button type="button" id="drugVoiceBtn" data-sound="voice" title="語音輸入西藥名稱"
-                    class="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-sky-700 hover:bg-sky-50 transition" aria-label="語音輸入西藥名稱">
-              <i data-lucide="mic" class="w-4 h-4"></i>
-            </button>
-            <div id="drugSuggestions" class="hidden absolute z-20 left-0 right-0 mt-1 bg-white border border-slate-200 rounded-xl shadow-xl max-h-60 overflow-y-auto scrollbar-thin divide-y divide-slate-100"></div>
+                   role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="drugSuggestions"
+                   placeholder="輸入或點右側箭頭選分類：Warfarin、阿斯匹靈、伯基、脈優..."
+                   class="w-full pl-10 pr-24 py-2.5 text-sm sm:text-base border-2 border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition dhi-v12-search-input" />
+            <div class="dhi-v12-input-actions">
+              <button type="button" id="drugVoiceBtn" data-sound="voice" title="語音輸入西藥名稱"
+                      class="p-1.5 rounded-lg text-sky-700 hover:bg-sky-50 transition dhi-v12-voice-btn" aria-label="語音輸入西藥名稱">
+                <i data-lucide="mic" class="w-4 h-4"></i>
+              </button>
+              <button type="button" id="drugDropdownToggleBtn" title="展開或收合西藥分類下拉選單"
+                      aria-label="展開或收合西藥分類下拉選單" aria-expanded="false" aria-controls="drugSuggestions"
+                      class="dhi-v12-dd-toggle dhi-v12-dd-toggle-drug">
+                <span class="dhi-v12-chevron" aria-hidden="true">▾</span>
+              </button>
+            </div>
+            <div id="drugSuggestions" role="listbox" aria-label="西藥分類清單" class="hidden dhi-v12-cat-dropdown dhi-v12-cat-dropdown-drug absolute z-40 left-0 right-0 mt-1 bg-white border border-slate-200 rounded-xl shadow-xl overflow-y-auto scrollbar-thin"></div>
           </div>
 
           <!-- One-Tap Everyday Western Drugs (No typing required!) -->
@@ -8057,14 +8073,14 @@ function fetchPairDetailAll_(herbName, drugName) {
         if (!which || which === 'herb' || which === 'herbSearchInput') {
           clearTimeout(__herbSuggestTimer);
           __herbSuggestTimer = null;
-          const hs = document.getElementById('herbSuggestions');
-          if (hs) hs.classList.add('hidden');
+          if (typeof window.__dhiV12CloseDropdown === 'function') window.__dhiV12CloseDropdown('herb');
+          else { const hs = document.getElementById('herbSuggestions'); if (hs) hs.classList.add('hidden'); }
         }
         if (!which || which === 'drug' || which === 'drugSearchInput') {
           clearTimeout(__drugSuggestTimer);
           __drugSuggestTimer = null;
-          const ds = document.getElementById('drugSuggestions');
-          if (ds) ds.classList.add('hidden');
+          if (typeof window.__dhiV12CloseDropdown === 'function') window.__dhiV12CloseDropdown('drug');
+          else { const ds = document.getElementById('drugSuggestions'); if (ds) ds.classList.add('hidden'); }
         }
       };
       herbInput.addEventListener('focus', () => {
@@ -8092,13 +8108,15 @@ function fetchPairDetailAll_(herbName, drugName) {
         __drugSuggestTimer = setTimeout(() => renderSuggestions('drug', drugInput.value), 90);
       });
 
-      // Click outside to close suggestion dropdowns
+      // Click outside to close suggestion dropdowns (v12: respect toggle buttons & sync aria-expanded)
       document.addEventListener('click', (e) => {
-        if (!e.target.closest('#herbSearchInput') && !e.target.closest('#herbSuggestions') && !e.target.closest('#herbCatFilters')) {
-          document.getElementById('herbSuggestions').classList.add('hidden');
+        if (!e.target.closest('#herbSearchInput') && !e.target.closest('#herbSuggestions') && !e.target.closest('#herbCatFilters') && !e.target.closest('#herbDropdownToggleBtn')) {
+          if (typeof window.__dhiV12CloseDropdown === 'function') window.__dhiV12CloseDropdown('herb');
+          else document.getElementById('herbSuggestions').classList.add('hidden');
         }
-        if (!e.target.closest('#drugSearchInput') && !e.target.closest('#drugSuggestions') && !e.target.closest('#drugCatFilters')) {
-          document.getElementById('drugSuggestions').classList.add('hidden');
+        if (!e.target.closest('#drugSearchInput') && !e.target.closest('#drugSuggestions') && !e.target.closest('#drugCatFilters') && !e.target.closest('#drugDropdownToggleBtn')) {
+          if (typeof window.__dhiV12CloseDropdown === 'function') window.__dhiV12CloseDropdown('drug');
+          else document.getElementById('drugSuggestions').classList.add('hidden');
         }
       });
 
@@ -8116,7 +8134,8 @@ function fetchPairDetailAll_(herbName, drugName) {
             state.selectedDrugs.add(name);
             drugInput.value = '';
           }
-          document.getElementById(id).classList.add('hidden');
+          if (typeof window.__dhiV12CloseDropdown === 'function') window.__dhiV12CloseDropdown(type);
+          else document.getElementById(id).classList.add('hidden');
           renderSelectedBaskets();
           renderResults();
         });
@@ -21877,56 +21896,158 @@ function fetchPairDetailAll_(herbName, drugName) {
   if (window.__DHI_UI_V1048_READY__) return;
   window.__DHI_UI_V1048_READY__ = true;
   if (window.DHI_UI_V1045_META) {
-    window.DHI_UI_V1045_META.version = 'v10.48';
+    window.DHI_UI_V1045_META.version = 'v10.59';
     window.DHI_UI_V1045_META.toolboxSmartFilter = true;
+    window.DHI_UI_V1045_META.toolboxGroupedV11 = true;
     window.DHI_UI_V1045_META.floatingBackToQuery = true;
   }
 
-  var CAT_MAP = {
-    clinical: [
-      'sbarConsultBtn', 'dipsClinicalBtn', 'organGuardBtn', 'anticoagQuickCardBtn',
-      'threeAxisSoapBtn', 'popModifierBtn', 'tcmNatureDupBtn', 'formulationDoseBtn'
-    ],
-    output: [
-      'patientCounselingBtn', 'dosingTimelineBtn', 'dosingScheduleBtn',
-      'exportAuditPrintBtn', 'exportFilteredCsvBtn', 'citationExportBtn', 'qrShareBtn'
-    ],
-    cases: [
-      'saveBookmarkBtn', 'bookmarksToggleBtn', 'multiCaseWorkspaceBtn',
-      'shareQueryUrlBtn', 'interventionLogBtn', 'clearAllBtn'
-    ],
-    quality: [
-      'dataQualityBtn', 'riskHotspotToggleBtn', 'litTrendChartBtn',
-      'rubricTwDbBtn', 'keyboardShortcutsBtn'
-    ]
-  };
-
-  function getCategoryForBtn(id) {
-    var keys = Object.keys(CAT_MAP);
-    for (var i = 0; i < keys.length; i++) {
-      if (CAT_MAP[keys[i]].indexOf(id) !== -1) return keys[i];
+  var GROUP_DEFS = [
+    {
+      key: 'clinical',
+      icon: '🩺',
+      label: '臨床評估',
+      ids: [
+        'organGuardBtn',
+        'anticoagQuickCardBtn',
+        'tcmNatureDupBtn',
+        'formulationDoseBtn',
+        'dipsClinicalBtn',
+        'popModifierBtn',
+        'threeAxisSoapBtn',
+        'dosingTimelineBtn',
+        'dosingScheduleBtn',
+        'sbarConsultBtn'
+      ]
+    },
+    {
+      key: 'output',
+      icon: '📄',
+      label: '衛教與輸出',
+      ids: [
+        'patientCounselingBtn',
+        'exportAuditPrintBtn',
+        'exportFilteredCsvBtn',
+        'citationExportBtn',
+        'qrShareBtn',
+        'shareQueryUrlBtn'
+      ]
+    },
+    {
+      key: 'cases',
+      icon: '📚',
+      label: '書籤與個案',
+      ids: [
+        'saveBookmarkBtn',
+        'bookmarksToggleBtn',
+        'interventionLogBtn',
+        'multiCaseWorkspaceBtn',
+        'clearAllBtn'
+      ]
+    },
+    {
+      key: 'quality',
+      icon: '📊',
+      label: '品質與基準',
+      ids: [
+        'dataQualityBtn',
+        'litTrendChartBtn',
+        'rubricTwDbBtn',
+        'riskHotspotToggleBtn',
+        'keyboardShortcutsBtn'
+      ]
     }
-    return 'clinical';
-  }
+  ];
+
+  var EXTRA_SEARCH_ALIASES = {
+    clearAllBtn: '重新查詢 清空 清除 reset clear'
+  };
 
   function mountToolboxFilter() {
     var drawer = document.querySelector('.dhi-v1047-toolbox-drawer');
     if (!drawer || drawer.querySelector('.dhi-v1048-toolbox-bar')) return;
 
-    var buttons = Array.prototype.slice.call(drawer.querySelectorAll(':scope > button'));
-    buttons.forEach(function(b) {
-      b.setAttribute('data-dhi-tool-cat', getCategoryForBtn(b.id || ''));
+    var rawButtons = Array.prototype.slice.call(drawer.querySelectorAll(':scope > button'));
+    var btnById = {};
+    var usedSet = {};
+    rawButtons.forEach(function(b) {
+      if (b.id) btnById[b.id] = b;
+    });
+
+    var groupsWrap = document.createElement('div');
+    groupsWrap.className = 'dhi-v11-groups-wrap';
+
+    var groupStates = [];
+    var allOrderedButtons = [];
+
+    GROUP_DEFS.forEach(function(gDef) {
+      var groupBtns = [];
+      gDef.ids.forEach(function(id) {
+        var b = btnById[id];
+        if (b && !usedSet[id]) {
+          usedSet[id] = true;
+          groupBtns.push(b);
+        }
+      });
+      groupStates.push({
+        def: gDef,
+        buttons: groupBtns
+      });
+    });
+
+    // Safety fallback: append any unmapped direct button into clinical group so zero tools are ever lost
+    rawButtons.forEach(function(b) {
+      var bid = b.id || '';
+      if (!bid || !usedSet[bid]) {
+        groupStates[0].buttons.push(b);
+        if (bid) usedSet[bid] = true;
+      }
+    });
+
+    groupStates.forEach(function(gs) {
+      var section = document.createElement('section');
+      section.className = 'dhi-v11-tool-group';
+      section.setAttribute('data-group-cat', gs.def.key);
+      section.setAttribute('aria-label', gs.def.label);
+
+      var header = document.createElement('div');
+      header.className = 'dhi-v11-group-header';
+      header.innerHTML =
+        '<span class="dhi-v11-group-title">' + gs.def.icon + ' ' + gs.def.label + '</span>' +
+        '<span class="dhi-v11-group-count" data-group-count="' + gs.def.key + '">' + gs.buttons.length + ' 項</span>';
+
+      var grid = document.createElement('div');
+      grid.className = 'dhi-v11-group-grid';
+
+      gs.buttons.forEach(function(b) {
+        b.setAttribute('data-dhi-tool-cat', gs.def.key);
+        b.classList.add('dhi-v11-tool-chip');
+        grid.appendChild(b);
+        allOrderedButtons.push(b);
+      });
+
+      section.appendChild(header);
+      section.appendChild(grid);
+      groupsWrap.appendChild(section);
+
+      gs.section = section;
+      gs.countEl = header.querySelector('.dhi-v11-group-count');
+      gs.total = gs.buttons.length;
     });
 
     var bar = document.createElement('div');
     bar.className = 'dhi-v1048-toolbox-bar';
+    var pillsHtml =
+      '<button type="button" class="dhi-v1048-cat-pill is-active" data-cat="all" role="tab" aria-selected="true">全部（' + allOrderedButtons.length + '）</button>';
+    groupStates.forEach(function(gs) {
+      pillsHtml +=
+        '<button type="button" class="dhi-v1048-cat-pill" data-cat="' + gs.def.key + '" role="tab" aria-selected="false">' +
+          gs.def.icon + ' ' + gs.def.label + '（' + gs.total + '）' +
+        '</button>';
+    });
     bar.innerHTML =
       '<div class="dhi-v1048-cat-pills" role="tablist" aria-label="臨床工具分類">' +
-        '<button type="button" class="dhi-v1048-cat-pill is-active" data-cat="all">全部（' + buttons.length + '）</button>' +
-        '<button type="button" class="dhi-v1048-cat-pill" data-cat="clinical">🩺 臨床評估</button>' +
-        '<button type="button" class="dhi-v1048-cat-pill" data-cat="output">📄 衛教與輸出</button>' +
-        '<button type="button" class="dhi-v1048-cat-pill" data-cat="cases">📚 書籤與個案</button>' +
-        '<button type="button" class="dhi-v1048-cat-pill" data-cat="quality">📊 品質與基準</button>' +
+        pillsHtml +
       '</div>' +
       '<input type="search" id="dhiV1048ToolSearch" class="dhi-v1048-search-input" placeholder="🔍 搜尋工具（如 SBAR、抗凝血、CSV）" aria-label="搜尋臨床工具" />';
 
@@ -21935,6 +22056,7 @@ function fetchPairDetailAll_(herbName, drugName) {
     emptyHint.textContent = '找不到符合的工具，按 Esc 可清除搜尋關鍵字。';
 
     drawer.insertBefore(bar, drawer.firstChild);
+    drawer.appendChild(groupsWrap);
     drawer.appendChild(emptyHint);
 
     var activeCat = 'all';
@@ -21942,20 +22064,36 @@ function fetchPairDetailAll_(herbName, drugName) {
 
     function applyFilter() {
       var q = (searchInput && searchInput.value ? searchInput.value : '').trim().toLowerCase();
-      var visible = 0;
-      buttons.forEach(function(b) {
-        var cat = b.getAttribute('data-dhi-tool-cat') || 'clinical';
-        var hay = ((b.textContent || '') + ' ' + (b.getAttribute('title') || '')).toLowerCase();
-        var catOk = (activeCat === 'all' || cat === activeCat);
-        var qOk = (!q || hay.indexOf(q) !== -1);
-        if (catOk && qOk) {
-          b.classList.remove('dhi-v1048-hidden-tool');
-          visible++;
+      var totalVisible = 0;
+
+      groupStates.forEach(function(gs) {
+        var groupCatOk = (activeCat === 'all' || gs.def.key === activeCat);
+        var groupVisible = 0;
+
+        gs.buttons.forEach(function(b) {
+          var aliasTxt = EXTRA_SEARCH_ALIASES[b.id] || '';
+          var hay = ((b.textContent || '') + ' ' + (b.getAttribute('title') || '') + ' ' + (b.id || '') + ' ' + gs.def.label + ' ' + aliasTxt).toLowerCase();
+          var qOk = (!q || hay.indexOf(q) !== -1);
+          if (groupCatOk && qOk) {
+            b.classList.remove('dhi-v1048-hidden-tool');
+            groupVisible++;
+            totalVisible++;
+          } else {
+            b.classList.add('dhi-v1048-hidden-tool');
+          }
+        });
+
+        if (groupVisible > 0) {
+          gs.section.classList.remove('dhi-v1048-hidden-tool');
+          if (gs.countEl) {
+            gs.countEl.textContent = q ? (groupVisible + ' / ' + gs.total + ' 項') : (gs.total + ' 項');
+          }
         } else {
-          b.classList.add('dhi-v1048-hidden-tool');
+          gs.section.classList.add('dhi-v1048-hidden-tool');
         }
       });
-      if (visible === 0) emptyHint.classList.remove('dhi-v1048-hidden-tool');
+
+      if (totalVisible === 0) emptyHint.classList.remove('dhi-v1048-hidden-tool');
       else emptyHint.classList.add('dhi-v1048-hidden-tool');
     }
 
@@ -21964,7 +22102,9 @@ function fetchPairDetailAll_(herbName, drugName) {
       if (!pill) return;
       activeCat = pill.getAttribute('data-cat') || 'all';
       bar.querySelectorAll('.dhi-v1048-cat-pill').forEach(function(p) {
-        p.classList.toggle('is-active', p === pill);
+        var isAct = (p === pill);
+        p.classList.toggle('is-active', isAct);
+        p.setAttribute('aria-selected', isAct ? 'true' : 'false');
       });
       applyFilter();
     });
@@ -21978,6 +22118,8 @@ function fetchPairDetailAll_(herbName, drugName) {
         }
       });
     }
+
+    applyFilter();
   }
 
   function mountBackToQueryBtn() {
@@ -24143,6 +24285,1107 @@ function fetchPairDetailAll_(herbName, drugName) {
     document.addEventListener('DOMContentLoaded', boot);
   } else {
     boot();
+  }
+})();
+</script>
+
+
+<style id="dhi-ui-v1059-v11-toolbox-grouped-css">
+/* v11 Grouped Clinical Toolbox (26 tools in 4 categories: 10/6/5/5, v3 palette) */
+html:not([data-dhi-legacy="true"]) .dhi-v1047-toolbox-drawer {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  padding: 14px 16px;
+  background: #f8fbfa;
+  border: 1px solid #d5e6e0;
+  border-radius: 14px;
+  box-sizing: border-box;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+html:not([data-dhi-legacy="true"]) .dhi-v1048-toolbox-bar {
+  padding-bottom: 10px;
+  margin-bottom: 2px;
+  border-bottom: 1px solid #d5e6e0;
+  gap: 8px;
+}
+html:not([data-dhi-legacy="true"]) .dhi-v1048-cat-pill {
+  background: #ffffff;
+  border: 1px solid #cfe3dc;
+  color: #123524;
+  font-weight: 600;
+  padding: 5px 11px;
+}
+html:not([data-dhi-legacy="true"]) .dhi-v1048-cat-pill:hover {
+  border-color: #0f766e;
+  color: #0f766e;
+  background: #eef7f4;
+}
+html:not([data-dhi-legacy="true"]) .dhi-v1048-cat-pill.is-active {
+  background: #123524;
+  border-color: #123524;
+  color: #ffffff;
+}
+html:not([data-dhi-legacy="true"]) .dhi-v1048-search-input {
+  border: 1px solid #bfd7cf;
+  background: #ffffff;
+  color: #123524;
+}
+html:not([data-dhi-legacy="true"]) .dhi-v1048-search-input:focus {
+  border-color: #0f766e;
+  box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.16);
+}
+.dhi-v11-groups-wrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-sizing: border-box;
+}
+.dhi-v11-tool-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #dfeee9;
+  box-sizing: border-box;
+}
+.dhi-v11-tool-group:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+.dhi-v11-group-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 11px;
+  background: #eef7f4;
+  border-left: 3.5px solid #0f766e;
+  border-radius: 8px;
+  color: #123524;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+.dhi-v11-group-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.dhi-v11-group-count {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #0f766e;
+  background: #ffffff;
+  border: 1px solid #cfe3dc;
+  border-radius: 999px;
+  padding: 1px 8px;
+  white-space: nowrap;
+}
+.dhi-v11-group-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(172px, 1fr));
+  gap: 8px;
+  width: 100%;
+  box-sizing: border-box;
+}
+html:not([data-dhi-legacy="true"]) .dhi-v11-group-grid > button.dhi-v11-tool-chip {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 6px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 36px !important;
+  margin: 0 !important;
+  padding: 7px 10px !important;
+  border-radius: 9px !important;
+  border: 1px solid #cfe3dc !important;
+  background: #ffffff !important;
+  color: #123524 !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  line-height: 1.3 !important;
+  text-align: left !important;
+  white-space: normal !important;
+  word-break: break-word !important;
+  box-shadow: 0 1px 2px rgba(18, 53, 36, 0.04) !important;
+  transition: border-color 0.14s ease, background 0.14s ease, transform 0.14s ease, box-shadow 0.14s ease !important;
+  box-sizing: border-box !important;
+}
+html:not([data-dhi-legacy="true"]) .dhi-v11-group-grid > button.dhi-v11-tool-chip:hover {
+  border-color: #0f766e !important;
+  background: #f2faf7 !important;
+  color: #0b4f4a !important;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgba(15, 118, 110, 0.10) !important;
+}
+html:not([data-dhi-legacy="true"]) .dhi-v11-group-grid > button#clearAllBtn.dhi-v11-tool-chip {
+  border-color: #e7cfd4 !important;
+  color: #9f1239 !important;
+}
+html:not([data-dhi-legacy="true"]) .dhi-v11-group-grid > button#clearAllBtn.dhi-v11-tool-chip:hover {
+  border-color: #be123c !important;
+  background: #fff1f2 !important;
+  color: #881337 !important;
+}
+html[data-dhi-theme="dark"] .dhi-v1047-toolbox-drawer,
+html.dark .dhi-v1047-toolbox-drawer {
+  background: #0f1f1a;
+  border-color: #234238;
+}
+html[data-dhi-theme="dark"] .dhi-v11-group-header,
+html.dark .dhi-v11-group-header {
+  background: #162e27;
+  color: #d9f2ea;
+  border-left-color: #2dd4bf;
+}
+html[data-dhi-theme="dark"] .dhi-v11-group-count,
+html.dark .dhi-v11-group-count {
+  background: #0f1f1a;
+  border-color: #2a4d42;
+  color: #5eead4;
+}
+html[data-dhi-theme="dark"] .dhi-v11-group-grid > button.dhi-v11-tool-chip,
+html.dark .dhi-v11-group-grid > button.dhi-v11-tool-chip {
+  background: #132620 !important;
+  border-color: #25453b !important;
+  color: #e2f5ee !important;
+}
+html[data-dhi-theme="dark"] .dhi-v11-group-grid > button.dhi-v11-tool-chip:hover,
+html.dark .dhi-v11-group-grid > button.dhi-v11-tool-chip:hover {
+  background: #1a352c !important;
+  border-color: #2dd4bf !important;
+  color: #ffffff !important;
+}
+@media (max-width: 640px) {
+  html:not([data-dhi-legacy="true"]) .dhi-v1047-toolbox-drawer {
+    padding: 10px 10px;
+    gap: 8px;
+  }
+  html:not([data-dhi-legacy="true"]) .dhi-v1048-toolbox-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  html:not([data-dhi-legacy="true"]) .dhi-v1048-search-input {
+    width: 100%;
+    min-width: 0;
+    flex: 1 1 auto;
+    box-sizing: border-box;
+  }
+  .dhi-v11-group-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  html:not([data-dhi-legacy="true"]) .dhi-v11-group-grid > button.dhi-v11-tool-chip {
+    padding: 7px 8px !important;
+    font-size: 12px !important;
+    min-height: 38px !important;
+  }
+}
+@media (max-width: 340px) {
+  .dhi-v11-group-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+html:not([data-dhi-legacy="true"]) .dhi-v11-group-grid > button.dhi-v11-tool-chip.dhi-v1048-hidden-tool,
+html:not([data-dhi-legacy="true"]) .dhi-v11-tool-group.dhi-v1048-hidden-tool,
+.dhi-v1048-empty-hint.dhi-v1048-hidden-tool {
+  display: none !important;
+}
+</style>
+
+<!-- v10.59 v12: Categorized Herb & Drug Dropdown Menus (Zero-Regression Layer) -->
+<style id="dhi-ui-v1059-v12-cat-dropdown-css">
+  .dhi-v12-input-wrap {
+    position: relative;
+  }
+  .dhi-v12-search-input {
+    padding-right: 88px !important;
+  }
+  .dhi-v12-input-actions {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    z-index: 3;
+  }
+  .dhi-v12-voice-btn {
+    width: 34px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+  }
+  .dhi-v12-dd-toggle {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    min-height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #123524;
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+  .dhi-v12-dd-toggle-herb:hover,
+  .dhi-v12-dd-toggle-herb[aria-expanded="true"] {
+    background: #eef7f4;
+    border-color: #0f766e;
+    color: #0f766e;
+  }
+  .dhi-v12-dd-toggle-drug {
+    color: #0c4a6e;
+  }
+  .dhi-v12-dd-toggle-drug:hover,
+  .dhi-v12-dd-toggle-drug[aria-expanded="true"] {
+    background: #f0f9ff;
+    border-color: #0284c7;
+    color: #0369a1;
+  }
+  .dhi-v12-chevron {
+    display: inline-block;
+    transition: transform 0.18s ease;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .dhi-v12-dd-toggle[aria-expanded="true"] .dhi-v12-chevron {
+    transform: rotate(180deg);
+  }
+
+  .dhi-v12-cat-dropdown {
+    position: absolute;
+    z-index: 45;
+    left: 0;
+    right: 0;
+    top: calc(100% + 4px);
+    max-height: min(62vh, 390px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 14px;
+    box-shadow: 0 14px 34px rgba(15, 23, 42, 0.14);
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+  }
+  .dhi-v12-cat-dropdown.hidden {
+    display: none !important;
+  }
+  .dhi-v12-dd-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 12px;
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 11px;
+    color: #475569;
+  }
+  .dhi-v12-dd-topbar-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .dhi-v12-dd-mini-btn {
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #334155;
+    border-radius: 6px;
+    padding: 2px 7px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .dhi-v12-dd-mini-btn:hover {
+    background: #eef7f4;
+    border-color: #0f766e;
+    color: #0f766e;
+  }
+
+  .dhi-v12-dd-group {
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .dhi-v12-dd-group:last-child {
+    border-bottom: none;
+  }
+  .dhi-v12-dd-group-hdr {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 12px;
+    border: none;
+    border-bottom: 1px solid #e2e8f0;
+    background: #eef7f4;
+    color: #123524;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    box-sizing: border-box;
+  }
+  .dhi-v12-cat-dropdown-drug .dhi-v12-dd-group-hdr {
+    background: #f0f9ff;
+    color: #0c4a6e;
+  }
+  .dhi-v12-dd-group-hdr:hover {
+    filter: brightness(0.97);
+  }
+  .dhi-v12-dd-group-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+  .dhi-v12-dd-group-count {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: rgba(15, 118, 110, 0.12);
+    color: #0f766e;
+  }
+  .dhi-v12-cat-dropdown-drug .dhi-v12-dd-group-count {
+    background: rgba(2, 132, 199, 0.12);
+    color: #0369a1;
+  }
+  .dhi-v12-dd-group-arrow {
+    font-size: 12px;
+    color: #64748b;
+    flex-shrink: 0;
+  }
+  .dhi-v12-dd-group-body {
+    background: #ffffff;
+  }
+  .dhi-v12-dd-group-body.is-collapsed {
+    display: none;
+  }
+
+  .dhi-v12-dd-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 12px;
+    border: none;
+    border-bottom: 1px solid #f1f5f9;
+    background: #ffffff;
+    color: #1e293b;
+    font-size: 13.5px;
+    text-align: left;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: background-color 0.12s ease;
+  }
+  .dhi-v12-dd-item:last-child {
+    border-bottom: none;
+  }
+  .dhi-v12-dd-item:hover,
+  .dhi-v12-dd-item.is-active {
+    background: #e6f4f1;
+    color: #123524;
+  }
+  .dhi-v12-cat-dropdown-drug .dhi-v12-dd-item:hover,
+  .dhi-v12-cat-dropdown-drug .dhi-v12-dd-item.is-active {
+    background: #e0f2fe;
+    color: #0c4a6e;
+  }
+  .dhi-v12-dd-item.is-active {
+    outline: 2px solid #0f766e;
+    outline-offset: -2px;
+  }
+  .dhi-v12-cat-dropdown-drug .dhi-v12-dd-item.is-active {
+    outline-color: #0284c7;
+  }
+  .dhi-v12-dd-item.is-selected {
+    background: #f8fafc;
+    color: #64748b;
+  }
+  .dhi-v12-dd-item-main {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+  .dhi-v12-dd-item-name {
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .dhi-v12-dd-item-sub {
+    font-size: 11.5px;
+    color: #0f766e;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 50%;
+  }
+  .dhi-v12-dd-item-sub.is-muted {
+    color: #94a3b8;
+  }
+  .dhi-v12-dd-item-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .dhi-v12-dd-badge-cnt {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: #ccfbf1;
+    color: #115e59;
+  }
+  .dhi-v12-dd-badge-p3 {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: #eef7f4;
+    color: #0f766e;
+    border: 1px solid #cce7df;
+  }
+  .dhi-v12-dd-badge-act {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #0f766e;
+  }
+  .dhi-v12-dd-badge-act.is-selected {
+    color: #059669;
+  }
+  .dhi-v12-dd-more-btn {
+    width: 100%;
+    padding: 8px 12px;
+    border: none;
+    border-top: 1px dashed #cbd5e1;
+    background: #f8fafc;
+    color: #0f766e;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+  }
+  .dhi-v12-cat-dropdown-drug .dhi-v12-dd-more-btn {
+    color: #0369a1;
+  }
+  .dhi-v12-dd-more-btn:hover {
+    background: #eef7f4;
+  }
+  .dhi-v12-dd-empty {
+    padding: 14px 12px;
+    font-size: 12.5px;
+    color: #64748b;
+    text-align: center;
+  }
+
+  @media (max-width: 640px) {
+    .dhi-v12-cat-dropdown {
+      max-height: 54vh;
+      border-radius: 12px;
+    }
+    .dhi-v12-dd-item {
+      padding: 9px 10px;
+      font-size: 13px;
+    }
+    .dhi-v12-dd-group-hdr {
+      padding: 8px 10px;
+      font-size: 12px;
+    }
+    .dhi-v12-dd-item-sub {
+      max-width: 42%;
+    }
+  }
+</style>
+<script id="dhi-ui-v1059-v12-cat-dropdown-js">
+(function() {
+  'use strict';
+
+  var HERB_GROUP_DEFS = [
+    { key: '方劑', icon: '🌿', label: '方劑' },
+    { key: '單味藥', icon: '🌱', label: '單味藥' },
+    { key: '成份', icon: '🧪', label: '成份' },
+    { key: '食品', icon: '🍊', label: '食品／保健品' }
+  ];
+
+  var DRUG_GROUP_DEFS = [
+    { key: '藥理類別', icon: '💊', label: '藥理類別' },
+    { key: '心血管／抗凝血', icon: '🫀', label: '心血管／抗凝血' },
+    { key: '內分泌／血糖', icon: '🩸', label: '內分泌／血糖' },
+    { key: '中樞／止痛', icon: '🧠', label: '中樞／止痛' },
+    { key: '腸胃／感染／其他', icon: '🦠', label: '腸胃／感染／其他' }
+  ];
+
+  var INITIAL_CHUNK = 40;
+  var MORE_CHUNK = 80;
+
+  var ddState = {
+    herb: { collapsed: {}, limits: {}, activeIdx: -1, lastQuery: null, lastFilter: null },
+    drug: { collapsed: {}, limits: {}, activeIdx: -1, lastQuery: null, lastFilter: null }
+  };
+
+  var cache = {
+    herbLen: -1,
+    herbGroups: null,
+    drugLen: -1,
+    drugGroups: null,
+    interLen: -1,
+    chimeiLen: -1,
+    herbCounts: new Map(),
+    drugCounts: new Map()
+  };
+
+  function getAllHerbsSafe() {
+    try { if (typeof ALL_HERBS !== 'undefined' && Array.isArray(ALL_HERBS)) return ALL_HERBS; } catch (_) {}
+    return Array.isArray(window.ALL_HERBS) ? window.ALL_HERBS : [];
+  }
+
+  function getAllDrugsSafe() {
+    try { if (typeof ALL_DRUGS !== 'undefined' && Array.isArray(ALL_DRUGS)) return ALL_DRUGS; } catch (_) {}
+    return Array.isArray(window.ALL_DRUGS) ? window.ALL_DRUGS : [];
+  }
+
+  function getStateSafe() {
+    try { if (typeof state !== 'undefined' && state) return state; } catch (_) {}
+    return window.state || null;
+  }
+
+  function escHtml(s) {
+    if (typeof escapeHtml === 'function') return escapeHtml(s);
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  function ensureInteractionCountMaps() {
+    var st = getStateSafe();
+    if (!st) return;
+    var iLen = Array.isArray(st.interactions) ? st.interactions.length : 0;
+    var cLen = Array.isArray(st.chimeiData) ? st.chimeiData.length : 0;
+    if (cache.interLen === iLen && cache.chimeiLen === cLen) return;
+
+    var hMap = new Map();
+    var dMap = new Map();
+    if (Array.isArray(st.interactions)) {
+      for (var i = 0; i < st.interactions.length; i++) {
+        var r = st.interactions[i];
+        if (r && r.herb) hMap.set(r.herb, (hMap.get(r.herb) || 0) + 1);
+        if (r && r.drug) dMap.set(r.drug, (dMap.get(r.drug) || 0) + 1);
+      }
+    }
+    if (Array.isArray(st.chimeiData)) {
+      for (var j = 0; j < st.chimeiData.length; j++) {
+        var c = st.chimeiData[j];
+        if (c && c.herb) hMap.set(c.herb, (hMap.get(c.herb) || 0) + 1);
+        if (c && c.drug) dMap.set(c.drug, (dMap.get(c.drug) || 0) + 1);
+      }
+    }
+    cache.herbCounts = hMap;
+    cache.drugCounts = dMap;
+    cache.interLen = iLen;
+    cache.chimeiLen = cLen;
+  }
+
+  function buildHerbGroups() {
+    var all = getAllHerbsSafe();
+    if (cache.herbGroups && cache.herbLen === all.length) return cache.herbGroups;
+
+    // Deduplicate by exact trimmed name; give 成份 / 食品 priority over 單味藥 when an item appears in both
+    var byName = new Map();
+    for (var i = 0; i < all.length; i++) {
+      var item = all[i];
+      if (!item || !item.name) continue;
+      var name = String(item.name).trim();
+      if (!name) continue;
+      var fg = item.filterGroup || item.category || '單味藥';
+      if (fg !== '方劑' && fg !== '單味藥' && fg !== '成份' && fg !== '食品') fg = '單味藥';
+      var isP3 = (item.category === '方劑（醫砭方劑大全）');
+      if (!byName.has(name)) {
+        byName.set(name, {
+          name: name,
+          group: fg,
+          category: item.category || fg,
+          isPhase3: isP3,
+          nameLow: name.toLowerCase(),
+          catLow: String(item.category || fg).toLowerCase()
+        });
+      } else {
+        var prev = byName.get(name);
+        if ((fg === '成份' || fg === '食品') && prev.group === '單味藥') {
+          prev.group = fg;
+          prev.category = item.category || fg;
+          prev.catLow = String(prev.category).toLowerCase();
+        }
+      }
+    }
+
+    var groups = {};
+    for (var g = 0; g < HERB_GROUP_DEFS.length; g++) groups[HERB_GROUP_DEFS[g].key] = [];
+    byName.forEach(function(rec) {
+      if (!groups[rec.group]) groups['單味藥'].push(rec);
+      else groups[rec.group].push(rec);
+    });
+
+    cache.herbLen = all.length;
+    cache.herbGroups = groups;
+    return groups;
+  }
+
+  function classifyDrugTo5Group(name, fg) {
+    if (fg === '類別') return '藥理類別';
+    if (fg === '心血管／抗凝血' || fg === '內分泌／血糖' || fg === '中樞／止痛' || fg === '腸胃／感染／其他') {
+      return fg;
+    }
+    var cls = '';
+    try {
+      if (typeof classifyWesternDrugUnified === 'function') cls = classifyWesternDrugUnified(name) || '';
+    } catch (_) {}
+    if (cls.indexOf('抗凝血') !== -1 || cls.indexOf('心血管') !== -1) return '心血管／抗凝血';
+    if (cls.indexOf('降血糖') !== -1 || cls.indexOf('內分泌') !== -1 || cls.indexOf('類固醇') !== -1) return '內分泌／血糖';
+    if (cls.indexOf('中樞') !== -1 || cls.indexOf('止痛') !== -1 || cls.indexOf('麻醉') !== -1) return '中樞／止痛';
+    return '腸胃／感染／其他';
+  }
+
+  function buildDrugGroups() {
+    var all = getAllDrugsSafe();
+    if (cache.drugGroups && cache.drugLen === all.length) return cache.drugGroups;
+
+    var byName = new Map();
+    for (var i = 0; i < all.length; i++) {
+      var item = all[i];
+      if (!item || !item.name) continue;
+      var name = String(item.name).trim();
+      if (!name) continue;
+      var fg = item.filterGroup || item.category || '直接藥名';
+      if (!byName.has(name)) {
+        var grp = classifyDrugTo5Group(name, fg);
+        var hb = '';
+        try {
+          if (typeof getHospitalBrandDisplay === 'function') hb = getHospitalBrandDisplay(name) || '-';
+        } catch (_) { hb = '-'; }
+        byName.set(name, {
+          name: name,
+          group: grp,
+          rawFilterGroup: fg,
+          category: item.category || grp,
+          hospitalBrand: hb,
+          nameLow: name.toLowerCase(),
+          catLow: String(item.category || grp).toLowerCase(),
+          hbLow: hb !== '-' ? hb.toLowerCase() : ''
+        });
+      }
+    }
+
+    var groups = {};
+    for (var g = 0; g < DRUG_GROUP_DEFS.length; g++) groups[DRUG_GROUP_DEFS[g].key] = [];
+    byName.forEach(function(rec) {
+      if (!groups[rec.group]) groups['腸胃／感染／其他'].push(rec);
+      else groups[rec.group].push(rec);
+    });
+
+    cache.drugLen = all.length;
+    cache.drugGroups = groups;
+    return groups;
+  }
+
+  function setAriaExpanded(type, expanded) {
+    var isHerb = (type === 'herb');
+    var input = document.getElementById(isHerb ? 'herbSearchInput' : 'drugSearchInput');
+    var btn = document.getElementById(isHerb ? 'herbDropdownToggleBtn' : 'drugDropdownToggleBtn');
+    var val = expanded ? 'true' : 'false';
+    if (input) input.setAttribute('aria-expanded', val);
+    if (btn) btn.setAttribute('aria-expanded', val);
+  }
+
+  function closeDropdown(type) {
+    var isHerb = (type === 'herb');
+    var box = document.getElementById(isHerb ? 'herbSuggestions' : 'drugSuggestions');
+    if (box) box.classList.add('hidden');
+    if (ddState[type]) ddState[type].activeIdx = -1;
+    setAriaExpanded(type, false);
+  }
+  window.__dhiV12CloseDropdown = closeDropdown;
+
+  function updateHerbCatFilterBadges() {
+    var groups = buildHerbGroups();
+    var total = 0;
+    for (var i = 0; i < HERB_GROUP_DEFS.length; i++) {
+      total += (groups[HERB_GROUP_DEFS[i].key] || []).length;
+    }
+    var container = document.getElementById('herbCatFilters');
+    if (!container) return;
+    var btns = container.querySelectorAll('.hcat-btn');
+    for (var b = 0; b < btns.length; b++) {
+      var k = btns[b].dataset.hcat;
+      if (k === '全部') btns[b].textContent = '全部 (' + total.toLocaleString() + ')';
+      else if (groups[k]) btns[b].textContent = k + ' (' + groups[k].length.toLocaleString() + ')';
+    }
+  }
+
+  function updateActiveHighlight(type) {
+    var isHerb = (type === 'herb');
+    var box = document.getElementById(isHerb ? 'herbSuggestions' : 'drugSuggestions');
+    if (!box) return;
+    var items = box.querySelectorAll('.dhi-v12-dd-item');
+    var idx = ddState[type].activeIdx;
+    for (var i = 0; i < items.length; i++) {
+      var active = (i === idx);
+      items[i].classList.toggle('is-active', active);
+      items[i].setAttribute('aria-selected', active ? 'true' : 'false');
+      if (active) {
+        try { items[i].scrollIntoView({ block: 'nearest' }); } catch (_) {}
+      }
+    }
+  }
+
+  function renderCategorizedDropdown(type, query) {
+    var isHerb = (type === 'herb');
+    var box = document.getElementById(isHerb ? 'herbSuggestions' : 'drugSuggestions');
+    if (!box) return;
+
+    ensureInteractionCountMaps();
+    var st = getStateSafe();
+    var rawKw = String(query || '').trim().toLowerCase();
+    var aliasRes = (typeof window.expandClinicalAliasQuery === 'function')
+      ? window.expandClinicalAliasQuery(type, rawKw)
+      : { kw: rawKw, canonical: '', matchedAlias: false };
+    var kw = rawKw;
+    var altKw = aliasRes && aliasRes.matchedAlias ? String(aliasRes.kw || '').toLowerCase() : '';
+    var catFilter = st ? (isHerb ? st.herbCatFilter : st.drugCatFilter) : '全部';
+
+    var stDd = ddState[type];
+    if (stDd.lastQuery !== kw || stDd.lastFilter !== catFilter) {
+      stDd.limits = {};
+      stDd.activeIdx = -1;
+      stDd.lastQuery = kw;
+      stDd.lastFilter = catFilter;
+    }
+
+    var defs = isHerb ? HERB_GROUP_DEFS : DRUG_GROUP_DEFS;
+    var groups = isHerb ? buildHerbGroups() : buildDrugGroups();
+    var selectedSet = st ? (isHerb ? st.selectedHerbs : st.selectedDrugs) : new Set();
+    var countMap = isHerb ? cache.herbCounts : cache.drugCounts;
+
+    var totalAll = 0;
+    var totalMatched = 0;
+    var renderedGroups = [];
+
+    for (var g = 0; g < defs.length; g++) {
+      var def = defs[g];
+      var list = groups[def.key] || [];
+      totalAll += list.length;
+
+      // Apply category pill filter if user clicked #herbCatFilters / #drugCatFilters
+      var filtered = [];
+      for (var i = 0; i < list.length; i++) {
+        var rec = list[i];
+        if (catFilter && catFilter !== '全部') {
+          if (isHerb) {
+            if (rec.group !== catFilter && rec.category !== catFilter) continue;
+          } else {
+            if (catFilter === '直接藥名') {
+              if (rec.rawFilterGroup !== '直接藥名') continue;
+            } else if (catFilter === '類別') {
+              if (rec.group !== '藥理類別') continue;
+            } else {
+              if (rec.group !== catFilter && rec.rawFilterGroup !== catFilter) continue;
+            }
+          }
+        }
+        if (kw) {
+          var directHit = rec.nameLow.indexOf(kw) !== -1 || rec.catLow.indexOf(kw) !== -1 || (rec.hbLow && rec.hbLow.indexOf(kw) !== -1);
+          var aliasHit = altKw && (rec.nameLow.indexOf(altKw) !== -1 || (rec.hbLow && rec.hbLow.indexOf(altKw) !== -1));
+          if (!directHit && !aliasHit) continue;
+        }
+        filtered.push(rec);
+      }
+
+      totalMatched += filtered.length;
+      if (filtered.length > 0) {
+        renderedGroups.push({ def: def, items: filtered, groupTotal: list.length });
+      }
+    }
+
+    var p3Meta = window.__DHI_PHASE3_FORMULA_META__ || {};
+    var p3Note = (isHerb && p3Meta.loaded) ? '（含醫砭方劑大全）' : '';
+
+    var topSummary = kw
+      ? '搜尋「' + escHtml(String(query || '').trim()) + '」命中 ' + totalMatched.toLocaleString() + ' / ' + totalAll.toLocaleString() + ' 項'
+      : (isHerb ? '中藥分類清單' : '西藥分類清單') + '：共 ' + totalMatched.toLocaleString() + ' 項' + p3Note;
+
+    var htmlParts = [];
+    htmlParts.push(
+      '<div class="dhi-v12-dd-topbar">' +
+        '<span>' + topSummary + '</span>' +
+        '<div class="dhi-v12-dd-topbar-actions">' +
+          (!kw ? '<button type="button" class="dhi-v12-dd-mini-btn" data-dd-action="expand-all" data-dd-type="' + type + '">全展開</button>' +
+                 '<button type="button" class="dhi-v12-dd-mini-btn" data-dd-action="collapse-all" data-dd-type="' + type + '">全收合</button>' : '') +
+        '</div>' +
+      '</div>'
+    );
+
+    if (renderedGroups.length === 0) {
+      htmlParts.push('<div class="dhi-v12-dd-empty">查無符合項目，請調整關鍵字或分類條件</div>');
+    } else {
+      for (var rg = 0; rg < renderedGroups.length; rg++) {
+        var grpObj = renderedGroups[rg];
+        var gKey = grpObj.def.key;
+        var items = grpObj.items;
+        var isCollapsed = kw ? false : !!stDd.collapsed[gKey];
+        var limit = stDd.limits[gKey] || INITIAL_CHUNK;
+        var shown = items.slice(0, limit);
+        var remaining = items.length - shown.length;
+        var countLabel = kw
+          ? items.length.toLocaleString() + ' / ' + grpObj.groupTotal.toLocaleString()
+          : items.length.toLocaleString();
+
+        htmlParts.push('<div class="dhi-v12-dd-group" data-dd-group="' + escHtml(gKey) + '">');
+        htmlParts.push(
+          '<button type="button" class="dhi-v12-dd-group-hdr" data-dd-toggle-group="' + escHtml(gKey) + '" data-dd-type="' + type + '" aria-expanded="' + (!isCollapsed ? 'true' : 'false') + '">' +
+            '<span class="dhi-v12-dd-group-title">' +
+              '<span>' + grpObj.def.icon + ' ' + escHtml(grpObj.def.label) + '</span>' +
+              '<span class="dhi-v12-dd-group-count">' + countLabel + '</span>' +
+            '</span>' +
+            '<span class="dhi-v12-dd-group-arrow" aria-hidden="true">' + (isCollapsed ? '▸' : '▾') + '</span>' +
+          '</button>'
+        );
+
+        htmlParts.push('<div class="dhi-v12-dd-group-body' + (isCollapsed ? ' is-collapsed' : '') + '">');
+        for (var s = 0; s < shown.length; s++) {
+          var m = shown[s];
+          var cnt = countMap.get(m.name) || 0;
+          var isSel = selectedSet && selectedSet.has(m.name);
+          var subHtml = '';
+          if (!isHerb) {
+            var hb = m.hospitalBrand || '-';
+            subHtml = '<span class="dhi-v12-dd-item-sub' + (hb === '-' ? ' is-muted' : '') + '">｜' + escHtml(hb) + '</span>';
+          }
+          htmlParts.push(
+            '<button type="button" role="option" aria-selected="false" data-pick-type="' + type + '" data-pick-name="' + escHtml(m.name) + '"' +
+              ' class="dhi-v12-dd-item' + (isSel ? ' is-selected' : '') + '">' +
+              '<span class="dhi-v12-dd-item-main">' +
+                '<span class="dhi-v12-dd-item-name">' + escHtml(m.name) + '</span>' +
+                subHtml +
+              '</span>' +
+              '<span class="dhi-v12-dd-item-meta">' +
+                (m.isPhase3 ? '<span class="dhi-v12-dd-badge-p3">方劑大全</span>' : '') +
+                (cnt > 0 ? '<span class="dhi-v12-dd-badge-cnt">' + cnt + ' 筆</span>' : '') +
+                '<span class="dhi-v12-dd-badge-act' + (isSel ? ' is-selected' : '') + '">' + (isSel ? '已加入' : '+ 加入') + '</span>' +
+              '</span>' +
+            '</button>'
+          );
+        }
+        if (remaining > 0) {
+          htmlParts.push(
+            '<button type="button" class="dhi-v12-dd-more-btn" data-dd-more-group="' + escHtml(gKey) + '" data-dd-type="' + type + '">' +
+              '顯示更多「' + escHtml(grpObj.def.label) + '」（尚有 ' + remaining.toLocaleString() + ' 筆）' +
+            '</button>'
+          );
+        }
+        htmlParts.push('</div></div>');
+      }
+    }
+
+    box.innerHTML = htmlParts.join('');
+    box.classList.remove('hidden');
+    setAriaExpanded(type, true);
+    if (stDd.activeIdx >= 0) updateActiveHighlight(type);
+  }
+
+  // Override global renderSuggestions so all existing callers (focus, input, cat pills, Phase 3 loader) use v12 grouped dropdown
+  window.renderSuggestions = renderCategorizedDropdown;
+  try {
+    if (typeof renderSuggestions === 'function') {
+      renderSuggestions = renderCategorizedDropdown;
+    }
+  } catch (_) {}
+
+  function bindDropdownControls(type) {
+    var isHerb = (type === 'herb');
+    var input = document.getElementById(isHerb ? 'herbSearchInput' : 'drugSearchInput');
+    var toggleBtn = document.getElementById(isHerb ? 'herbDropdownToggleBtn' : 'drugDropdownToggleBtn');
+    var box = document.getElementById(isHerb ? 'herbSuggestions' : 'drugSuggestions');
+    if (!input || !box) return;
+
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var isOpen = !box.classList.contains('hidden');
+        if (isOpen) {
+          closeDropdown(type);
+        } else {
+          // Close the other dropdown so only one is open at a time
+          closeDropdown(isHerb ? 'drug' : 'herb');
+          renderCategorizedDropdown(type, input.value);
+          if (window.__dhiSuppressFocusSuggest) window.__dhiSuppressFocusSuggest[type] = true;
+          try { input.focus({ preventScroll: true }); } catch (_) { try { input.focus(); } catch (__) {} }
+        }
+      });
+    }
+
+    // Internal dropdown actions: group collapse/expand, show-more, expand-all/collapse-all
+    box.addEventListener('click', function(e) {
+      var hdr = e.target.closest('[data-dd-toggle-group]');
+      if (hdr) {
+        e.preventDefault();
+        e.stopPropagation();
+        var gk = hdr.getAttribute('data-dd-toggle-group');
+        ddState[type].collapsed[gk] = !ddState[type].collapsed[gk];
+        renderCategorizedDropdown(type, input.value);
+        return;
+      }
+      var more = e.target.closest('[data-dd-more-group]');
+      if (more) {
+        e.preventDefault();
+        e.stopPropagation();
+        var mk = more.getAttribute('data-dd-more-group');
+        var cur = ddState[type].limits[mk] || INITIAL_CHUNK;
+        ddState[type].limits[mk] = cur + MORE_CHUNK;
+        var prevScroll = box.scrollTop;
+        renderCategorizedDropdown(type, input.value);
+        box.scrollTop = prevScroll;
+        return;
+      }
+      var act = e.target.closest('[data-dd-action]');
+      if (act) {
+        e.preventDefault();
+        e.stopPropagation();
+        var mode = act.getAttribute('data-dd-action');
+        var defs = isHerb ? HERB_GROUP_DEFS : DRUG_GROUP_DEFS;
+        for (var i = 0; i < defs.length; i++) {
+          ddState[type].collapsed[defs[i].key] = (mode === 'collapse-all');
+        }
+        renderCategorizedDropdown(type, input.value);
+      }
+    });
+
+    // Keyboard navigation: ArrowDown / ArrowUp / Enter / Escape
+    input.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        if (!box.classList.contains('hidden')) {
+          e.preventDefault();
+          closeDropdown(type);
+        }
+        return;
+      }
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (box.classList.contains('hidden')) {
+          renderCategorizedDropdown(type, input.value);
+        }
+        var items = box.querySelectorAll('.dhi-v12-dd-item');
+        if (!items.length) return;
+        var idx = ddState[type].activeIdx;
+        if (e.key === 'ArrowDown') {
+          idx = (idx + 1) % items.length;
+        } else {
+          idx = (idx <= 0) ? (items.length - 1) : (idx - 1);
+        }
+        ddState[type].activeIdx = idx;
+        updateActiveHighlight(type);
+        return;
+      }
+      if (e.key === 'Enter') {
+        if (!box.classList.contains('hidden')) {
+          var items2 = box.querySelectorAll('.dhi-v12-dd-item');
+          if (items2.length > 0) {
+            var targetIdx = ddState[type].activeIdx >= 0 ? ddState[type].activeIdx : 0;
+            var target = items2[targetIdx];
+            if (target) {
+              e.preventDefault();
+              target.click();
+            }
+          }
+        }
+      }
+    });
+  }
+
+  function initV12() {
+    bindDropdownControls('herb');
+    bindDropdownControls('drug');
+    updateHerbCatFilterBadges();
+
+    // Live refresh when Phase 3 runtime JSON finishes loading
+    window.addEventListener('dhi:phase3-formulas-loaded', function() {
+      cache.herbLen = -1;
+      cache.herbGroups = null;
+      updateHerbCatFilterBadges();
+      var box = document.getElementById('herbSuggestions');
+      var inp = document.getElementById('herbSearchInput');
+      if (box && !box.classList.contains('hidden') && inp) {
+        renderCategorizedDropdown('herb', inp.value);
+      }
+    });
+  }
+
+  window.__DHI_V12_DROPDOWN__ = {
+    version: 'v10.59-v12',
+    getHerbGroupStats: function() {
+      var g = buildHerbGroups();
+      var out = {};
+      var total = 0;
+      for (var i = 0; i < HERB_GROUP_DEFS.length; i++) {
+        var k = HERB_GROUP_DEFS[i].key;
+        out[k] = (g[k] || []).length;
+        total += out[k];
+      }
+      out.total = total;
+      return out;
+    },
+    getDrugGroupStats: function() {
+      var g = buildDrugGroups();
+      var out = {};
+      var total = 0;
+      for (var i = 0; i < DRUG_GROUP_DEFS.length; i++) {
+        var k = DRUG_GROUP_DEFS[i].key;
+        out[k] = (g[k] || []).length;
+        total += out[k];
+      }
+      out.total = total;
+      return out;
+    },
+    open: function(type) {
+      var inp = document.getElementById(type === 'herb' ? 'herbSearchInput' : 'drugSearchInput');
+      renderCategorizedDropdown(type, inp ? inp.value : '');
+    },
+    close: closeDropdown
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initV12);
+  } else {
+    initV12();
   }
 })();
 </script>
