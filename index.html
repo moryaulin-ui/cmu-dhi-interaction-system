@@ -883,33 +883,39 @@ html[data-dhi-legacy="true"] #dhiV1052ActiveFilterBar {
 }
 .dhi-v1053-clear-btn {
   position: absolute;
-  right: 40px;
+  right: 34px;
   top: 50%;
   transform: translateY(-50%);
   display: none;
   align-items: center;
   justify-content: center;
-  width: 22px;
-  height: 22px;
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  min-height: 36px;
   border-radius: 999px;
-  border: none;
-  background: var(--dhi-border);
-  color: var(--dhi-text);
-  font-size: 11px;
+  border: 1px solid #94a3b8;
+  background: #e2e8f0;
+  color: #0f172a;
+  font-size: 16px;
+  line-height: 1;
   font-weight: 700;
   cursor: pointer;
-  z-index: 5;
-  transition: background 0.14s ease;
+  z-index: 6;
+  transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
 }
 .dhi-v1053-clear-btn.is-kw {
-  right: 8px;
+  right: 6px;
 }
 .dhi-v1053-clear-btn.is-visible {
   display: inline-flex;
 }
-.dhi-v1053-clear-btn:hover {
-  background: #fda4af;
-  color: #881337;
+.dhi-v1053-clear-btn:hover,
+.dhi-v1053-clear-btn:focus-visible {
+  background: #fecdd3;
+  border-color: #fb7185;
+  color: #9f1239;
+  outline: none;
 }
 .dhi-v1053-kbd-hint {
   position: absolute;
@@ -1295,17 +1301,22 @@ html[data-dhi-legacy="true"] #dhiV1058AbbrSheet {
 #dhiV1059MinimalQueryAction {
   display: flex;
   justify-content: center;
-  margin: 10px 0 6px;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: nowrap;
+  margin: 12px 0 8px;
+  width: 100%;
 }
 #dhiV1059StartQueryBtn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  min-width: 190px;
-  padding: 10px 28px;
+  min-width: 176px;
+  height: 44px;
+  padding: 0 26px;
   border-radius: 9999px;
-  border: none;
+  border: 1.5px solid transparent;
   background: linear-gradient(135deg, #0f766e, #0284c7);
   color: #ffffff;
   font-size: 15px;
@@ -1313,11 +1324,66 @@ html[data-dhi-legacy="true"] #dhiV1058AbbrSheet {
   letter-spacing: 0.04em;
   box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
   cursor: pointer;
+  white-space: nowrap;
   transition: transform 0.12s ease, box-shadow 0.15s ease;
 }
 #dhiV1059StartQueryBtn:hover {
   transform: translateY(-1px);
   box-shadow: 0 6px 16px rgba(2, 132, 199, 0.34);
+}
+#dhiV1059ClearQueryBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 148px;
+  height: 44px;
+  padding: 0 22px;
+  border-radius: 9999px;
+  border: 1.5px solid #0f766e;
+  background: #ffffff;
+  color: #0f766e;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  box-shadow: 0 2px 6px rgba(15, 118, 110, 0.10);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.14s ease, color 0.14s ease, opacity 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
+}
+#dhiV1059ClearQueryBtn:hover:not(:disabled) {
+  background: #f0fdfa;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(15, 118, 110, 0.18);
+}
+#dhiV1059ClearQueryBtn.is-empty {
+  opacity: 0.52;
+  border-color: #94a3b8;
+  color: #475569;
+  box-shadow: none;
+}
+#dhiV1059ClearQueryBtn:disabled {
+  opacity: 0.45;
+  cursor: wait;
+  transform: none;
+}
+#herbSuggestions.hidden,
+#drugSuggestions.hidden {
+  display: none !important;
+}
+@media (max-width: 640px) {
+  #dhiV1059MinimalQueryAction {
+    gap: 8px;
+    padding: 0 2px;
+  }
+  #dhiV1059StartQueryBtn,
+  #dhiV1059ClearQueryBtn {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 0 12px;
+    font-size: 14px;
+    height: 44px;
+  }
 }
 
 /* 強制預設隱藏全部非核心區塊（點擊「⋯ 更多」移除 body.dhi-minimal-collapsed 即全數展開） */
@@ -7981,19 +8047,48 @@ function fetchPairDetailAll_(herbName, drugName) {
         });
       });
 
-      // Search inputs & autocomplete
+      // Search inputs & autocomplete (v9: support timer cancellation & post-clear focus suppression)
       const herbInput = document.getElementById('herbSearchInput');
       const drugInput = document.getElementById('drugSearchInput');
       let __herbSuggestTimer = null;
       let __drugSuggestTimer = null;
-      herbInput.addEventListener('focus', () => renderSuggestions('herb', herbInput.value));
+      window.__dhiSuppressFocusSuggest = { herb: false, drug: false };
+      window.__dhiCancelSuggestTimers = function(which) {
+        if (!which || which === 'herb' || which === 'herbSearchInput') {
+          clearTimeout(__herbSuggestTimer);
+          __herbSuggestTimer = null;
+          const hs = document.getElementById('herbSuggestions');
+          if (hs) hs.classList.add('hidden');
+        }
+        if (!which || which === 'drug' || which === 'drugSearchInput') {
+          clearTimeout(__drugSuggestTimer);
+          __drugSuggestTimer = null;
+          const ds = document.getElementById('drugSuggestions');
+          if (ds) ds.classList.add('hidden');
+        }
+      };
+      herbInput.addEventListener('focus', () => {
+        if (window.__dhiSuppressFocusSuggest && window.__dhiSuppressFocusSuggest.herb) {
+          window.__dhiSuppressFocusSuggest.herb = false;
+          return;
+        }
+        renderSuggestions('herb', herbInput.value);
+      });
       herbInput.addEventListener('input', () => {
         clearTimeout(__herbSuggestTimer);
+        if (typeof window.__dhiSyncClearBtnState === 'function') window.__dhiSyncClearBtnState();
         __herbSuggestTimer = setTimeout(() => renderSuggestions('herb', herbInput.value), 90);
       });
-      drugInput.addEventListener('focus', () => renderSuggestions('drug', drugInput.value));
+      drugInput.addEventListener('focus', () => {
+        if (window.__dhiSuppressFocusSuggest && window.__dhiSuppressFocusSuggest.drug) {
+          window.__dhiSuppressFocusSuggest.drug = false;
+          return;
+        }
+        renderSuggestions('drug', drugInput.value);
+      });
       drugInput.addEventListener('input', () => {
         clearTimeout(__drugSuggestTimer);
+        if (typeof window.__dhiSyncClearBtnState === 'function') window.__dhiSyncClearBtnState();
         __drugSuggestTimer = setTimeout(() => renderSuggestions('drug', drugInput.value), 90);
       });
 
@@ -8102,33 +8197,127 @@ function fetchPairDetailAll_(herbName, drugName) {
         });
       });
 
-      // Clear all
-      document.getElementById('clearAllBtn').addEventListener('click', () => {
-        state.selectedHerbs.clear();
-        state.selectedDrugs.clear();
-        state.severityFilter = '全部';
-        state.adviceFilter = '全部';
-        state.effectDirFilter = '全部';
-        state.ntiOnly = false;
-        state.specialPopFilter = 'all';
-        const _spSel = document.getElementById('specialPopSelect'); if (_spSel) _spSel.value = 'all';
-        state.mechanismFilter = 'all';
-        const _mechSel = document.getElementById('mechanismFilterSelect'); if (_mechSel) _mechSel.value = 'all';
-        state.inFormularyOnly = false;
-        try { localStorage.setItem('cmu_dhi_in_formulary_only_v1', '0'); } catch(e) {}
-        if (typeof updateInFormularyOnlyBtn === 'function') updateInFormularyOnlyBtn();
-        updateEffectDirButtons();
-        state.dbSource = 'both';
-        state.resultKeyword = '';
-        state.visibleLimit = 25;
-        state.chimeiVisibleLimit = 25;
-        document.getElementById('resultKeywordInput').value = '';
-        updateSeverityButtons();
-        updateDbSourceButtons();
-        updateAdviceButtons();
-        renderSelectedBaskets();
-        renderResults();
-        showToast('已清空查詢清單');
+      // Clear all (v9: lightweight non-blocking reset + re-entrancy guard, keeps Phase 3 & 5-DB data in memory)
+      let __dhiClearingLock = false;
+      let __dhiClearRafId = 0;
+      window.__dhiClearExecCount = 0;
+
+      window.__dhiSyncClearBtnState = function() {
+        const clearBtn = document.getElementById('dhiV1059ClearQueryBtn');
+        if (!clearBtn) return;
+        const hIn = document.getElementById('herbSearchInput');
+        const dIn = document.getElementById('drugSearchInput');
+        const kwIn = document.getElementById('resultKeywordInput');
+        const hasAny = (
+          state.selectedHerbs.size > 0 ||
+          state.selectedDrugs.size > 0 ||
+          !!(hIn && hIn.value && hIn.value.trim()) ||
+          !!(dIn && dIn.value && dIn.value.trim()) ||
+          !!(kwIn && kwIn.value && kwIn.value.trim()) ||
+          state.severityFilter !== '全部' ||
+          state.adviceFilter !== '全部' ||
+          state.effectDirFilter !== '全部' ||
+          state.ntiOnly ||
+          state.specialPopFilter !== 'all' ||
+          state.mechanismFilter !== 'all' ||
+          state.inFormularyOnly
+        );
+        clearBtn.classList.toggle('is-empty', !hasAny);
+        clearBtn.setAttribute('data-has-content', hasAny ? 'true' : 'false');
+      };
+
+      window.__dhiPerformLightweightClear = function(triggerBtn) {
+        if (__dhiClearingLock) return false;
+        __dhiClearingLock = true;
+        window.__dhiClearExecCount = (window.__dhiClearExecCount || 0) + 1;
+
+        const qClearBtn = document.getElementById('dhiV1059ClearQueryBtn');
+        const origClearBtn = document.getElementById('clearAllBtn');
+        if (qClearBtn) { qClearBtn.disabled = true; qClearBtn.setAttribute('aria-busy', 'true'); }
+        if (origClearBtn) { origClearBtn.disabled = true; }
+
+        try {
+          if (typeof window.__dhiCancelSuggestTimers === 'function') {
+            window.__dhiCancelSuggestTimers();
+          }
+          state.selectedHerbs.clear();
+          state.selectedDrugs.clear();
+          state.severityFilter = '全部';
+          state.adviceFilter = '全部';
+          state.effectDirFilter = '全部';
+          state.ntiOnly = false;
+          state.specialPopFilter = 'all';
+          const _spSel = document.getElementById('specialPopSelect'); if (_spSel) _spSel.value = 'all';
+          state.mechanismFilter = 'all';
+          const _mechSel = document.getElementById('mechanismFilterSelect'); if (_mechSel) _mechSel.value = 'all';
+          state.inFormularyOnly = false;
+          try { localStorage.setItem('cmu_dhi_in_formulary_only_v1', '0'); } catch(e) {}
+          state.dbSource = 'both';
+          state.resultKeyword = '';
+          state.visibleLimit = 25;
+          state.chimeiVisibleLimit = 25;
+
+          const hIn = document.getElementById('herbSearchInput');
+          const dIn = document.getElementById('drugSearchInput');
+          const kwIn = document.getElementById('resultKeywordInput');
+          if (hIn) hIn.value = '';
+          if (dIn) dIn.value = '';
+          if (kwIn) kwIn.value = '';
+
+          const hs = document.getElementById('herbSuggestions');
+          const ds = document.getElementById('drugSuggestions');
+          if (hs) hs.classList.add('hidden');
+          if (ds) ds.classList.add('hidden');
+
+          // Sync inline X buttons visibility without firing input->suggest
+          document.querySelectorAll('.dhi-v1053-clear-btn.is-visible').forEach(b => b.classList.remove('is-visible'));
+          document.querySelectorAll('.dhi-v1053-kbd-hint').forEach(k => { k.style.display = ''; });
+
+          if (typeof updateInFormularyOnlyBtn === 'function') updateInFormularyOnlyBtn();
+          if (typeof updateEffectDirButtons === 'function') updateEffectDirButtons();
+          if (typeof updateSeverityButtons === 'function') updateSeverityButtons();
+          if (typeof updateDbSourceButtons === 'function') updateDbSourceButtons();
+          if (typeof updateAdviceButtons === 'function') updateAdviceButtons();
+          if (typeof renderSelectedBaskets === 'function') renderSelectedBaskets();
+
+          // Lightweight ready/empty state: avoid synchronous 13,068-record DOM rebuild
+          const rc = document.getElementById('resultsContainer');
+          if (rc) {
+            rc.innerHTML = '<div id="dhiV1059EmptyReadyState" class="bg-white border border-slate-200 rounded-2xl p-6 text-center shadow-sm" style="background:#ffffff;border:1.5px solid #cfe3dc;border-radius:16px;padding:24px 18px;text-align:center;">'
+              + '<div style="font-size:15px;font-weight:700;color:#0f766e;margin-bottom:6px;">已清空查詢條件，準備就緒</div>'
+              + '<div style="font-size:13px;color:#475569;line-height:1.6;">請於上方輸入中藥（含方劑）或西藥名稱進行即時交互作用查詢。既有五庫與 Phase 3 方劑資料皆保留於記憶體中，可直接輸入查詢。</div>'
+              + '</div>';
+          }
+          const badge = document.getElementById('resultCountBadge');
+          if (badge) badge.textContent = '已清空（請輸入藥品查詢）';
+          const gapNotice = document.getElementById('dhiV1059ProcessedDistinctGapNotice');
+          if (gapNotice) gapNotice.remove();
+
+          if (typeof window.__dhiSyncClearBtnState === 'function') window.__dhiSyncClearBtnState();
+          if (typeof showToast === 'function') showToast('已清空查詢條件');
+
+          if (__dhiClearRafId) cancelAnimationFrame(__dhiClearRafId);
+          __dhiClearRafId = requestAnimationFrame(() => {
+            __dhiClearRafId = 0;
+            try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (_) { window.scrollTo(0, 0); }
+            if (hIn) {
+              if (window.__dhiSuppressFocusSuggest) window.__dhiSuppressFocusSuggest.herb = true;
+              try { hIn.focus({ preventScroll: true }); } catch (_) { hIn.focus(); }
+            }
+          });
+        } finally {
+          setTimeout(() => {
+            __dhiClearingLock = false;
+            if (qClearBtn) { qClearBtn.disabled = false; qClearBtn.removeAttribute('aria-busy'); }
+            if (origClearBtn) { origClearBtn.disabled = false; }
+            if (typeof window.__dhiSyncClearBtnState === 'function') window.__dhiSyncClearBtnState();
+          }, 180);
+        }
+        return true;
+      };
+
+      document.getElementById('clearAllBtn').addEventListener('click', (e) => {
+        window.__dhiPerformLightweightClear(e.currentTarget);
       });
 
       // === P3: 整張處方一鍵貼上掃描引擎（自動斷詞＋方劑展開＋三庫全組合交叉審方）===
@@ -22199,8 +22388,8 @@ function fetchPairDetailAll_(herbName, drugName) {
     var clearBtn = document.createElement('button');
     clearBtn.type = 'button';
     clearBtn.className = 'dhi-v1053-clear-btn' + (isKw ? ' is-kw' : '');
-    clearBtn.setAttribute('aria-label', '清除輸入內容');
-    clearBtn.title = '清除輸入（或按 Esc）';
+    clearBtn.setAttribute('aria-label', '清空此欄');
+    clearBtn.title = '清空此欄';
     clearBtn.textContent = '✕';
     parent.appendChild(clearBtn);
 
@@ -22218,19 +22407,40 @@ function fetchPairDetailAll_(herbName, drugName) {
       if (hint) hint.style.display = hasVal ? 'none' : '';
     }
 
-    clearBtn.addEventListener('click', function() {
+    function clearSingleField(ev) {
+      if (ev) {
+        ev.preventDefault();
+        ev.stopPropagation();
+      }
       input.value = '';
-      input.dispatchEvent(new Event('input', { bubbles: true }));
-      input.focus();
+      if (typeof window.__dhiCancelSuggestTimers === 'function') {
+        window.__dhiCancelSuggestTimers(inputId);
+      }
+      if (inputId === 'herbSearchInput') {
+        var hs = document.getElementById('herbSuggestions');
+        if (hs) hs.classList.add('hidden');
+        if (window.__dhiSuppressFocusSuggest) window.__dhiSuppressFocusSuggest.herb = true;
+      } else if (inputId === 'drugSearchInput') {
+        var ds = document.getElementById('drugSuggestions');
+        if (ds) ds.classList.add('hidden');
+        if (window.__dhiSuppressFocusSuggest) window.__dhiSuppressFocusSuggest.drug = true;
+      } else if (inputId === 'resultKeywordInput') {
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+      try { input.focus({ preventScroll: true }); } catch (_) { input.focus(); }
       sync();
-    });
+      if (typeof window.__dhiSyncClearBtnState === 'function') window.__dhiSyncClearBtnState();
+    }
 
-    input.addEventListener('input', sync);
+    clearBtn.addEventListener('click', clearSingleField);
+
+    input.addEventListener('input', function() {
+      sync();
+      if (typeof window.__dhiSyncClearBtnState === 'function') window.__dhiSyncClearBtnState();
+    });
     input.addEventListener('keydown', function(ev) {
       if (ev.key === 'Escape' && input.value) {
-        input.value = '';
-        input.dispatchEvent(new Event('input', { bubbles: true }));
-        sync();
+        clearSingleField(ev);
       }
     });
     sync();
@@ -22850,7 +23060,40 @@ function fetchPairDetailAll_(herbName, drugName) {
       if (rc) rc.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
     wrap.appendChild(qBtn);
+
+    var cBtn = document.createElement('button');
+    cBtn.type = 'button';
+    cBtn.id = 'dhiV1059ClearQueryBtn';
+    cBtn.className = 'is-empty';
+    cBtn.setAttribute('aria-label', '清空查詢');
+    cBtn.title = '一鍵清空已選藥品、輸入欄與篩選條件';
+    cBtn.textContent = '🧹 清空查詢';
+    cBtn.addEventListener('click', function(ev) {
+      if (typeof window.__dhiPerformLightweightClear === 'function') {
+        window.__dhiPerformLightweightClear(ev.currentTarget);
+      } else {
+        var orig = document.getElementById('clearAllBtn');
+        if (orig) orig.click();
+      }
+    });
+    wrap.appendChild(cBtn);
     twoColGrid.parentNode.insertBefore(wrap, twoColGrid.nextSibling);
+
+    if (typeof window.__dhiSyncClearBtnState === 'function') {
+      window.__dhiSyncClearBtnState();
+    }
+    // Keep clear button visual state synced whenever baskets change
+    if (typeof MutationObserver !== 'undefined') {
+      ['selectedHerbsContainer', 'selectedDrugsContainer'].forEach(function(cid) {
+        var el = document.getElementById(cid);
+        if (el && !el.dataset.dhiClearSyncObs) {
+          el.dataset.dhiClearSyncObs = '1';
+          new MutationObserver(function() {
+            if (typeof window.__dhiSyncClearBtnState === 'function') window.__dhiSyncClearBtnState();
+          }).observe(el, { childList: true, subtree: true });
+        }
+      });
+    }
   }
 
   function init() {
@@ -23336,5 +23579,573 @@ function fetchPairDetailAll_(herbName, drugName) {
   }
 })();
 </script>
+
+<style id="dhi-ui-v1059-collab-dashboard-css">
+/* v10: 一頁式協作進度儀表板（沿用 v3 配色：#0f766e / #123524 / #eef7f4，不佔首頁查詢核心） */
+#dhiV1059DashTriggerShell,
+#dhiV1059DashTriggerInline {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: 9999px;
+  border: 1px solid #0f766e;
+  background: #ffffff;
+  color: #0f766e;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+}
+#dhiV1059DashTriggerShell:hover,
+#dhiV1059DashTriggerInline:hover {
+  background: #eef7f4;
+  color: #123524;
+  box-shadow: 0 2px 8px rgba(15, 118, 110, 0.14);
+}
+#dhiV1059DashInlineBar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+}
+#dhiV1059CollabDashModal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  background: rgba(18, 53, 36, 0.56);
+  backdrop-filter: blur(4px);
+  padding: 16px 12px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+#dhiV1059CollabDashModal.is-open {
+  display: flex;
+}
+.dhi-cd-panel {
+  width: 100%;
+  max-width: 1020px;
+  background: #eef7f4;
+  color: #123524;
+  border-radius: 20px;
+  border: 1.5px solid #b8dcd1;
+  box-shadow: 0 20px 50px rgba(18, 53, 36, 0.28);
+  overflow: hidden;
+  margin: 6px auto 24px;
+  font-family: 'Noto Sans TC', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+.dhi-cd-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 16px 20px;
+  background: linear-gradient(135deg, #123524, #0f766e);
+  color: #ffffff;
+}
+.dhi-cd-title {
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  margin: 0;
+  color: #ffffff;
+}
+.dhi-cd-sub {
+  font-size: 12px;
+  color: #d1fae5;
+  margin-top: 2px;
+}
+.dhi-cd-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.dhi-cd-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 14px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255,255,255,0.4);
+  background: rgba(255,255,255,0.14);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.dhi-cd-btn:hover {
+  background: rgba(255,255,255,0.24);
+}
+.dhi-cd-btn.is-close {
+  background: #ffffff;
+  color: #123524;
+  border-color: #ffffff;
+}
+.dhi-cd-body {
+  padding: 16px 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.dhi-cd-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+}
+.dhi-cd-kpi {
+  background: #ffffff;
+  border: 1px solid #cfe3dc;
+  border-radius: 14px;
+  padding: 11px 12px;
+  box-shadow: 0 2px 6px rgba(15, 118, 110, 0.06);
+}
+.dhi-cd-kpi-label {
+  font-size: 11.5px;
+  color: #475569;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.dhi-cd-kpi-val {
+  font-size: 20px;
+  font-weight: 800;
+  color: #123524;
+  line-height: 1.2;
+}
+.dhi-cd-kpi-val.is-accent { color: #0f766e; }
+.dhi-cd-kpi-val.is-warn { color: #b45309; }
+.dhi-cd-kpi-sub {
+  font-size: 11px;
+  color: #64748b;
+  margin-top: 3px;
+}
+.dhi-cd-card {
+  background: #ffffff;
+  border: 1px solid #cfe3dc;
+  border-radius: 16px;
+  padding: 14px 16px;
+  box-shadow: 0 2px 8px rgba(15, 118, 110, 0.05);
+}
+.dhi-cd-sec-title {
+  font-size: 14px;
+  font-weight: 800;
+  color: #123524;
+  margin: 0 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.dhi-cd-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 9999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  background: #e6f4f1;
+  color: #0f766e;
+}
+.dhi-cd-badge.is-warn {
+  background: #fef3c7;
+  color: #92400e;
+}
+.dhi-cd-two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.dhi-cd-queue-box {
+  border: 1px solid #d7e8e2;
+  border-radius: 14px;
+  padding: 12px 14px;
+  background: #f8fcfa;
+}
+.dhi-cd-bar-track {
+  width: 100%;
+  height: 11px;
+  border-radius: 9999px;
+  background: #e2e8f0;
+  overflow: hidden;
+  display: flex;
+  margin: 8px 0 6px;
+}
+.dhi-cd-bar-lit { background: #0f766e; height: 100%; }
+.dhi-cd-bar-nolit { background: #5eead4; height: 100%; }
+.dhi-cd-bar-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 12px;
+  color: #334155;
+}
+.dhi-cd-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.dhi-cd-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  min-width: 620px;
+}
+.dhi-cd-table th,
+.dhi-cd-table td {
+  padding: 8px 9px;
+  border-bottom: 1px solid #e2ece8;
+  text-align: right;
+  white-space: nowrap;
+}
+.dhi-cd-table th:first-child,
+.dhi-cd-table td:first-child {
+  text-align: left;
+  font-weight: 700;
+  color: #123524;
+}
+.dhi-cd-table th {
+  background: #eef7f4;
+  color: #0f766e;
+  font-weight: 700;
+  font-size: 12px;
+}
+.dhi-cd-table tr.is-total td {
+  background: #f1f9f6;
+  font-weight: 800;
+  color: #123524;
+  border-top: 1.5px solid #0f766e;
+}
+.dhi-cd-formula {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #f0fdfa;
+  border: 1px dashed #5eead4;
+  font-size: 12px;
+  color: #134e4a;
+  line-height: 1.55;
+}
+.dhi-cd-spark-wrap {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 54px;
+  padding: 6px 4px 2px;
+  border-bottom: 1px solid #e2e8f0;
+}
+.dhi-cd-spark-col {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+  gap: 2px;
+}
+.dhi-cd-spark-bar {
+  width: 100%;
+  max-width: 24px;
+  border-radius: 4px 4px 0 0;
+  background: #0f766e;
+  min-height: 3px;
+}
+.dhi-cd-spark-lbl {
+  font-size: 10px;
+  color: #64748b;
+}
+.dhi-cd-foot {
+  font-size: 11.5px;
+  color: #475569;
+  line-height: 1.55;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 0 2px;
+}
+@media (max-width: 860px) {
+  .dhi-cd-kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .dhi-cd-two-col { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  #dhiV1059CollabDashModal { padding: 8px 6px; }
+  .dhi-cd-panel { border-radius: 16px; }
+  .dhi-cd-header { padding: 13px 14px; }
+  .dhi-cd-title { font-size: 15px; }
+  .dhi-cd-body { padding: 12px 10px 16px; gap: 10px; }
+  .dhi-cd-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .dhi-cd-kpi-val { font-size: 18px; }
+  .dhi-cd-card { padding: 12px; }
+}
+</style>
+
+<script id="dhi-ui-v1059-collab-dashboard-js">
+(function() {
+  var SNAPSHOT_FILENAME = 'phase3_dashboard_snapshot_v1059_v1.json';
+  var DEFAULT_SNAPSHOT = {"version": "v10.59", "schema": "collab_dashboard_snapshot_v1", "updated_at": "2027-01-01 17:25:39 +08:00", "data_source": "即時試算表查證快照（唯讀、去識別化，未暴露試算表 ID 或金鑰）", "overview": {"total_tasks": 10382, "main_total": 8839, "round2_total": 1543, "done_with_lit": 588, "done_no_lit": 2151, "done_total": 2739, "pending_total": 7643, "in_progress": 0, "completion_pct": 26.38}, "queues": [{"id": "main", "name": "醫砭中藥PubMed檢索排程（主排程）", "total": 8839, "done_with_lit": 588, "done_no_lit": 2151, "done_total": 2739, "pending": 6100, "completion_pct": 30.99, "written_1to1": 1259, "last_run": "2027-01-01 17:25:39", "note": "Phase 1/2 已 100% 完檢，目前持續消化 Phase 3 方劑大全"}, {"id": "round2", "name": "PubMed檢索排程_第2輪（無文獻補詞重排）", "total": 1543, "done_with_lit": 0, "done_no_lit": 0, "done_total": 0, "pending": 1543, "completion_pct": 0.0, "written_1to1": 0, "high_count": 8, "medium_count": 1535, "last_run": "尚未啟動排程執行", "note": "high 8 筆（中文庫學名補詞）＋ medium 1,535 筆（拼音連寫／連字號變體）"}], "phases": [{"phase": "Phase 1（優先・常用中藥）", "main_total": 639, "main_with_lit": 426, "main_no_lit": 213, "main_pending": 0, "main_pct": 100.0, "main_written": 1253, "r2_total": 200, "r2_high": 8, "r2_medium": 192, "r2_pending": 200, "combined_total": 839, "combined_done": 639, "combined_pending": 200, "combined_pct": 76.16}, {"phase": "Phase 2（次優・常用方劑）", "main_total": 845, "main_with_lit": 131, "main_no_lit": 714, "main_pending": 0, "main_pct": 100.0, "main_written": 1, "r2_total": 248, "r2_high": 0, "r2_medium": 248, "r2_pending": 248, "combined_total": 1093, "combined_done": 845, "combined_pending": 248, "combined_pct": 77.31}, {"phase": "Phase 3（擴充・方劑大全）", "main_total": 7355, "main_with_lit": 31, "main_no_lit": 1224, "main_pending": 6100, "main_pct": 17.06, "main_written": 5, "r2_total": 1095, "r2_high": 0, "r2_medium": 1095, "r2_pending": 1095, "combined_total": 8450, "combined_done": 1255, "combined_pending": 7195, "combined_pct": 14.85}], "collaboration": {"total_accounts": 14, "active_accounts": 3, "stalled_accounts": 11, "stall_threshold_min": 30, "rate_1h": 78.0, "rate_3h_avg": 74.3, "executed_1h": 78, "executed_3h": 223, "eta_main_hours": 82.1, "eta_main_days": 3.42, "eta_all_hours": 102.9, "eta_all_days": 4.29, "eta_formula": "剩餘待檢索筆數 ÷ 近3小時實測均速 (74.3 筆/小時)"}, "outputs": {"pubmed_official_total": 9746, "pubmed_last_sync": "2027-01-01 17:25:21", "schedule_written_1to1": 1259, "collab_cumulative_added_1to1": 11444, "collab_cumulative_runs": 27221, "recent_1h_tasks": 78, "recent_3h_tasks": 223, "has_sync_timeseries": true, "recent_sync_series": [{"t": "17:07", "cat": "中藥", "upd": 2, "fill": 13}, {"t": "17:10", "cat": "酒", "upd": 0, "fill": 15}, {"t": "17:12", "cat": "菸", "upd": 7, "fill": 11}, {"t": "17:13", "cat": "健食", "upd": 3, "fill": 12}, {"t": "17:16", "cat": "健食", "upd": 10, "fill": 5}, {"t": "17:16", "cat": "健食", "upd": 0, "fill": 15}, {"t": "17:17", "cat": "健食", "upd": 2, "fill": 12}, {"t": "17:18", "cat": "中藥", "upd": 1, "fill": 13}, {"t": "17:21", "cat": "健食", "upd": 1, "fill": 14}, {"t": "17:25", "cat": "健食", "upd": 10, "fill": 8}]}};
+  var currentData = DEFAULT_SNAPSHOT;
+  var sourceStatusText = '內建即時快照（2027-01-01 17:25:39）';
+
+  function fmt(n) {
+    return (typeof n === 'number' && isFinite(n)) ? n.toLocaleString('zh-TW') : String(n == null ? '-' : n);
+  }
+  function pctStr(n, d) {
+    if (!d) return '0.00%';
+    return ((n / d) * 100).toFixed(2) + '%';
+  }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c) {
+      return ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' })[c];
+    });
+  }
+
+  function renderDashboardHtml(d) {
+    var ov = d.overview;
+    var mainQ = d.queues[0];
+    var r2Q = d.queues[1];
+    var col = d.collaboration;
+    var out = d.outputs;
+
+    var ovPct = ((ov.done_total / ov.total_tasks) * 100).toFixed(2);
+    var ovLitW = ((ov.done_with_lit / ov.total_tasks) * 100).toFixed(2);
+    var ovNoLitW = ((ov.done_no_lit / ov.total_tasks) * 100).toFixed(2);
+
+    var mainPct = ((mainQ.done_total / mainQ.total) * 100).toFixed(2);
+    var mainLitW = ((mainQ.done_with_lit / mainQ.total) * 100).toFixed(2);
+    var mainNoLitW = ((mainQ.done_no_lit / mainQ.total) * 100).toFixed(2);
+
+    var r2Pct = ((r2Q.done_total / r2Q.total) * 100).toFixed(2);
+
+    var phaseRowsHtml = d.phases.map(function(p) {
+      return '<tr>'
+        + '<td>' + esc(p.phase) + '</td>'
+        + '<td>' + fmt(p.main_total) + '</td>'
+        + '<td>' + fmt(p.main_with_lit) + ' / ' + fmt(p.main_no_lit) + '</td>'
+        + '<td>' + fmt(p.main_pending) + '</td>'
+        + '<td>' + fmt(p.r2_total) + (p.r2_high ? ' <span style="color:#0f766e;font-weight:700;">(high ' + p.r2_high + ')</span>' : '') + '</td>'
+        + '<td><strong>' + fmt(p.combined_total) + '</strong></td>'
+        + '<td>' + fmt(p.combined_done) + ' / ' + fmt(p.combined_total) + ' (' + p.combined_pct.toFixed(2) + '%)</td>'
+        + '</tr>';
+    }).join('');
+
+    var maxSeries = 1;
+    (out.recent_sync_series || []).forEach(function(item) {
+      var tot = (item.upd || 0) + (item.fill || 0);
+      if (tot > maxSeries) maxSeries = tot;
+    });
+    var sparkHtml = (out.recent_sync_series || []).map(function(item) {
+      var tot = (item.upd || 0) + (item.fill || 0);
+      var h = Math.max(12, Math.round((tot / maxSeries) * 100));
+      return '<div class="dhi-cd-spark-col" title="' + esc(item.t + ' ' + item.cat + '：更新 ' + item.upd + ' 筆、補齊 ' + item.fill + ' 筆') + '">'
+        + '<div class="dhi-cd-spark-bar" style="height:' + h + '%;"></div>'
+        + '<div class="dhi-cd-spark-lbl">' + esc(item.t) + '</div>'
+        + '</div>';
+    }).join('');
+
+    return ''
+      + '<div class="dhi-cd-kpi-grid">'
+      +   '<div class="dhi-cd-kpi"><div class="dhi-cd-kpi-label">排程總筆數</div><div class="dhi-cd-kpi-val" data-kpi="total">' + fmt(ov.total_tasks) + '</div><div class="dhi-cd-kpi-sub">主 ' + fmt(ov.main_total) + ' ＋ 第2輪 ' + fmt(ov.round2_total) + '</div></div>'
+      +   '<div class="dhi-cd-kpi"><div class="dhi-cd-kpi-label">已完成（有文獻）</div><div class="dhi-cd-kpi-val is-accent" data-kpi="with-lit">' + fmt(ov.done_with_lit) + '</div><div class="dhi-cd-kpi-sub">' + pctStr(ov.done_with_lit, ov.total_tasks) + '</div></div>'
+      +   '<div class="dhi-cd-kpi"><div class="dhi-cd-kpi-label">已完成（無文獻）</div><div class="dhi-cd-kpi-val" data-kpi="no-lit">' + fmt(ov.done_no_lit) + '</div><div class="dhi-cd-kpi-sub">' + pctStr(ov.done_no_lit, ov.total_tasks) + '</div></div>'
+      +   '<div class="dhi-cd-kpi"><div class="dhi-cd-kpi-label">待檢索總數</div><div class="dhi-cd-kpi-val is-warn" data-kpi="pending">' + fmt(ov.pending_total) + '</div><div class="dhi-cd-kpi-sub">主 ' + fmt(mainQ.pending) + ' ＋ 第2輪 ' + fmt(r2Q.pending) + '</div></div>'
+      +   '<div class="dhi-cd-kpi"><div class="dhi-cd-kpi-label">整體完成率</div><div class="dhi-cd-kpi-val is-accent" data-kpi="pct">' + ovPct + '%</div><div class="dhi-cd-kpi-sub">' + fmt(ov.done_total) + ' / ' + fmt(ov.total_tasks) + ' 筆</div></div>'
+      +   '<div class="dhi-cd-kpi"><div class="dhi-cd-kpi-label">協作運行帳號</div><div class="dhi-cd-kpi-val is-warn" data-kpi="accounts">' + col.active_accounts + ' / ' + col.total_accounts + '</div><div class="dhi-cd-kpi-sub">運行中 ' + col.active_accounts + '｜停擺 ' + col.stalled_accounts + '</div></div>'
+      + '</div>'
+
+      + '<div class="dhi-cd-card">'
+      +   '<div class="dhi-cd-sec-title"><span>1. 整體與雙佇列檢索進度（分開呈現，口徑不混算）</span><span class="dhi-cd-badge" data-bar="overall-badge">整體 ' + fmt(ov.done_total) + ' / ' + fmt(ov.total_tasks) + '（' + ovPct + '%）</span></div>'
+      +   '<div class="dhi-cd-bar-track" aria-label="整體進度條"><div class="dhi-cd-bar-lit" data-bar="overall-lit" style="width:' + ovLitW + '%;"></div><div class="dhi-cd-bar-nolit" data-bar="overall-nolit" style="width:' + ovNoLitW + '%;"></div></div>'
+      +   '<div class="dhi-cd-bar-meta" style="margin-bottom:12px;"><span>🟩 有文獻 ' + fmt(ov.done_with_lit) + ' 筆</span><span>🩵 無文獻 ' + fmt(ov.done_no_lit) + ' 筆</span><span>⏳ 待檢索 ' + fmt(ov.pending_total) + ' 筆</span></div>'
+      +   '<div class="dhi-cd-two-col">'
+      +     '<div class="dhi-cd-queue-box" data-queue="main">'
+      +       '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;"><strong style="font-size:13.5px;color:#123524;">' + esc(mainQ.name) + '</strong><span class="dhi-cd-badge" data-bar="main-pct">' + mainPct + '%</span></div>'
+      +       '<div class="dhi-cd-bar-track"><div class="dhi-cd-bar-lit" style="width:' + mainLitW + '%;"></div><div class="dhi-cd-bar-nolit" style="width:' + mainNoLitW + '%;"></div></div>'
+      +       '<div class="dhi-cd-bar-meta"><span>總數 <strong>' + fmt(mainQ.total) + '</strong></span><span>有文獻 <strong>' + fmt(mainQ.done_with_lit) + '</strong></span><span>無文獻 <strong>' + fmt(mainQ.done_no_lit) + '</strong></span><span>待檢索 <strong>' + fmt(mainQ.pending) + '</strong></span></div>'
+      +       '<div style="font-size:11.5px;color:#64748b;margin-top:5px;">' + esc(mainQ.note) + '</div>'
+      +     '</div>'
+      +     '<div class="dhi-cd-queue-box" data-queue="round2">'
+      +       '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;"><strong style="font-size:13.5px;color:#123524;">' + esc(r2Q.name) + '</strong><span class="dhi-cd-badge is-warn" data-bar="r2-pct">' + r2Pct + '%</span></div>'
+      +       '<div class="dhi-cd-bar-track"><div class="dhi-cd-bar-lit" style="width:0%;"></div></div>'
+      +       '<div class="dhi-cd-bar-meta"><span>總數 <strong>' + fmt(r2Q.total) + '</strong>（high <strong>' + fmt(r2Q.high_count) + '</strong>／medium <strong>' + fmt(r2Q.medium_count) + '</strong>）</span><span>有文獻 <strong>' + fmt(r2Q.done_with_lit) + '</strong></span><span>無文獻 <strong>' + fmt(r2Q.done_no_lit) + '</strong></span><span>待檢索 <strong>' + fmt(r2Q.pending) + '</strong></span></div>'
+      +       '<div style="font-size:11.5px;color:#64748b;margin-top:5px;">' + esc(r2Q.note) + '</div>'
+      +     '</div>'
+      +   '</div>'
+      + '</div>'
+
+      + '<div class="dhi-cd-card">'
+      +   '<div class="dhi-cd-sec-title"><span>2. Phase 1／2／3 任務分解（主排程與第 2 輪分列，零重複計算）</span><span class="dhi-cd-badge">合計 10,382 筆任務</span></div>'
+      +   '<div class="dhi-cd-table-wrap"><table class="dhi-cd-table"><thead><tr>'
+      +     '<th>優先階段</th><th>主排程總數</th><th>主排程有／無文獻</th><th>主排程待檢索</th><th>第 2 輪待檢索</th><th>兩佇列任務合計</th><th>任務完成率</th>'
+      +   '</tr></thead><tbody>'
+      +     phaseRowsHtml
+      +     '<tr class="is-total"><td>合計（雙佇列任務）</td><td>' + fmt(ov.main_total) + '</td><td>' + fmt(ov.done_with_lit) + ' / ' + fmt(ov.done_no_lit) + '</td><td>' + fmt(mainQ.pending) + '</td><td>' + fmt(ov.round2_total) + '</td><td>' + fmt(ov.total_tasks) + '</td><td>' + fmt(ov.done_total) + ' / ' + fmt(ov.total_tasks) + ' (' + ovPct + '%)</td></tr>'
+      +   '</tbody></table></div>'
+      +   '<div style="font-size:11.5px;color:#475569;margin-top:7px;">口徑說明：第 2 輪（1,543 筆：Phase 1 共 200 筆、Phase 2 共 248 筆、Phase 3 共 1,095 筆）為第 1 輪無文獻品項補上新檢索名後之第 2 輪檢索任務，於上表分欄呈現並與主排程加總計算總排程任務進度，避免重複計入已檢詞條數。</div>'
+      + '</div>'
+
+      + '<div class="dhi-cd-two-col">'
+      +   '<div class="dhi-cd-card">'
+      +     '<div class="dhi-cd-sec-title"><span>3. 協作帳號與 ETA 預估</span><span class="dhi-cd-badge is-warn">' + col.active_accounts + ' / ' + col.total_accounts + ' 運行中</span></div>'
+      +     '<div style="font-size:13px;line-height:1.75;color:#1e293b;">'
+      +       '<div>• <strong>帳號狀態（30 分鐘內活躍判定）</strong>：運行中 <strong>' + col.active_accounts + '</strong> 位、已停擺 <strong>' + col.stalled_accounts + '</strong> 位（共 ' + col.total_accounts + ' 位，僅呈現去識別化統計）。</div>'
+      +       '<div>• <strong>實測消化速率</strong>：近 1 小時 <strong>' + col.rate_1h.toFixed(1) + ' 筆/小時</strong>（' + col.executed_1h + ' 筆）｜近 3 小時均值 <strong>' + col.rate_3h_avg.toFixed(1) + ' 筆/小時</strong>（' + col.executed_3h + ' 筆）。</div>'
+      +       '<div>• <strong>主排程剩餘 ' + fmt(mainQ.pending) + ' 筆 ETA</strong>：約 <strong>' + col.eta_main_hours + ' 小時（' + col.eta_main_days + ' 天）</strong></div>'
+      +       '<div>• <strong>含第 2 輪合計 ' + fmt(ov.pending_total) + ' 筆 ETA</strong>：約 <strong>' + col.eta_all_hours + ' 小時（' + col.eta_all_days + ' 天）</strong></div>'
+      +     '</div>'
+      +     '<div class="dhi-cd-formula"><strong>ETA 計算式</strong>：' + esc(col.eta_formula) + '。<br>主排程：6,100 ÷ 74.3 ≈ 82.1 小時（3.42 天）；雙佇列合計：7,643 ÷ 74.3 ≈ 102.9 小時（4.29 天）。若停擺帳號恢復運行，完成時間將按比例縮短。</div>'
+      +   '</div>'
+      +   '<div class="dhi-cd-card">'
+      +     '<div class="dhi-cd-sec-title"><span>4. 文獻產出指標與近期同步趨勢</span><span class="dhi-cd-badge">PubMed ' + fmt(out.pubmed_official_total) + ' 筆</span></div>'
+      +     '<div style="font-size:13px;line-height:1.75;color:#1e293b;">'
+      +       '<div>• <strong>PubMed 正式表總筆數</strong>：<strong>' + fmt(out.pubmed_official_total) + '</strong> 筆（最後同步 ' + esc(out.pubmed_last_sync) + '）</div>'
+      +       '<div>• <strong>排程累計寫入 1 對 1 筆數</strong>：<strong>' + fmt(out.schedule_written_1to1) + '</strong> 筆（Phase 1：1,253｜Phase 2：1｜Phase 3：5）</div>'
+      +       '<div>• <strong>協作總累計新增 1 對 1（含早期主題排程）</strong>：<strong>' + fmt(out.collab_cumulative_added_1to1) + '</strong> 筆（累計執行 ' + fmt(out.collab_cumulative_runs) + ' 次）</div>'
+      +       '<div>• <strong>最近推進</strong>：近 1 小時排程推進 <strong>' + fmt(out.recent_1h_tasks) + '</strong> 筆｜近 3 小時 <strong>' + fmt(out.recent_3h_tasks) + '</strong> 筆</div>'
+      +     '</div>'
+      +     '<div style="margin-top:8px;font-size:11.5px;font-weight:700;color:#0f766e;">近期 10 次 PubMed 同步處理筆數（更新＋手動補齊，17:07–17:25）</div>'
+      +     '<div class="dhi-cd-spark-wrap">' + sparkHtml + '</div>'
+      +   '</div>'
+      + '</div>'
+
+      + '<div class="dhi-cd-foot">'
+      +   '<span>資料來源：<strong id="dhiCdSourceLabel">' + esc(sourceStatusText) + '</strong></span>'
+      +   '<span>最後更新：<strong>' + esc(d.updated_at) + '</strong>（更新快照 JSON 並推送同目錄後點「🔄 重新整理」即可同步）</span>'
+      + '</div>';
+  }
+
+  function ensureModal() {
+    var modal = document.getElementById('dhiV1059CollabDashModal');
+    if (modal) return modal;
+    modal = document.createElement('div');
+    modal.id = 'dhiV1059CollabDashModal';
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', '一頁式協作進度儀表板');
+    modal.innerHTML = ''
+      + '<div class="dhi-cd-panel">'
+      +   '<div class="dhi-cd-header">'
+      +     '<div>'
+      +       '<h2 class="dhi-cd-title">📊 PubMed 協作檢索進度儀表板（含第 2 輪 1,543 筆）</h2>'
+      +       '<div class="dhi-cd-sub">v10.59 唯讀進度視圖｜主排程 8,839 筆 ＋ 第 2 輪 1,543 筆 ＝ 10,382 筆</div>'
+      +     '</div>'
+      +     '<div class="dhi-cd-actions">'
+      +       '<button type="button" id="dhiCdRefreshBtn" class="dhi-cd-btn">🔄 重新整理</button>'
+      +       '<button type="button" id="dhiCdCloseBtn" class="dhi-cd-btn is-close" aria-label="關閉儀表板">✕ 關閉</button>'
+      +     '</div>'
+      +   '</div>'
+      +   '<div id="dhiCdBody" class="dhi-cd-body"></div>'
+      + '</div>';
+    document.body.appendChild(modal);
+
+    modal.addEventListener('click', function(ev) {
+      if (ev.target === modal) closeDashboard();
+    });
+    document.getElementById('dhiCdCloseBtn').addEventListener('click', closeDashboard);
+    document.getElementById('dhiCdRefreshBtn').addEventListener('click', function() {
+      refreshSnapshot(true);
+    });
+    document.addEventListener('keydown', function(ev) {
+      if (ev.key === 'Escape' && modal.classList.contains('is-open')) {
+        closeDashboard();
+      }
+    });
+    return modal;
+  }
+
+  function refreshSnapshot(manual) {
+    var btn = document.getElementById('dhiCdRefreshBtn');
+    if (btn) { btn.disabled = true; btn.textContent = '⏳ 更新中…'; }
+    var url = './' + SNAPSHOT_FILENAME + '?t=' + Date.now();
+    if (typeof fetch !== 'function') {
+      renderIntoModal();
+      if (btn) { btn.disabled = false; btn.textContent = '🔄 重新整理'; }
+      return;
+    }
+    fetch(url, { cache: 'no-store' })
+      .then(function(r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function(json) {
+        if (json && json.overview && json.queues) {
+          currentData = json;
+          sourceStatusText = '同目錄快照 JSON 即時載入（' + SNAPSHOT_FILENAME + '）';
+        }
+      })
+      .catch(function() {
+        sourceStatusText = '內建即時查證快照（離線／回退模式）';
+      })
+      .finally(function() {
+        renderIntoModal();
+        if (btn) { btn.disabled = false; btn.textContent = '🔄 重新整理'; }
+        if (manual && typeof showToast === 'function') showToast('協作進度儀表板已更新');
+      });
+  }
+
+  function renderIntoModal() {
+    var body = document.getElementById('dhiCdBody');
+    if (body) body.innerHTML = renderDashboardHtml(currentData);
+  }
+
+  function openDashboard() {
+    var modal = ensureModal();
+    renderIntoModal();
+    modal.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+    refreshSnapshot(false);
+  }
+
+  function closeDashboard() {
+    var modal = document.getElementById('dhiV1059CollabDashModal');
+    if (modal) modal.classList.remove('is-open');
+    document.body.style.overflow = '';
+  }
+
+  window.__dhiOpenCollabDashboard = openDashboard;
+  window.__dhiCloseCollabDashboard = closeDashboard;
+
+  function mountTriggers() {
+    var moreBtn = document.getElementById('dhiV1059MinimalMoreBtn');
+    if (moreBtn && moreBtn.parentNode && !document.getElementById('dhiV1059DashTriggerShell')) {
+      var sBtn = document.createElement('button');
+      sBtn.type = 'button';
+      sBtn.id = 'dhiV1059DashTriggerShell';
+      sBtn.textContent = '📊 協作進度';
+      sBtn.title = '開啟一頁式 PubMed 協作檢索進度儀表板（不干擾目前查詢）';
+      sBtn.addEventListener('click', openDashboard);
+      moreBtn.parentNode.insertBefore(sBtn, moreBtn);
+    }
+    var rc = document.getElementById('resultsContainer');
+    if (rc && rc.parentNode && !document.getElementById('dhiV1059DashInlineBar')) {
+      var bar = document.createElement('div');
+      bar.id = 'dhiV1059DashInlineBar';
+      var iBtn = document.createElement('button');
+      iBtn.type = 'button';
+      iBtn.id = 'dhiV1059DashTriggerInline';
+      iBtn.textContent = '📊 協作進度（26.38%）';
+      iBtn.title = '開啟一頁式 PubMed 協作檢索進度儀表板';
+      iBtn.addEventListener('click', openDashboard);
+      bar.appendChild(iBtn);
+      rc.parentNode.insertBefore(bar, rc);
+    }
+  }
+
+  function boot() {
+    mountTriggers();
+    setTimeout(mountTriggers, 450);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+})();
+</script>
+
 </body>
 </html>
