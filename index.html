@@ -1356,6 +1356,234 @@ html[data-dhi-legacy="true"] #dhiV1059MinimalQueryAction {
 }
 </style>
 
+
+<style id="dhi-ui-v1059-unified-color-v3">
+/* v10.59 全站配色統一 v3：淺薄荷 #eef7f4＋深青綠 #0f766e＋白卡 #ffffff＋中性標籤 #e6f2ee（零藍色按鈕／零米黃底／零彩虹多色） */
+:root, html, body {
+  --dhi-bg: #eef7f4 !important;
+  --dhi-surface: #ffffff !important;
+  --dhi-surface-soft: #e6f2ee !important;
+  --dhi-primary: #0f766e !important;
+  --dhi-primary-hover: #0b5f59 !important;
+  --dhi-primary-soft: #e6f2ee !important;
+  --dhi-border: #cfe3dc !important;
+  --dhi-text: #123524 !important;
+  --dhi-muted: #5b7268 !important;
+  --dhi-shadow: 0 6px 20px rgba(18, 53, 36, 0.06) !important;
+  --theme-bg: #eef7f4 !important;
+  --theme-surface: #ffffff !important;
+  --theme-gold: #0f766e !important;
+  --theme-navy: #123524 !important;
+  font-family: system-ui, -apple-system, "Segoe UI", "Microsoft JhengHei", "微軟正黑體", sans-serif !important;
+}
+
+html, body {
+  background: #eef7f4 !important;
+  color: #123524 !important;
+}
+
+/* 1. 頂欄、任務列、橫幅、所有卡片／結果區／建議清單：一律白底＋統一邊框＋圓角20px，禁止米黃／奶油／淺藍／淺橘底 */
+#dhiV1045ShellBar,
+#dhiV1045TaskStrip,
+#dhiV1058D24Banner,
+.theme-surface,
+#herbSuggestions,
+#drugSuggestions,
+#resultsContainer > *,
+main div[class*="rounded-2xl"],
+main div[class*="rounded-xl"],
+main section[class*="rounded-2xl"],
+main section[class*="rounded-xl"],
+[class*="bg-[#fff"],
+[class*="bg-amber-"],
+[class*="bg-yellow-"],
+[class*="bg-orange-"] {
+  background: #ffffff !important;
+  background-image: none !important;
+  border-color: #cfe3dc !important;
+  color: #123524 !important;
+}
+
+#dhiV1058D24Banner,
+#resultsContainer > *,
+main div[class*="rounded-2xl"],
+main section[class*="rounded-2xl"] {
+  border-radius: 20px !important;
+  box-shadow: 0 6px 20px rgba(18, 53, 36, 0.06) !important;
+}
+
+/* 已選品項籃子（原淺綠/淺藍虛線盒）改為清爽白底＋青綠虛線框 */
+div[class*="border-dashed"] {
+  background: #ffffff !important;
+  border-color: #cfe3dc !important;
+  border-radius: 14px !important;
+}
+
+/* 2. 輸入框與下拉選單：白底、14px 圓角、focus 深青綠框 */
+input[type="text"],
+input[type="search"],
+textarea,
+select,
+#herbSearchInput,
+#drugSearchInput {
+  background: #ffffff !important;
+  color: #123524 !important;
+  border: 1.5px solid #cfe3dc !important;
+  border-radius: 14px !important;
+  font-family: system-ui, -apple-system, "Segoe UI", "Microsoft JhengHei", "微軟正黑體", sans-serif !important;
+}
+
+input[type="text"]:focus,
+input[type="search"]:focus,
+textarea:focus,
+select:focus,
+#herbSearchInput:focus,
+#drugSearchInput:focus {
+  outline: none !important;
+  border-color: #0f766e !important;
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.16) !important;
+}
+
+/* 3. 所有按鈕與分頁：一律深青綠主色或白底青綠字，圓角 999px，嚴禁藍色／紫色／粉紅 */
+button,
+.btn,
+.dhi-v1045-task-card,
+#dhiV1045ShellBar button,
+#dhiV1059MinimalMoreBtn {
+  border-radius: 999px !important;
+  font-family: system-ui, -apple-system, "Segoe UI", "Microsoft JhengHei", "微軟正黑體", sans-serif !important;
+}
+
+/* 預設次要按鈕：白底＋深青綠字＋統一邊框 */
+.dhi-v1045-task-card,
+#dhiV1045ShellBar button,
+#dhiV1059MinimalMoreBtn,
+button[class*="bg-slate-"],
+button[class*="bg-white"],
+button[class*="bg-sky-50"],
+button[class*="bg-blue-50"],
+button[class*="bg-indigo-50"],
+button[class*="bg-emerald-50"],
+button[class*="bg-teal-50"],
+button[class*="bg-amber-50"],
+button[class*="bg-orange-50"],
+button[class*="bg-rose-50"],
+button[class*="bg-purple-50"],
+button[class*="bg-violet-50"] {
+  background: #ffffff !important;
+  background-image: none !important;
+  border: 1px solid #cfe3dc !important;
+  color: #0f766e !important;
+}
+
+.dhi-v1045-task-card:hover,
+#dhiV1045ShellBar button:hover,
+#dhiV1059MinimalMoreBtn:hover {
+  background: #e6f2ee !important;
+  border-color: #0f766e !important;
+  color: #0f766e !important;
+}
+
+/* 主要按鈕／選中分頁（查配對選中態、開始查詢、展開更多、篩選選中態）：一律深青綠 #0f766e 白字 */
+.dhi-v1045-task-card.is-primary,
+#dhiV1059StartQueryBtn,
+#dhiV1059MinimalMoreBtn[aria-expanded="true"],
+#dhiV1045ShellBar .dhi-v1047-nav-group button.is-active,
+button[class*="bg-blue-6"],
+button[class*="bg-blue-7"],
+button[class*="bg-sky-6"],
+button[class*="bg-sky-7"],
+button[class*="bg-indigo-6"],
+button[class*="bg-indigo-7"],
+button[class*="bg-teal-6"],
+button[class*="bg-teal-7"],
+button[class*="bg-emerald-6"],
+button[class*="bg-emerald-7"],
+button[class*="bg-purple-6"],
+button[class*="bg-violet-6"],
+button[aria-pressed="true"] {
+  background: #0f766e !important;
+  background-image: none !important;
+  border: 1px solid #0f766e !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}
+
+.dhi-v1045-task-card.is-primary:hover,
+#dhiV1059StartQueryBtn:hover {
+  background: #0b5f59 !important;
+  border-color: #0b5f59 !important;
+  color: #ffffff !important;
+}
+
+/* 數字步驟圓標（1 / 2）統一為深青綠白字 */
+span[class*="bg-emerald-600"],
+span[class*="bg-sky-600"],
+span[class*="bg-indigo-600"],
+span[class*="bg-blue-600"],
+span[class*="bg-teal-600"] {
+  background: #0f766e !important;
+  color: #ffffff !important;
+  border-color: #0f766e !important;
+}
+
+/* 4. 所有標籤、晶片、統計膠囊：中性化為淺薄荷底 #e6f2ee＋深青綠字＋同邊框，禁止紫/藍/黃/粉/多色 */
+span[class*="rounded-full"]:not([class*="bg-emerald-600"]):not([class*="bg-sky-600"]):not([class*="bg-indigo-600"]):not([class*="bg-blue-600"]):not([class*="bg-teal-600"]),
+span[class*="bg-purple-"],
+span[class*="bg-violet-"],
+span[class*="bg-indigo-"],
+span[class*="bg-blue-"],
+span[class*="bg-sky-"],
+span[class*="bg-amber-"],
+span[class*="bg-yellow-"],
+span[class*="bg-orange-"],
+span[class*="bg-pink-"],
+span[class*="bg-fuchsia-"],
+span[class*="bg-emerald-50"],
+span[class*="bg-emerald-100"],
+span[class*="bg-green-50"],
+span[class*="bg-green-100"],
+span[class*="bg-teal-50"],
+span[class*="bg-teal-100"],
+span[class*="bg-cyan-"],
+div[class*="rounded-full"][class*="bg-"],
+#herbBasketCount,
+#drugBasketCount,
+.dhi-v3-neutral-pill {
+  background: #e6f2ee !important;
+  background-image: none !important;
+  border: 1px solid #cfe3dc !important;
+  color: #0f766e !important;
+}
+
+/* 高風險例外：維持中性底色 #e6f2ee＋同邊框，僅保留低彩度紅字警示 #9f2d2d */
+span[class*="bg-rose-"],
+span[class*="bg-red-"],
+span[class*="text-rose-"],
+span[class*="text-red-"],
+.dhi-v3-high-risk {
+  background: #e6f2ee !important;
+  background-image: none !important;
+  border: 1px solid #cfe3dc !important;
+  color: #9f2d2d !important;
+  font-weight: 700 !important;
+}
+
+/* 5. 次文字與一般文字色統一 */
+p, small, .text-slate-500, .text-slate-600, .text-slate-400 {
+  color: #5b7268 !important;
+}
+h1, h2, h3, h4, strong, .text-slate-800, .text-slate-900, .text-slate-700 {
+  color: #123524 !important;
+}
+.dhi-v1045-task-card.is-primary *,
+#dhiV1059StartQueryBtn *,
+button[aria-pressed="true"] *,
+#dhiV1045ShellBar .dhi-v1047-nav-group button.is-active * {
+  color: #ffffff !important;
+}
+</style>
+
 </head>
 <body class="min-h-screen flex flex-col pb-24 dhi-minimal-collapsed">
   <!-- Frosted-Glass Sticky Header (Modeled after Chishan Ordering System) -->
@@ -22550,6 +22778,65 @@ function fetchPairDetailAll_(herbName, drugName) {
       mountMoreToggle();
       mountStartQueryButton();
     }, 350);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+
+
+<script id="dhi-ui-v1059-unified-color-v3-js">
+(function() {
+  if (window.__DHI_UI_V1059_COLOR_V3_READY__) return;
+  window.__DHI_UI_V1059_COLOR_V3_READY__ = true;
+  if (window.DHI_UI_V1045_META) {
+    window.DHI_UI_V1045_META.version = 'v10.59';
+    window.DHI_UI_V1045_META.unifiedColorV3 = true;
+  }
+
+  var HIGH_RISK_RE = /(高風險|避免併用|禁忌|嚴重|P1|紅色警訊)/;
+
+  function normalizeNodeStyles(root) {
+    if (!root || !root.querySelectorAll) return;
+    var styled = root.querySelectorAll('[style]');
+    for (var i = 0; i < styled.length; i++) {
+      var el = styled[i];
+      if (el.id === 'dhiV1058AbbrPopover') continue;
+      if (el.style.background || el.style.backgroundColor) {
+        el.style.removeProperty('background');
+        el.style.removeProperty('background-color');
+      }
+      if (el.style.color) {
+        el.style.removeProperty('color');
+      }
+      if (el.style.borderColor) {
+        el.style.removeProperty('border-color');
+      }
+    }
+    var spans = root.querySelectorAll('span, badge, .pill, .chip');
+    for (var j = 0; j < spans.length; j++) {
+      var s = spans[j];
+      var t = (s.textContent || '').trim();
+      if (!t || t.length > 28) continue;
+      if (HIGH_RISK_RE.test(t)) {
+        s.classList.add('dhi-v3-high-risk');
+      }
+    }
+  }
+
+  function init() {
+    normalizeNodeStyles(document.body);
+    var rc = document.getElementById('resultsContainer');
+    if (rc && typeof MutationObserver !== 'undefined') {
+      var obs = new MutationObserver(function() {
+        normalizeNodeStyles(rc);
+      });
+      obs.observe(rc, { childList: true, subtree: true });
+    }
   }
 
   if (document.readyState === 'loading') {
